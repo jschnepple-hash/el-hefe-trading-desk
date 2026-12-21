@@ -5,93 +5,87 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <title>U.S. Government &amp; NDT Contract Applications — Live Desk</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
 <style>
 
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap');
 * { box-sizing: border-box; }
-html, body { background: #030804; overscroll-behavior-y: contain; }
+html, body { background: #030804; }
 .gt-root {
   min-height: 100vh;
   background: #030804;
   color: #b6ffc4;
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-variant-numeric: tabular-nums;
   padding: 16px;
-  overscroll-behavior-y: contain;
-  -webkit-overflow-scrolling: touch;
 }
 .gt-wrap { max-width: 1380px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
-.gt-panel { background: #07120a; border: 1px solid rgba(0,255,102,0.35); border-radius: 10px; padding: 14px 16px; }
+.gt-panel { background: #07120a; border: 1px solid #14532d; border-radius: 10px; padding: 14px 16px; }
 .gt-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; border-left: 4px solid #00ff66; }
 .gt-title { margin: 0; font-size: 19px; font-weight: 700; color: #00ff66; letter-spacing: 0.05em; text-transform: uppercase; line-height: 1.3; }
 .gt-title::before { content: '> '; color: #39ff14; }
 .gt-sub { margin: 4px 0 0; font-size: 11.5px; color: #7ce89a; letter-spacing: 0.03em; line-height: 1.4; }
 .gt-status-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.gt-pill { display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px; border-radius: 6px; background: #07120a; border: 1px solid rgba(0,255,102,0.4); color: #00ff66; font-weight: 700; font-size: 11px; white-space: nowrap; }
-.gt-dot { width: 8px; height: 8px; border-radius: 50%; background: #00ff66; border: 1px solid #00ff66; flex-shrink: 0; }
-.gt-edge-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 9px 14px; background: #07120a; border: 1px solid rgba(0,255,102,0.3); border-radius: 8px; font-size: 11.5px; color: #9cf5b0; line-height: 1.45; }
-.gt-edge-tag { padding: 2px 8px; border-radius: 4px; background: #0a1a0e; border: 1px solid rgba(0,255,102,0.32); color: #00ff66; font-weight: 700; white-space: nowrap; }
+.gt-pill { display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px; border-radius: 6px; background: #07120a; border: 1px solid #14532d; color: #00ff66; font-weight: 700; font-size: 11px; white-space: nowrap; }
+.gt-dot { width: 8px; height: 8px; border-radius: 50%; background: #00ff66; flex-shrink: 0; }
+.gt-edge-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 9px 14px; background: #07120a; border: 1px solid #14532d; border-radius: 8px; font-size: 11.5px; color: #9cf5b0; line-height: 1.45; }
+.gt-edge-tag { padding: 2px 8px; border-radius: 4px; background: #0a1a0e; border: 1px solid #14532d; color: #00ff66; font-weight: 700; white-space: nowrap; }
 .gt-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 @media (max-width: 860px) { .gt-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
-.gt-kpi { background: #07120a; border: 1px solid rgba(0,255,102,0.38); border-radius: 10px; padding: 13px; display: flex; flex-direction: column; gap: 5px; min-width: 0; contain: layout style paint; }
+.gt-kpi { background: #07120a; border: 1px solid #14532d; border-radius: 10px; padding: 13px; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
 .gt-kpi-k { font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; color: #6ee787; text-transform: uppercase; line-height: 1.3; }
 .gt-kpi-v { font-size: 26px; font-weight: 700; color: #00ff66; line-height: 1.1; }
 .gt-kpi-s { font-size: 10.5px; color: #7cb88b; line-height: 1.35; }
 .gt-controls { display: flex; flex-direction: column; gap: 10px; }
 .gt-tabs { display: flex; flex-wrap: wrap; gap: 7px; }
-.gt-tab { cursor: pointer; font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: 0.03em; padding: 7px 11px; border-radius: 6px; background: #07120a; color: #8ad89c; border: 1px solid rgba(0,255,102,0.3); }
+.gt-tab { cursor: pointer; font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: 0.03em; padding: 7px 11px; border-radius: 6px; background: #07120a; color: #8ad89c; border: 1px solid #14532d; }
 .gt-tab.active { background: #0d2a15; color: #00ff66; border-color: #00ff66; }
 .gt-filter-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-.gt-search { flex: 1; min-width: 200px; width: 100%; padding: 8px 11px; border-radius: 6px; background: #030804; border: 1px solid rgba(0,255,102,0.4); color: #b6ffc4; font-family: inherit; font-size: 16px; outline: none; }
+.gt-search { flex: 1; min-width: 200px; width: 100%; padding: 8px 11px; border-radius: 6px; background: #030804; border: 1px solid #14532d; color: #b6ffc4; font-family: inherit; font-size: 16px; outline: none; }
 @media (min-width: 781px) { .gt-search { font-size: 12.5px; } }
 .gt-search:focus { border-color: #00ff66; }
 .gt-verdicts { display: flex; flex-wrap: wrap; gap: 6px; }
-.gt-vbtn { cursor: pointer; font-family: inherit; font-size: 11px; font-weight: 700; padding: 6px 10px; border-radius: 6px; background: #07120a; color: #8ad89c; border: 1px solid rgba(0,255,102,0.3); }
+.gt-vbtn { cursor: pointer; font-family: inherit; font-size: 11px; font-weight: 700; padding: 6px 10px; border-radius: 6px; background: #07120a; color: #8ad89c; border: 1px solid #14532d; }
 .gt-vbtn.active-ALL, .gt-vbtn.active-GO { background: #0d2a15; color: #00ff66; border-color: #00ff66; }
 .gt-vbtn.active-WATCH { background: #2a2208; color: #ffb800; border-color: #ffb800; }
 .gt-vbtn.active-PASS { background: #2a0b12; color: #ff3b5c; border-color: #ff3b5c; }
-.gt-notice { padding: 10px 14px; border-radius: 8px; background: #14100a; border: 1px solid rgba(255,184,0,0.45); color: #ffd166; font-size: 11.5px; line-height: 1.5; }
-.gt-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 7px; padding: 9px 10px; background: #07120a; border: 1px solid rgba(0,255,102,0.35); border-radius: 8px; }
-.gt-pbtn { cursor: pointer; font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; padding: 7px 11px; border-radius: 6px; background: #030804; color: #00ff66; border: 1px solid rgba(0,255,102,0.5); }
-.gt-pbtn[disabled] { cursor: default; color: #3f7a50; border-color: rgba(0,255,102,0.18); }
+.gt-notice { padding: 10px 14px; border-radius: 8px; background: #14100a; border: 1px solid #ffb800; color: #ffd166; font-size: 11.5px; line-height: 1.5; }
+.gt-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 7px; padding: 9px 10px; background: #07120a; border: 1px solid #14532d; border-radius: 8px; }
+.gt-pbtn { cursor: pointer; font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; padding: 7px 11px; border-radius: 6px; background: #030804; color: #00ff66; border: 1px solid #14532d; }
+.gt-pbtn[disabled] { cursor: default; color: #3f7a50; border-color: #0d2a15; }
 .gt-pbtn.on { background: #0d2a15; border-color: #00ff66; }
 .gt-page-ind { font-size: 11.5px; font-weight: 700; color: #b6ffc4; padding: 0 6px; white-space: nowrap; }
 .gt-list { display: flex; flex-direction: column; gap: 10px; }
-.gt-card { background: #07120a; border: 1px solid rgba(0,255,102,0.32); border-radius: 9px; padding: 13px 14px; display: flex; flex-direction: column; gap: 9px; contain: layout style paint; }
+.gt-card { background: #07120a; border: 1px solid #14532d; border-radius: 9px; padding: 13px 14px; display: flex; flex-direction: column; gap: 9px; }
 .gt-sol-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-bottom: 4px; font-size: 11px; }
 .gt-badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; }
 .gt-b-GO { background: #0a2412; color: #00ff66; border: 1px solid #00ff66; }
 .gt-b-WATCH { background: #241d05; color: #ffb800; border: 1px solid #ffb800; }
 .gt-b-PASS { background: #260a11; color: #ff3b5c; border: 1px solid #ff3b5c; }
-.gt-lane-tag { padding: 2px 7px; border-radius: 4px; background: #030804; border: 1px solid rgba(0,255,102,0.35); color: #6ee787; font-size: 10px; font-weight: 700; }
+.gt-lane-tag { padding: 2px 7px; border-radius: 4px; background: #030804; border: 1px solid #14532d; color: #6ee787; font-size: 10px; font-weight: 700; }
 .gt-sol-num { color: #00e866; font-weight: 700; word-break: break-all; }
 .gt-card-title { margin: 0; font-size: 14px; font-weight: 700; color: #e2ffe8; line-height: 1.35; word-break: break-word; }
-.gt-meta-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 8px 10px; border-radius: 6px; background: #040a05; border: 1px solid rgba(0,255,102,0.18); font-size: 11px; }
+.gt-meta-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 8px 10px; border-radius: 6px; background: #040a05; border: 1px solid #14532d; font-size: 11px; }
 @media (max-width: 780px) { .gt-meta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .gt-meta-k { color: #5ca670; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.06em; }
 .gt-meta-v { color: #b6ffc4; font-weight: 500; margin-top: 2px; word-break: break-word; }
 .gt-notes { font-size: 11.5px; color: #90d8a2; line-height: 1.45; }
 .gt-card-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .gt-tags { display: flex; flex-wrap: wrap; gap: 5px; }
-.gt-tag { font-size: 10px; padding: 2px 7px; border-radius: 4px; background: #06100a; border: 1px solid rgba(0,255,102,0.25); color: #7ce89a; }
+.gt-tag { font-size: 10px; padding: 2px 7px; border-radius: 4px; background: #06100a; border: 1px solid #14532d; color: #7ce89a; }
 .gt-btns { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
 .gt-link { display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px; border-radius: 6px; background: #0a2412; border: 1px solid #00ff66; color: #00ff66; text-decoration: none; font-size: 11px; font-weight: 700; }
-.gt-drawer-btn { cursor: pointer; font-family: inherit; font-size: 11px; font-weight: 700; padding: 6px 10px; border-radius: 6px; background: #030804; color: #b6ffc4; border: 1px solid rgba(0,255,102,0.45); }
-.gt-drawer { margin-top: 4px; padding: 11px; border-radius: 7px; background: #030804; border: 1px dashed rgba(0,255,102,0.45); display: flex; flex-direction: column; gap: 8px; }
+.gt-drawer-btn { cursor: pointer; font-family: inherit; font-size: 11px; font-weight: 700; padding: 6px 10px; border-radius: 6px; background: #030804; color: #b6ffc4; border: 1px solid #14532d; }
+.gt-drawer { margin-top: 4px; padding: 11px; border-radius: 7px; background: #030804; border: 1px dashed #14532d; display: flex; flex-direction: column; gap: 8px; }
 .gt-drawer-hdr { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 11px; font-weight: 700; color: #00ff66; text-transform: uppercase; }
 .gt-chk-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
 @media (max-width: 720px) { .gt-chk-list { grid-template-columns: 1fr; } }
-.gt-chk-item { display: flex; align-items: flex-start; gap: 8px; padding: 7px 9px; border-radius: 5px; background: #07120a; border: 1px solid rgba(0,255,102,0.22); cursor: pointer; font-size: 11px; color: #b6ffc4; }
+.gt-chk-item { display: flex; align-items: flex-start; gap: 8px; padding: 7px 9px; border-radius: 5px; background: #07120a; border: 1px solid #14532d; cursor: pointer; font-size: 11px; color: #b6ffc4; }
 .gt-chk-item.done { border-color: #00ff66; color: #00ff66; background: #0a2412; }
 .gt-sec-h { margin: 0 0 10px; font-size: 13.5px; font-weight: 700; color: #00ff66; letter-spacing: 0.06em; text-transform: uppercase; }
 .gt-sec-h::before { content: '> '; color: #39ff14; }
-.gt-feed-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.gt-feed-wrap { overflow-x: auto; }
 .gt-feed-table { width: 100%; border-collapse: collapse; font-size: 11.5px; min-width: 600px; }
-.gt-feed-table th { text-align: left; padding: 7px 9px; border-bottom: 1px solid rgba(0,255,102,0.35); color: #6ee787; font-size: 10.5px; text-transform: uppercase; }
-.gt-feed-table td { padding: 8px 9px; border-bottom: 1px solid rgba(0,255,102,0.14); color: #b6ffc4; vertical-align: top; }
+.gt-feed-table th { text-align: left; padding: 7px 9px; border-bottom: 1px solid #14532d; color: #6ee787; font-size: 10.5px; text-transform: uppercase; }
+.gt-feed-table td { padding: 8px 9px; border-bottom: 1px solid #0d2a15; color: #b6ffc4; vertical-align: top; }
 .gt-footer { text-align: center; font-size: 10.5px; color: #5ca670; padding: 6px 0 12px; }
 @media (max-width: 480px) {
   .gt-root { padding: 10px; }
@@ -111,7 +105,7 @@ html, body { background: #030804; overscroll-behavior-y: contain; }
       </div>
       <div class="gt-status-cluster">
         <span class="gt-pill"><span class="gt-dot"></span> 2:00 AM PT WEEKDAY SCAN ARMED</span>
-        <span class="gt-pill" id="clock-pt">America/Los_Angeles PT</span>
+        <span class="gt-pill">NEXT SCAN: 2:00 AM PT · MON–FRI</span>
       </div>
     </div>
 
@@ -177,7 +171,7 @@ const LANE_LABELS = {
   AEROSPACE: "AEROSPACE / CNC / MFG",
 };
 const STORAGE_KEY = "el_hefe_gov_ndt_readiness_v1";
-let state = { lane: "ALL", verdict: "ALL", query: "", openDrawer: {}, checks: {}, page: 1, showAll: false };
+let state = { lane: "ALL", verdict: "ALL", query: "", openId: "", checks: {}, page: 1, showAll: false };
 const PAGE_SIZE = 10;
 try {
   const s = localStorage.getItem(STORAGE_KEY);
@@ -188,18 +182,7 @@ function esc(str) {
   return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
 
-function updateClock() {
-  try {
-    const s = new Intl.DateTimeFormat("en-US", {
-      timeZone: "America/Los_Angeles",
-      weekday: "short", month: "short", day: "2-digit",
-      hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true
-    }).format(new Date());
-    document.getElementById("clock-pt").textContent = s + " PT";
-  } catch (e) {}
-}
-updateClock();
-setInterval(updateClock, 1000);
+
 
 function render() {
   renderStatic();
@@ -257,7 +240,7 @@ function renderList() {
     listEl.innerHTML = `<div class="gt-panel" style="color:#ffb800;font-size:12px;">No opportunities match current filters. Clear filters to view all ${OPPORTUNITIES.length} verified records.</div>`;
   } else {
     listEl.innerHTML = pageItems.map(o => {
-      const isOpen = !!state.openDrawer[o.id];
+      const isOpen = state.openId === o.id;
       const done = CHECKLIST_STEPS.filter(st => !!state.checks[o.id+"::"+st.key]).length;
       const drawerHtml = isOpen ? `
         <div class="gt-drawer">
@@ -320,7 +303,7 @@ document.addEventListener("click", (e) => {
   const v = e.target.closest("[data-verdict]");
   if (v) { state.verdict = v.getAttribute("data-verdict"); state.page = 1; render(); return; }
   const d = e.target.closest("[data-drawer]");
-  if (d) { const id = d.getAttribute("data-drawer"); state.openDrawer[id] = !state.openDrawer[id]; renderList(); return; }
+  if (d) { const id = d.getAttribute("data-drawer"); state.openId = state.openId === id ? "" : id; renderList(); return; }
   const pg = e.target.closest("[data-page-action]");
   if (pg) {
     const a = pg.getAttribute("data-page-action");
