@@ -46,13 +46,15 @@
     "#lb-graph .lb-tfs{display:flex;gap:6px;margin-top:12px;}",
     "#lb-graph .lb-tfs button{flex:1 1 0;min-width:0;padding:8px 0;border-radius:999px;border:1px solid rgba(0,255,102,0.28);background:transparent;color:#7dff8f;font:700 13px/1 'JetBrains Mono',ui-monospace,monospace;cursor:pointer;}",
     "#lb-graph .lb-tfs button.on{border-color:#00ff66;background:rgba(0,255,102,0.16);color:#eafff1;box-shadow:0 0 10px rgba(0,255,102,0.55), inset 0 0 8px rgba(0,255,102,0.25);}",
-    "#lb-open-row{display:flex;justify-content:flex-end;margin:12px 0 0;width:100%;box-sizing:border-box;}",
-    "#lb-open{box-sizing:border-box;width:min(100%,420px);padding:14px 16px;border:1px solid rgba(0,255,102,0.55);border-radius:12px;background:#07120a;color:#00ff66;font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;text-align:right;}",
-    "#lb-open .k{font-size:12px;font-weight:700;letter-spacing:1.2px;color:#9dffbf;}",
-    "#lb-open .v{font-size:34px;font-weight:800;color:#eafff1;margin-top:6px;font-variant-numeric:tabular-nums;line-height:1.05;}",
-    "#lb-open .s{font-size:11.5px;color:#7dff8f;margin-top:6px;line-height:1.45;}",
+    "#lb-open-row{box-sizing:border-box;min-width:0;display:flex;}",
+    ".td-charts-row.lb-open-grid{grid-template-columns:repeat(2, minmax(0, 1fr)) !important;}",
+    "@media (max-width:767px){.td-charts-row.lb-open-grid{grid-template-columns:minmax(0, 1fr) !important;}}",
+    "#lb-open{box-sizing:border-box;flex:1 1 auto;width:100%;min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:10px 12px;border:1px solid rgba(0, 255, 65, 0.55);border-radius:12px;background:rgb(7, 17, 9);color:#00ff66;font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;}",
+    "#lb-open .k{font-size:15px;font-weight:800;letter-spacing:1.4px;color:#00ff41;text-transform:uppercase;}",
+    "#lb-open .v{font-size:52px;font-weight:800;color:#eafff1;margin-top:14px;font-variant-numeric:tabular-nums;line-height:1.05;text-shadow:0 0 14px rgba(0,255,102,0.35);}",
+    "#lb-open .s{font-size:13px;color:#7dff8f;margin-top:10px;line-height:1.5;}",
     "#lb-open .s b{color:#b9ffd0;}",
-    "@media (max-width:420px){#lb-open .v{font-size:30px;}}",
+    "@media (max-width:420px){#lb-open .v{font-size:44px;} #lb-open{min-height:300px;}}",
     "@media (max-width:420px){#lb-graph .lb-bal{font-size:34px;} #lb-graph .lb-chart{height:200px;} #lb-graph .lb-tfs button{font-size:12px;padding:8px 0;}}"
   ].join("\n");
 
@@ -315,7 +317,7 @@
     ui.delta.innerHTML = "";
     var s1 = el("span", cls, state.hidden ? "••••" : fmtSigned(dv) + " (" + (pct >= 0 ? "+" : "-") + Math.abs(pct).toFixed(2) + "%)");
     ui.delta.appendChild(s1);
-    ui.delta.appendChild(el("span", "lb-tf", "\u00b7 " + (tf === "All" ? "ALL" : tf)));
+    ui.delta.appendChild(el("span", "lb-tf", "\u00b7\u00a0" + (tf === "All" ? "ALL" : tf) + "\u00a0"));
     if (idx != null) {
       var prev = idx > 0 ? pts[idx - 1].v : pts[0].v;
       var dir = cur - prev;
@@ -467,10 +469,14 @@
     opRow.setAttribute("data-count", String(list.length));
   }
   function placeOpen() {
-    var host = document.querySelector('[data-drop="charts"] .td-charts-below') || document.querySelector('[data-drop="charts"] .td-drop-body');
-    if (!host) return;
+    var row = document.querySelector('[data-drop="charts"] .td-charts-row');
+    if (!row) return;
+    var pie = row.querySelector(".td-pz-panel") || row.firstElementChild;
+    if (!pie) return;
     if (!opRow) buildOpen();
-    if (opRow.parentElement !== host || host.lastElementChild !== opRow) host.appendChild(opRow);
+    if (!row.classList.contains("lb-open-grid")) row.classList.add("lb-open-grid");
+    // Jason: same grid, right next to the pie chart, same full card size as the other boxes.
+    if (opRow.parentElement !== row || pie.nextElementSibling !== opRow) pie.insertAdjacentElement("afterend", opRow);
   }
 
 
@@ -569,8 +575,9 @@
     var stats = document.querySelector(".td-stats.top") || document.querySelector(".td-stats");
     if (!stats) return false;
     if (!root) build();
-    if (root.parentElement && root.previousElementSibling === stats) return true;
-    stats.parentElement.insertBefore(root, stats.nextElementSibling);
+    // Jason: place ABOVE yellow #4 (the KPI grid), i.e. between yellow #3 (jump box) and #4.
+    if (root.parentElement && root.nextElementSibling === stats) return true;
+    stats.parentElement.insertBefore(root, stats);
     return true;
   }
 
