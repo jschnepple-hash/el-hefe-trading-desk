@@ -119,55 +119,126 @@
     return Number(j.data.amount);
   }
 
-  async function loadTf(tfk) {
-    var tf = TFS.filter(function (t) { return t.k === tfk; })[0];
-    if (state.loading[tfk]) return;
-    state.loading[tfk] = true;
+  // ---- Paper Desk · Combined Equity (Jason, Dec 21): real recorded combined_paper_equity snapshots ----
+  var PAPER_HIST = "./assets/paper-desk-equity-history.json";
+  var GIST_ID = "4f9dc9ac03d3859eef9281fc57c7abb7";
+  var paper = { pts: {}, bundled: false, startT: null, liveT: null, err: null, busy: false };
+  function paperAdd(t, v) {
+    t = Math.floor(Number(t)); v = Number(v);
+    if (isFinite(t) && isFinite(v) && v > 0) paper.pts[t] = v;
+  }
+  function paperSorted() {
+    return Object.keys(paper.pts).map(Number).sort(function (a, b) { return a - b; }).map(function (t) { return { t: t, v: paper.pts[t] }; });
+  }
+  async function timedFetch(url, ms) {
+    var ctl = window.AbortController ? new AbortController() : null;
+    var to = ctl ? setTimeout(function () { ctl.abort(); }, ms) : null;
+    try { return await fetch(url, { cache: "no-store", signal: ctl ? ctl.signal : undefined }); }
+    finally { if (to) clearTimeout(to); }
+  }
+  async function paperLoadBundled() {
+    if (paper.bundled) return;
     try {
-      var now = Math.floor(Date.now() / 1000);
-      var start = now - tf.secs;
-      var perAsset = [];
-      for (var i = 0; i < ACCOUNT.holdings.length; i++) {
-        perAsset.push(await fetchCandles(ACCOUNT.holdings[i].product, tf.gran, start, now));
+      var r = await timedFetch(PAPER_HIST + "?v=20261221-1040", 10000);
+      if (r.ok) {
+        var j = await r.json();
+        (j.points || []).forEach(function (p) { paperAdd(p[0], p[1]); });
       }
-      // Align on the first asset's candle times (single held asset today; multi-asset uses nearest prior close).
-      var base = perAsset[0] || [];
-      var pts = base.map(function (c) {
-        var prices = perAsset.map(function (cs, idx) {
-          if (idx === 0) return Number(c[4]);
-          var best = null;
-          for (var j = 0; j < cs.length; j++) { if (cs[j][0] <= c[0]) best = cs[j]; else break; }
-          return best ? Number(best[4]) : (cs[0] ? Number(cs[0][3]) : 0);
-        });
-        return { t: c[0] + tf.gran, v: valueAt(prices) };
-      });
-      var live = await Promise.all(ACCOUNT.holdings.map(function (h) { return liveSpot(h.product).catch(function () { return null; }); }));
-      if (live.every(function (x) { return x != null && isFinite(x); })) {
-        live.forEach(function (p, i) { state.livePrice[ACCOUNT.holdings[i].sym] = p; });
-        pts.push({ t: now, v: valueAt(live), live: true });
+    } catch (e) {}
+    paper.bundled = true;
+  }
+  // Pull any recorded snapshots published after the bundled history (gist revision history), cached locally.
+  async function paperLoadRevisions() {
+    try {
+      var cached = JSON.parse(localStorage.getItem("lb-paper-hist-extra") || "[]");
+      cached.forEach(function (p) { paperAdd(p[0], p[1]); });
+    } catch (e) {}
+    var all = paperSorted();
+    var lastT = all.length ? all[all.length - 1].t : 0;
+    var revs = [];
+    for (var page = 1; page <= 6; page++) {
+      var r = await timedFetch("https://api.github.com/gists/" + GIST_ID + "/commits?per_page=100&page=" + page, 10000);
+      if (!r.ok) break;
+      var arr = await r.json();
+      if (!arr.length) break;
+      var stop = false;
+      for (var i = 0; i < arr.length; i++) {
+        var ct = Math.floor(new Date(arr[i].committed_at).getTime() / 1000);
+        if (ct <= lastT - 120) { stop = true; break; }
+        revs.push(arr[i].version);
       }
-      if (pts.length < 2) throw new Error("no candles");
-      state.series[tfk] = pts;
-      state.errors[tfk] = null;
+      if (stop || arr.length < 100) break;
+    }
+    for (var k = 0; k < revs.length; k += 6) {
+      await Promise.all(revs.slice(k, k + 6).map(async function (v) {
+        try {
+          var rr = await timedFetch("https://gist.githubusercontent.com/jschnepple-hash/" + GIST_ID + "/raw/" + v + "/live-desk-state.json", 10000);
+          if (!rr.ok) return;
+          var d = await rr.json();
+          if (d.updated_at_iso && d.equity && d.equity.combined_paper_equity != null)
+            paperAdd(new Date(d.updated_at_iso).getTime() / 1000, d.equity.combined_paper_equity);
+        } catch (e) {}
+      }));
+    }
+    try {
+      var extra = paperSorted().filter(function (p) { return true; }).map(function (p) { return [p.t, p.v]; });
+      localStorage.setItem("lb-paper-hist-extra", JSON.stringify(extra.slice(-3000)));
+    } catch (e) {}
+  }
+  async function paperLoadLive() {
+    var r = await timedFetch("https://gist.githubusercontent.com/jschnepple-hash/" + GIST_ID + "/raw/live-desk-state.json?t=" + Date.now(), 10000);
+    if (!r.ok) throw new Error("desk feed " + r.status);
+    var d = await r.json();
+    var eq = d.equity && d.equity.combined_paper_equity;
+    if (eq == null) throw new Error("no combined equity");
+    var t = d.updated_at_iso ? Math.floor(new Date(d.updated_at_iso).getTime() / 1000) : Math.floor(Date.now() / 1000);
+    if (!isFinite(t)) t = Math.floor(Date.now() / 1000);
+    paperAdd(t, eq);
+    paper.liveT = t;
+    paper.liveV = Number(eq);
+    paper.feedPt = d.updated_at_pt || "";
+  }
+  function paperBuildSeries() {
+    var all = paperSorted();
+    if (all.length < 2) return;
+    paper.startT = all[0].t;
+    var now = Math.floor(Date.now() / 1000);
+    TFS.forEach(function (tf) {
+      var from = now - tf.secs;
+      var pts = all.filter(function (p) { return p.t >= from; });
+      if (pts.length < 2) pts = all.slice();
+      // carry the last recorded value before the window to the window start, so the period starts at the window edge
+      if (pts.length && pts[0].t > from && from > all[0].t) {
+        var prev = null;
+        for (var i = 0; i < all.length; i++) { if (all[i].t < from) prev = all[i]; else break; }
+        if (prev) pts = [{ t: from, v: prev.v }].concat(pts);
+      }
+      state.series[tf.k] = pts.map(function (p) { return { t: p.t, v: p.v }; });
+      state.errors[tf.k] = null;
+    });
+  }
+  async function loadTf(tfk) {
+    if (paper.busy) return;
+    paper.busy = true;
+    try {
+      await paperLoadBundled();
+      await paperLoadLive().catch(function (e) { paper.err = String(e && e.message || e); });
+      paperBuildSeries();
+      render();
+      await paperLoadRevisions().catch(function () {});
+      paperBuildSeries();
+      paper.err = null;
     } catch (e) {
       state.errors[tfk] = String(e && e.message || e);
     } finally {
-      state.loading[tfk] = false;
+      paper.busy = false;
       render();
     }
   }
-
   async function refreshLive() {
     try {
-      var live = await Promise.all(ACCOUNT.holdings.map(function (h) { return liveSpot(h.product); }));
-      var now = Math.floor(Date.now() / 1000);
-      live.forEach(function (p, i) { state.livePrice[ACCOUNT.holdings[i].sym] = p; });
-      var v = valueAt(live);
-      Object.keys(state.series).forEach(function (k) {
-        var s = state.series[k];
-        if (s[s.length - 1].live) s[s.length - 1] = { t: now, v: v, live: true };
-        else s.push({ t: now, v: v, live: true });
-      });
+      await paperLoadLive();
+      paperBuildSeries();
       render();
     } catch (e) { /* keep last good value */ }
   }
@@ -176,10 +247,10 @@
   function build() {
     root = el("div");
     root.id = "lb-graph";
-    root.setAttribute("data-balance-graph", "live-account");
-    root.setAttribute("aria-label", "Live account balance graph");
+    root.setAttribute("data-balance-graph", "paper-desk");
+    root.setAttribute("aria-label", "Paper Desk combined equity graph");
     var st = el("style"); st.textContent = css; root.appendChild(st);
-    ui.pill = el("div", "lb-pill", ACCOUNT.label + " · " + ACCOUNT.venue + " ▾");
+    ui.pill = el("div", "lb-pill", "Paper Desk · Combined Equity");
     root.appendChild(ui.pill);
     var row = el("div", "lb-balrow");
     ui.bal = el("div", "lb-bal", "—");
@@ -260,7 +331,8 @@
     [].forEach.call(ui.tfs.children, function (b) { b.classList.toggle("on", b.getAttribute("data-tf") === tf); });
     ui.eye.innerHTML = state.hidden ? EYE_OFF : EYE_ON;
     var hold = ACCOUNT.holdings.map(function (h) { return h.qty + " " + h.sym; }).join(" + ");
-    ui.sub.textContent = "Live " + ACCOUNT.venue + " holdings: " + hold + (ACCOUNT.cashUsd ? " + $" + ACCOUNT.cashUsd + " cash" : "") + " · valued at live " + ACCOUNT.venue + " price · snapshot " + ACCOUNT.snapshotPt;
+    var st0 = paper.startT ? new Date(paper.startT * 1000).toLocaleString("en-US", { timeZone: "America/Los_Angeles", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " PT" : "";
+    ui.sub.textContent = "Recorded Paper Desk combined equity (26-bot book + spot/futures + Market Intel)" + (st0 ? " · desk history from " + st0 : "") + (paper.feedPt ? " · desk feed " + paper.feedPt : "");
 
     while (ui.svg.firstChild) ui.svg.removeChild(ui.svg.firstChild);
     if (!pts) {
@@ -635,7 +707,13 @@
   }, false);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && fs.panel) closeFull(); });
 
+  function removeBox2() {
+    // Jason: remove yellow Box #2 (motto quote box above #3 Jump To)
+    document.querySelectorAll('.td-motto-below[data-secnum="2"], .td-wrap > .td-motto-below').forEach(function (n) { n.remove(); });
+  }
+
   function place() {
+    removeBox2();
     decorateScreens();
     syncFsTitle();
     placeOpen();
