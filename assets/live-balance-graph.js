@@ -821,16 +821,14 @@
     });
   }
   function moveHefe() {
-    // Jason: the whole EL HEFE Command Podium (Box #5) goes above the KPI grid (Box #4).
-    var stats = document.querySelector(".td-stats.top") || document.querySelector(".td-stats");
+    // Jason (Dec 21 10:54): put #4 KPI grid back between #3 graph and #5 El Hefe — restore the podium column to its original spot.
     var hefe = document.querySelector('[data-drop="hefe"]');
-    if (!stats || !hefe) return;
+    var row = document.querySelector(".td-hefe-floor-row");
+    if (!hefe || !row) return;
     var col = hefe.closest(".td-hefe-col") || hefe;
-    var anchor = (root && root.parentElement === stats.parentElement) ? root.nextElementSibling : stats;
-    if (anchor === stats && col.nextElementSibling === stats && col.parentElement === stats.parentElement) return;
-    if (col.parentElement === stats.parentElement && col.nextElementSibling === stats) return;
-    stats.parentElement.insertBefore(col, stats);
-    if (!col.__lbMoved) { col.__lbMoved = true; col.style.marginBottom = "12px"; }
+    if (col.parentElement === row) return;
+    row.insertBefore(col, row.firstElementChild);
+    col.style.marginBottom = "";
   }
 
   function place() {
