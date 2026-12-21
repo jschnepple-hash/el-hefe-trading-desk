@@ -10381,7 +10381,7 @@ const U9 = [
     orange: "#ff9a3d",
   },
   V =
-    "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace";
+    "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace";
 function D(l, a) {
   return (
     "$" +
@@ -10422,6 +10422,38 @@ const $9 = [
       "; min-height: 100%; padding: 0 0 44px; position: relative; overflow-x: hidden; overflow-y: visible; touch-action: pan-y pinch-zoom; }",
     ".td-root::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(255,255,255,0.02) 0 1px, transparent 1px 4px); animation: tdScan 3s linear infinite; z-index: 0; }",
     ".td-root > * { position: relative; z-index: 1; }",
+    ".td-root { font-variant-numeric: tabular-nums; }",
+    ".td-root svg text { font-variant-numeric: tabular-nums; }",
+    ".td-h, .td-drop-title, .td-bots-head .td-h, .td-drop-toggle { font-family: 'Bebas Neue', 'Oswald', Impact, sans-serif !important; font-weight: 400 !important; text-transform: uppercase; letter-spacing: 0.1em !important; }",
+    ".td-h { position: relative; padding-left: 16px; font-size: 24px !important; line-height: 1.1; background: linear-gradient(110deg, #f8fafc 0%, #a5f3fc 18%, #f0abfc 36%, #fde68a 54%, #86efac 72%, #93c5fd 88%, #f8fafc 100%); background-size: 220% 100%; background-position: calc(var(--holo-shift, 0) * 120%) 0; -webkit-background-clip: text; background-clip: text; color: transparent !important; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 5px rgba(226,232,240,0.55)) drop-shadow(0 1px 0 rgba(0,0,0,0.6)); transition: background-position 0.12s linear; }",
+    ".td-h::before { content: ''; position: absolute; left: 0; top: 2px; bottom: 2px; width: 5px; border-radius: 2px; background: linear-gradient(180deg, #00d9f5, #00f5a0); box-shadow: 0 0 10px rgba(0,245,160,0.85); }",
+    ".td-drop-toggle { font-size: 19px !important; border-left: 5px solid #ff9f1c; box-shadow: inset 0 0 14px rgba(255,159,28,0.08); }",
+    ".td-drop-title { background: linear-gradient(110deg, #f8fafc 0%, #a5f3fc 18%, #f0abfc 36%, #fde68a 54%, #86efac 72%, #93c5fd 88%, #f8fafc 100%); background-size: 220% 100%; background-position: calc(var(--holo-shift, 0) * 120%) 0; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 5px rgba(226,232,240,0.5)); transition: background-position 0.12s linear; }",
+    ".td-drop-caret { -webkit-text-fill-color: #00d9f5; }",
+    ".td-drop-hint { font-family: 'Oswald', sans-serif; font-weight: 600; letter-spacing: 0.1em; color: #00f5a0 !important; }",
+    ".td-stat { border-color: rgba(0,217,245,0.55) !important; box-shadow: 0 0 12px rgba(0,217,245,0.25), inset 0 0 18px rgba(0,245,160,0.06) !important; }",
+    ".td-stat .k { font-family: 'Oswald', sans-serif; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #9fe8ff; }",
+    ".td-stat .v { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; font-size: 30px !important; font-weight: 700; letter-spacing: -0.5px; text-shadow: 0 0 10px currentColor; }",
+    ".td-stat .s, .td-bot-pos, .hv-tile-s, .hv-mile-s { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }",
+    ".hv-tile-v { font-size: 20px !important; font-variant-numeric: tabular-nums; }",
+    ".td-bot-name { font-family: 'Oswald', system-ui, sans-serif; font-weight: 600; letter-spacing: 0.03em; }",
+    ".td-table { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }",
+    ".td-table th { font-family: 'Oswald', sans-serif; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }",
+    ".td-table td:first-child { font-weight: 700; color: #ffd166; }",
+    ".td-s50-block { box-shadow: 0 0 18px rgba(0,245,160,0.35), inset 0 0 22px rgba(0,217,245,0.08) !important; border-width: 1.5px !important; }",
+    ".td-s50-block span[style] { font-variant-numeric: tabular-nums; }",
+    ".td-lab-panel { border-color: rgba(255,209,102,0.55) !important; box-shadow: 0 0 16px rgba(255,159,28,0.22), inset 0 0 30px rgba(255,209,102,0.04) !important; }",
+    ".td-lab-panel .td-h { background: linear-gradient(110deg, #f8fafc 0%, #a5f3fc 18%, #f0abfc 36%, #fde68a 54%, #86efac 72%, #93c5fd 88%, #f8fafc 100%); background-size: 220% 100%; background-position: calc(var(--holo-shift, 0) * 120%) 0; -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 6px rgba(226,232,240,0.55)); font-size: 28px !important; }",
+    ".td-lab-panel .td-h::before { background: linear-gradient(180deg, #ffd166, #ff9f1c); box-shadow: 0 0 10px rgba(255,159,28,0.85); }",
+
+
+    ".td-stat .k, .hv-head, .hv-tile-k, .ts-gallery-toggle { background: linear-gradient(110deg, #f8fafc 0%, #a5f3fc 18%, #f0abfc 36%, #fde68a 54%, #86efac 72%, #93c5fd 88%, #f8fafc 100%); background-size: 220% 100%; background-position: calc(var(--holo-shift, 0) * 120%) 0; -webkit-background-clip: text; background-clip: text; color: transparent !important; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 4px rgba(226,232,240,0.45)); }",
+    ".td-stat .k, .hv-head { font-family: 'Oswald', 'Bebas Neue', sans-serif; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }",
+    ".td-stat .k { font-size: 13px; }",
+    ".td-h, .td-drop-title, .td-drop-toggle, .td-bots-head .td-h, .td-lab-panel .td-h { font-family: 'Oswald', 'Bebas Neue', sans-serif !important; font-weight: 700 !important; letter-spacing: 0.08em !important; }",
+    ".td-stat { border-color: rgba(226,232,240,0.45) !important; box-shadow: 0 0 14px rgba(165,243,252,0.18), inset 0 0 18px rgba(240,171,252,0.06) !important; }",
+    ".td-h::before, .td-lab-panel .td-h::before { background: linear-gradient(180deg, #f8fafc, #a5f3fc, #f0abfc, #fde68a) !important; box-shadow: 0 0 10px rgba(226,232,240,0.7) !important; }",
+    ".td-drop-toggle { border-left-color: #cbd5e1 !important; }",
     ".td-ticker { overflow-x: auto; overflow-y: hidden; touch-action: pan-x pan-y; white-space: nowrap; border-bottom: 2px solid " +
       f.cyan +
       "; border-top: 2px solid " +
@@ -10618,6 +10650,49 @@ const $9 = [
     ".td-pz-row { display: grid; gap: 2px; padding: 4px 2px 3px; cursor: pointer; }",
     ".td-pz-row:hover { background: rgba(34,240,255,0.06); }",
     "@media (max-width: 900px) { .td-glance { grid-template-columns: 1fr; } .td-pz-piegrid { grid-template-columns: 1fr; } }",
+    ".td-drop { margin-top: 10px; border: 1px solid #d4af3766; border-radius: 9px; background: linear-gradient(180deg, #0b0f27, #070a1c); overflow: hidden; }",
+    ".td-drop-toggle { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; padding: 9px 14px; border: 0; background: transparent; color: #f5d76e; font: inherit; font-family: " + V + "; font-size: 12.5px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; cursor: pointer; text-align: left; }",
+    ".td-drop-toggle:hover { background: rgba(212,175,55,0.08); }",
+    ".td-drop-caret { color: #22f0ff; }",
+    ".td-drop-hint { font-size: 10.5px; color: #22f0ff; letter-spacing: 1px; white-space: nowrap; }",
+    ".td-drop-body { padding: 0 12px 12px; }",
+    ".td-drop-body > .td-panel { margin-top: 0 !important; }",
+    ".td-bots-section { margin-top: 12px; border: 1px solid " + f.line + "; border-radius: 10px; padding: 12px; background: linear-gradient(180deg, #0e1230, #0a0d1f); }",
+    ".td-bots-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }",
+    ".td-bots-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(178px, 1fr)); gap: 8px; }",
+    ".td-bot-card { display: block; text-align: left; padding: 8px 10px; border-radius: 8px; border: 1px solid; background: rgba(6,9,24,0.92); color: " + f.text + "; cursor: pointer; font: inherit; min-width: 0; }",
+    ".td-bot-card:hover { transform: translateY(-1px); }",
+    ".td-bot-name { font-size: 13px; font-weight: 700; margin-top: 4px; line-height: 1.25; }",
+    ".td-bot-pos { font-family: " + V + "; font-size: 10.5px; color: " + f.dim + "; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }",
+    ".td-stats.top { margin-top: 0; }",
+    ".hv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }",
+    ".hv-head { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-family: " + V + "; font-size: 11.5px; font-weight: 800; letter-spacing: 1.4px; color: #d4af37; margin-bottom: 8px; }",
+    ".hv-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }",
+    ".hv-tile { border: 1px solid; border-radius: 8px; padding: 6px 8px; background: rgba(7,10,28,0.9); }",
+    ".hv-tile-k { font-family: " + V + "; font-size: 9.5px; color: " + f.dim + "; letter-spacing: 1px; text-transform: uppercase; }",
+    ".hv-tile-v { font-family: " + V + "; font-size: 17px; font-weight: 800; margin-top: 2px; }",
+    ".hv-tile-s { font-family: " + V + "; font-size: 10.5px; color: " + f.dim + "; }",
+    ".hv-svg { display: block; width: 100%; height: auto; }",
+    ".hv-split { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: #12183a; margin-bottom: 6px; }",
+    ".hv-poslist { display: grid; gap: 3px; max-height: 260px; overflow-y: auto; }",
+    ".hv-pos { display: grid; grid-template-columns: 92px minmax(0, 1fr) 44px 70px 64px; gap: 6px; align-items: center; font-family: " + V + "; font-size: 10.5px; }",
+    ".hv-pos-bot { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: " + f.text + "; }",
+    ".hv-pos-not { color: " + f.dim + "; text-align: right; }",
+    ".hv-pos-bar { width: 100%; height: 12px; }",
+    ".hv-pill { border: 1px solid; border-radius: 999px; padding: 1px 6px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }",
+    ".hv-gauge { display: flex; flex-direction: column; align-items: center; }",
+    ".hv-gauge-l { font-family: " + V + "; font-size: 10px; color: " + f.text + "; margin-top: -2px; }",
+    ".hv-pods { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 5px; margin-top: 8px; }",
+    ".hv-pod { display: flex; align-items: center; gap: 6px; border: 1px solid; border-radius: 7px; padding: 4px 8px; font-size: 11px; }",
+    ".hv-pod-n { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }",
+    ".hv-progress { height: 8px; border-radius: 4px; background: #12183a; overflow: hidden; margin-bottom: 8px; }",
+    ".hv-progress span { display: block; height: 100%; background: linear-gradient(90deg, #39ff88, #22f0ff); }",
+    ".hv-miles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }",
+    ".hv-mile { display: flex; align-items: center; gap: 8px; border: 1px solid; border-radius: 8px; padding: 6px 8px; }",
+    ".hv-mile-n { width: 18px; height: 18px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; flex-shrink: 0; }",
+    ".hv-mile-l { font-family: " + V + "; font-size: 11px; font-weight: 800; letter-spacing: 0.8px; }",
+    ".hv-mile-s { font-family: " + V + "; font-size: 10px; color: " + f.dim + "; }",
+    "@media (max-width: 900px) { .hv-grid { grid-template-columns: 1fr; } .hv-pos { grid-template-columns: 84px minmax(0, 1fr) 60px; } .hv-pos-not, .hv-pos-bar { display: none; } }",
     ".td-hero-banner { width: 100%; border-radius: 12px; overflow: hidden; box-shadow: 0 0 26px rgba(34,240,255,0.22), 0 0 40px rgba(57,255,136,0.10); border: 1px solid rgba(180,200,220,0.35); line-height: 0; }",
     ".td-hero-banner img { display: block; width: 100%; height: auto; border-radius: 12px; }",
     ".td-subbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 10px; padding: 8px 12px; border: 1px solid " +
@@ -12929,7 +13004,7 @@ function a5({
     Me = S ? R5(S) : [],
     Ie = S ? b1(S) : null;
   return i.jsxs("div", {
-    children: [
+    children: [i.jsx(DropSection, { id: "wall", title: "Mission Control Wall (26 Bots)", forceOpen: !!(p || d), children: i.jsxs(i.Fragment, { children: [
       i.jsxs("div", {
         "data-section": "wall",
         style: { marginTop: 14 },
@@ -12966,7 +13041,8 @@ function a5({
           }),
         ],
       }),
-      E,
+      E, ] }) }),
+,i.jsx(DropSection, { id: "floor", title: "Trading Floor Bullpen · Pods & Agents", forceOpen: !!S, children: i.jsxs(i.Fragment, { children: [
       i.jsx("h2", {
         className: "td-h",
         style: { marginTop: 16 },
@@ -13172,7 +13248,8 @@ function a5({
           "data-section": "listings-podzoom-pie",
           style: { marginTop: 12 },
           children: i.jsx(ListingsPieChart, { feedTick: Ql, onBot: (O) => { a(O); } }),
-        }),
+        }), ] }) }),
+,
     ],
   });
 }
@@ -16397,7 +16474,7 @@ function w5() {
       { f: "Reject", n: A0.reject },
     ];
   return i.jsxs("div", {
-    className: "td-panel",
+    className: "td-panel td-lab-panel",
     style: { marginTop: 16 },
     children: [
       i.jsxs("div", {
@@ -16447,6 +16524,7 @@ function w5() {
       }),
       g
         ? i.jsxs("div", {
+            className: "td-s50-block",
             style: {
               border: "1px solid " + g1(g.status),
               borderRadius: 8,
@@ -16587,7 +16665,7 @@ function w5() {
             ],
           })
         : null,
-      i.jsx("div", {
+      i.jsx(DropSection, { id: "lab-list", title: "Show Ranked Strategies 1–50 (50 items) — Click to expand", children: i.jsx("div", {
         className: "td-scroll",
         children: i.jsxs("table", {
           className: "td-table",
@@ -16664,7 +16742,7 @@ function w5() {
             }),
           ],
         }),
-      }),
+      }) }),
     ],
   });
 }
@@ -21169,6 +21247,172 @@ function MottoPlaque() {
 }
 /* ===== end added ===== */
 
+
+function DropSection({ id, title, forceOpen, defaultOpen, children }) {
+  const [open, setOpen] = se.useState(!!defaultOpen);
+  se.useEffect(() => { if (forceOpen) setOpen(true); }, [forceOpen]);
+  return i.jsxs("div", { className: "td-drop" + (open ? " open" : ""), "data-drop": id, children: [
+    i.jsxs("button", { type: "button", className: "td-drop-toggle", "aria-expanded": open ? "true" : "false", onClick: () => setOpen((v) => !v), children: [
+      i.jsxs("span", { className: "td-drop-title", children: [i.jsx("span", { className: "td-drop-caret", children: open ? "▾" : "▸" }), " ", title] }),
+      i.jsx("span", { className: "td-drop-hint", children: open ? "Collapse ▴" : "Expand ▾" }),
+    ] }),
+    open ? i.jsx("div", { className: "td-drop-body", children }) : null,
+  ] });
+}
+function TradingBotsGrid({ onBot, feedTick }) {
+  const bots = M0.filter((m) => m.id !== "hefe");
+  let green = 0;
+  const cards = bots.map((m) => {
+    const b = e0(m.id);
+    const pnl = b ? Number(b.pnl) || 0 : null;
+    const isG = b ? Nn(b.status, pnl) === "green" : false;
+    if (isG) green++;
+    const c = b ? (isG ? "#39ff88" : "#ff3b7f") : m.color;
+    return i.jsxs("button", { type: "button", className: "td-bot-card", onClick: () => onBot(m.id), style: { borderColor: c + "aa", boxShadow: "0 0 10px " + c + "22" }, children: [
+      i.jsxs("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 6 }, children: [
+        i.jsx("span", { style: { fontFamily: V, fontSize: 10, color: m.color, letterSpacing: 0.8, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }, children: m.short }),
+        i.jsx("span", { style: { width: 8, height: 8, borderRadius: "50%", background: c, boxShadow: "0 0 8px " + c, flexShrink: 0 } }),
+      ] }),
+      i.jsx("div", { className: "td-bot-name", children: m.name }),
+      i.jsxs("div", { style: { display: "flex", justifyContent: "space-between", gap: 6, fontFamily: V, fontSize: 11, marginTop: 3 }, children: [
+        i.jsx("span", { style: { color: c }, children: b ? "● " + String(b.status).toUpperCase() : "● " + m.status }),
+        i.jsx("span", { style: { color: c, fontWeight: 700 }, children: pnl == null ? "" : xe(pnl, 2) }),
+      ] }),
+      b && i.jsx("div", { className: "td-bot-pos", children: b.open_positions_count + " open · " + (b.positions_summary || "") }),
+    ] }, m.id);
+  });
+  return i.jsxs("div", { className: "td-bots-section", "data-section": "trading-bots", "data-feed": String(feedTick), children: [
+    i.jsxs("div", { className: "td-bots-head", children: [
+      i.jsx("h2", { className: "td-h", style: { margin: 0 }, children: "Trading Bots · " + bots.length + " Specialists (Tap Any Bot)" }),
+      i.jsxs("span", { style: { fontFamily: V, fontSize: 11.5 }, children: [i.jsx("span", { style: { color: "#39ff88" }, children: green + " GREEN" }), " · ", i.jsx("span", { style: { color: "#ff3b7f" }, children: bots.length - green + " RED" }), i.jsx("span", { style: { color: f.dim }, children: ue ? " · LIVE " + (ue.desk_tick_at_pt || "") : " · SYNCING" })] }),
+    ] }),
+    i.jsx("div", { className: "td-bots-grid", children: cards }),
+  ] });
+}
+
+
+function hvGauge(label, val, max, limitLabel, color) {
+  const pct = Math.max(0, Math.min(1, val / max));
+  const R = 34, cx = 44, cy = 44;
+  const a0 = Math.PI * 0.8, a1 = Math.PI * 2.2;
+  const arc = (from, to) => {
+    const p0 = { x: cx + R * Math.cos(from), y: cy + R * Math.sin(from) }, p1 = { x: cx + R * Math.cos(to), y: cy + R * Math.sin(to) };
+    return "M" + p0.x.toFixed(1) + " " + p0.y.toFixed(1) + " A" + R + " " + R + " 0 " + (to - from > Math.PI ? 1 : 0) + " 1 " + p1.x.toFixed(1) + " " + p1.y.toFixed(1);
+  };
+  return i.jsxs("div", { className: "hv-gauge", children: [
+    i.jsxs("svg", { viewBox: "0 0 88 72", width: 88, height: 72, role: "img", "aria-label": label + " " + val.toFixed(2) + "%", children: [
+      i.jsx("path", { d: arc(a0, a1), fill: "none", stroke: "#1d2450", strokeWidth: 8, strokeLinecap: "round" }),
+      pct > 0.01 && i.jsx("path", { d: arc(a0, a0 + (a1 - a0) * pct), fill: "none", stroke: color, strokeWidth: 8, strokeLinecap: "round" }),
+      i.jsx("text", { x: cx, y: cy + 4, textAnchor: "middle", fill: color, fontSize: 14, fontWeight: 800, fontFamily: V, children: val.toFixed(2) + "%" }),
+      i.jsx("text", { x: cx, y: 68, textAnchor: "middle", fill: f.dim, fontSize: 8.5, fontFamily: V, children: limitLabel }),
+    ] }),
+    i.jsx("div", { className: "hv-gauge-l", children: label }),
+  ] });
+}
+function HefeVisuals({ feedTick }) {
+  const eq = ue && ue.equity ? ue.equity : null;
+  const combEq = I7(), combPnl = _7();
+  const accounts = eq ? [
+    { label: "26-bot book", v: Number(eq.all26_book_equity) || 0, pnl: Number(eq.all26_book_pnl) || 0 },
+    { label: "Spot desk", v: Number(eq.spot_equity) || 0, pnl: (Number(eq.spot_equity) || 0) - 10000 },
+    { label: "Futures desk", v: Number(eq.futures_equity) || 0, pnl: (Number(eq.futures_equity) || 0) - 10000 },
+    { label: "Market Intel", v: Number(eq.market_intel_equity) || 0, pnl: Number(eq.market_intel_pnl) || 0 },
+  ] : [];
+  const maxAcct = Math.max(1, ...accounts.map((a) => a.v));
+  const pos = [];
+  if (ue) for (const b of ue.bots) for (const p of b.positions || []) pos.push({ bot: b.name, pod: b.pod, pair: p.pair, side: p.side, notional: Number(p.notional) || 0, pnl: Number(p.pnl) || 0 });
+  pos.sort((a, b) => a.pnl - b.pnl);
+  const maxPnl = Math.max(1, ...pos.map((p) => Math.abs(p.pnl)));
+  const longs = pos.filter((p) => p.side !== "SHORT").length, shorts = pos.length - longs;
+  const risk = ue && ue.risk ? ue.risk : null;
+  const daily = risk ? Number(risk.daily_dd_pct) || 0 : Ce.dailyDd, peak = risk ? Number(risk.peak_dd_pct) || 0 : Ce.totalDdPeak;
+  const pods = ["core", "listings", "exec", "strategy", "riskqa"].map((id) => { const st = b1(id); const lp = ue && ue.pods ? ue.pods[id] : null; return { id, label: w1(id).replace(/ \(\d.*\)$/, ""), pnl: lp && Number.isFinite(lp.pnl) ? lp.pnl : st.pnl, open: lp ? lp.open_positions : null }; });
+  const bots = M0.filter((m) => m.id !== "hefe");
+  const green = bots.filter((m) => { const b = e0(m.id); return b ? Nn(b.status, Number(b.pnl) || 0) === "green" : false; }).length;
+  const book = eq ? Number(eq.all26_book_pnl) || 0 : pods.reduce((t, p) => t + (p.pnl || 0), 0);
+  const promote = ue && ue.strategy_lab ? ue.strategy_lab.promote_candidates : null;
+  const milestones = [
+    { label: "PAPER ONLY", state: "done", note: "no live orders" },
+    { label: "RISK " + (risk ? risk.status : "OK"), state: risk && risk.status !== "GREEN" ? "warn" : "done", note: "DD " + daily.toFixed(2) + "% / 3%" },
+    { label: "WAVE 3 REVIEW", state: "active", note: promote == null ? "promote candidates" : promote + " promote candidates" },
+    { label: "DAILY TARGET +$297", state: book >= 297 ? "done" : "todo", note: "26-bot book " + xe(book, 0) },
+    { label: "STRETCH +$449", state: book >= 449 ? "done" : "todo", note: book >= 449 ? "hit" : "behind " + D(449 - book, 0) },
+    { label: "LIVE PLAN", state: "locked", note: "after paper review" },
+  ];
+  const mColor = { done: "#39ff88", active: "#22f0ff", warn: "#ffc53d", todo: "#ff3b7f", locked: "#8b95c9" };
+  const card = { border: "1px solid " + f.line, borderRadius: 10, padding: "10px 12px", background: "rgba(6,9,24,0.9)", minWidth: 0 };
+  const head = (t, right) => i.jsxs("div", { className: "hv-head", children: [i.jsx("span", { children: t }), right && i.jsx("span", { style: { color: f.dim, fontWeight: 600 }, children: right })] });
+  return i.jsxs("div", { className: "hv-grid", "data-section": "hefe-visuals", "data-feed": String(feedTick), children: [
+    i.jsxs("div", { style: card, children: [
+      head("ACTIVE ACCOUNTS", D(combEq, 2) + " · " + xe(combPnl, 2)),
+      i.jsx("div", { className: "hv-tiles", children: [
+        { k: "Combined paper", v: D(combEq, 0), s: xe(combPnl, 2), c: combPnl >= 0 ? "#39ff88" : "#ff3b7f" },
+        { k: "Bots active", v: ue ? ue.active_bots + "/" + ue.total_bots : "26/26", s: "PAPER", c: f.cyan },
+        { k: "Open positions", v: String(ue ? ue.open_positions_count : pos.length), s: longs + "L / " + shorts + "S", c: f.amber },
+      ].map((t) => i.jsxs("div", { className: "hv-tile", style: { borderColor: t.c + "88" }, children: [
+        i.jsx("div", { className: "hv-tile-k", children: t.k }),
+        i.jsx("div", { className: "hv-tile-v", style: { color: t.c }, children: t.v }),
+        i.jsx("div", { className: "hv-tile-s", children: t.s }),
+      ] }, t.k)) }),
+      i.jsxs("svg", { viewBox: "0 0 420 " + Math.max(30, accounts.length * 26 + 4), className: "hv-svg", role: "img", "aria-label": "Account balance allocation bars", children: accounts.map((a, k) => {
+        const y = 4 + k * 26, w = (a.v / maxAcct) * 210, c = a.pnl >= 0 ? "#39ff88" : "#ff3b7f";
+        return i.jsxs("g", { children: [
+          i.jsx("text", { x: 0, y: y + 14, fill: f.text, fontSize: 11, fontFamily: V, children: a.label }),
+          i.jsx("rect", { x: 92, y: y + 3, width: 210, height: 14, rx: 3, fill: "#12183a" }),
+          i.jsx("rect", { x: 92, y: y + 3, width: Math.max(2, w), height: 14, rx: 3, fill: c, fillOpacity: 0.85 }),
+          i.jsx("text", { x: 312, y: y + 14, fill: f.text, fontSize: 11, fontFamily: V, children: D(a.v, 0) }),
+          i.jsx("text", { x: 418, y: y + 14, textAnchor: "end", fill: c, fontSize: 11, fontWeight: 700, fontFamily: V, children: xe(a.pnl, 0) }),
+        ] }, a.label);
+      }) }),
+    ] }),
+    i.jsxs("div", { style: card, children: [
+      head("OPEN POSITIONS", pos.length + " open · " + longs + " long / " + shorts + " short"),
+      i.jsxs("div", { className: "hv-split", children: [
+        i.jsx("span", { style: { width: (pos.length ? (longs / pos.length) * 100 : 0) + "%", background: "#39ff88" } }),
+        i.jsx("span", { style: { width: (pos.length ? (shorts / pos.length) * 100 : 0) + "%", background: "#ff9a3d" } }),
+      ] }),
+      i.jsx("div", { className: "hv-poslist", children: pos.map((p, k) => {
+        const c = p.pnl >= 0 ? "#39ff88" : "#ff3b7f";
+        const w = (Math.abs(p.pnl) / maxPnl) * 50;
+        return i.jsxs("div", { className: "hv-pos", children: [
+          i.jsx("span", { className: "hv-pill", style: { borderColor: p.side === "SHORT" ? "#ff9a3d" : "#22f0ff", color: p.side === "SHORT" ? "#ff9a3d" : "#22f0ff" }, children: (p.side || "LONG") + " " + p.pair.replace("-USD", "") }),
+          i.jsx("span", { className: "hv-pos-bot", children: p.bot }),
+          i.jsx("span", { className: "hv-pos-not", children: D(p.notional, 0) }),
+          i.jsxs("svg", { viewBox: "0 0 100 12", className: "hv-pos-bar", preserveAspectRatio: "none", "aria-hidden": "true", children: [
+            i.jsx("line", { x1: 50, x2: 50, y1: 0, y2: 12, stroke: f.dim, strokeWidth: 0.8 }),
+            i.jsx("rect", { x: p.pnl >= 0 ? 50 : 50 - w, y: 2, width: Math.max(1, w), height: 8, rx: 2, fill: c }),
+          ] }),
+          i.jsx("span", { className: "hv-pill", style: { borderColor: c, color: c, textAlign: "right" }, children: xe(p.pnl, 2) }),
+        ] }, k);
+      }) }),
+    ] }),
+    i.jsxs("div", { style: card, children: [
+      head("FLOOR STATUS", risk ? "RISK " + risk.status + (risk.circuit_breaker_triggered ? " · BREAKER TRIPPED" : " · BREAKER OK") : ""),
+      i.jsxs("div", { style: { display: "flex", gap: 10, justifyContent: "space-around", flexWrap: "wrap" }, children: [
+        hvGauge("Today's drop", daily, 3, "stop at 3%", daily >= 3 ? "#ff3b7f" : daily >= 2 ? "#ffc53d" : "#39ff88"),
+        hvGauge("Drop from peak", peak, 10, "stop at 10%", peak >= 10 ? "#ff3b7f" : peak >= 8 ? "#ffc53d" : "#39ff88"),
+        hvGauge("Bots green", bots.length ? (green / bots.length) * 100 : 0, 100, green + "G / " + (bots.length - green) + "R", green > 0 ? "#39ff88" : "#ff3b7f"),
+      ] }),
+      i.jsx("div", { className: "hv-pods", children: pods.map((p) => {
+        const c = (p.pnl || 0) >= 0 ? "#39ff88" : "#ff3b7f";
+        return i.jsxs("div", { className: "hv-pod", style: { borderColor: c + "99" }, children: [
+          i.jsx("span", { style: { width: 8, height: 8, borderRadius: "50%", background: c, boxShadow: "0 0 8px " + c, flexShrink: 0 } }),
+          i.jsx("span", { className: "hv-pod-n", children: p.label }),
+          i.jsx("span", { style: { fontFamily: V, color: c, fontWeight: 700, marginLeft: "auto" }, children: xe(p.pnl || 0, 2) }),
+        ] }, p.id);
+      }) }),
+    ] }),
+    i.jsxs("div", { style: card, children: [
+      head("NEXT STEPS", milestones.filter((m) => m.state === "done").length + "/" + milestones.length + " done"),
+      i.jsx("div", { className: "hv-progress", children: i.jsx("span", { style: { width: (milestones.filter((m) => m.state === "done").length / milestones.length) * 100 + "%" } }) }),
+      i.jsx("div", { className: "hv-miles", children: milestones.map((m, k) => i.jsxs("div", { className: "hv-mile", style: { borderColor: mColor[m.state] + "aa" }, children: [
+        i.jsx("span", { className: "hv-mile-n", style: { background: mColor[m.state], color: "#05060f" }, children: m.state === "done" ? "✓" : k + 1 }),
+        i.jsxs("span", { children: [i.jsx("div", { className: "hv-mile-l", style: { color: mColor[m.state] }, children: m.label }), i.jsx("div", { className: "hv-mile-s", children: m.note })] }),
+      ] }, m.label)) }),
+    ] }),
+  ] });
+}
+
 function o4() {
   const [l, a] = se.useState("hefe"),
     [d, m] = se.useState(null),
@@ -21335,72 +21579,30 @@ function o4() {
             : O.scrollIntoView({ behavior: "smooth", block: "start" });
         }, 60);
     }, [p]));
+  se.useEffect(() => {
+    let raf = 0;
+    const upd = () => {
+      raf = 0;
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const t = Math.min(1, Math.max(0, window.scrollY / max));
+      document.documentElement.style.setProperty("--holo-shift", t.toFixed(4));
+    };
+    const onScroll = () => { if (!raf) raf = window.requestAnimationFrame(upd); };
+    upd();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { window.removeEventListener("scroll", onScroll); if (raf) window.cancelAnimationFrame(raf); };
+  }, []);
   const F0 = ["podium", "core", "listings", "exec", "strategy", "riskqa"];
   return i.jsxs("div", {
     className: "td-root",
     children: [
       i.jsx("style", { children: $9 }),
-      i.jsx(y5, { seq: w.seq }),
       i.jsxs("div", {
         className: "td-wrap",
         children: [
-          i.jsx("div", {
-            className: "td-hero-banner",
-            children: i.jsx("img", {
-              src: "/el-hefe-trading-desk/hero-banner-gold.jpg",
-              alt: "24/7 AI Crypto Trading Desk, Wolf of Wall Street Bullpen: gold bull, gold-and-chrome typography, and a howling wolf on a carbon-fiber banner",
-            }),
-          }),
-          i.jsx(MottoPlaque, {}),
-          i.jsx("div", {
-            style: {
-              marginTop: 8,
-              color: f.amber,
-              fontSize: 12,
-              letterSpacing: 1.2,
-              fontWeight: 700,
-            },
-            children: "PAPER ONLY · NO LIVE ORDERS",
-          }),
+
           i.jsxs("div", {
-            className: "td-subbar",
-            children: [
-              i.jsxs("p", {
-                className: "td-mast-sub",
-                style: { margin: 0 },
-                children: [
-                  "27 bots · El Hefé + 26 specialists · Wave 3 · Paper Mode · Coinbase Advanced Intro fee model (futures 0.095%/0.10%, spot 0.50%/0.90%) · updated ",
-                  Ul,
-                ],
-              }),
-              i.jsxs("div", {
-                style: {
-                  display: "flex",
-                  gap: 10,
-                  alignItems: "center",
-                  flexWrap: "wrap",
-                },
-                children: [
-                  i.jsx(b5, { onPick: ye }),
-                  i.jsx("button", {
-                    className: "td-btn",
-                    onClick: () => pe(!0),
-                    style: { borderColor: "#d4af37", color: "#f5d76e" },
-                    children: "iPhone Widget",
-                  }),
-                  i.jsx(ma, {
-                    label: he
-                      ? "Bullpen Halted · Paper"
-                      : "Bullpen Live · Paper",
-                  }),
-                  i.jsx(Ca, { onClick: () => Ne(!0) }),
-                  i.jsx(ba, {}),
-                ],
-              }),
-            ],
-          }),
-          i.jsxs("div", {
-            className: "td-stats",
+            className: "td-stats top",
             children: [
               i.jsxs("button", {
                 className: "td-stat" + (p === "equity" ? " on" : ""),
@@ -21597,6 +21799,7 @@ function o4() {
               className: "td-bigwrap",
               children: i.jsx(L5, { kpi: p, onClose: () => g(null) }),
             }),
+          i.jsx(TradingBotsGrid, { feedTick: L, onBot: (O) => { a(O); m(O); } }),
           i.jsxs("div", {
             className: "td-panel",
             style: { marginTop: 16 },
@@ -21720,7 +21923,8 @@ function o4() {
                       (a(O), m(O));
                     },
                   }),
-                }),
+                }),i.jsx(DropSection, { id: "podzoom", title: "Pod Zoom · 5 Pods", forceOpen: !!(S || E), children: i.jsxs(i.Fragment, { children: [
+
               i.jsxs("div", {
                 className: "td-podbar",
                 "data-section": "podzoom",
@@ -21788,18 +21992,70 @@ function o4() {
                 style: { color: f.dim, fontSize: 12.5, margin: "10px 0 0" },
                 children:
                   "Tap anywhere inside a pod on the full floor, or a Pod Zoom button, to zoom that pod across the whole bullpen canvas. Tap a zoomed-in desk to open that specialist's strategy and mission sheet. Tap El Hefé on the command podium to put the live mission feed on the big wall. Tap the Floor Radar or any blip on it to expand the radar across the bullpen.",
-              }),
+              }), ] }) }),,
             ],
           }),
-          i.jsx(GlanceSummary, { feedTick: L, onBot: (O, pod) => { U(pod === "podium" ? "core" : pod || "listings"); N(O); } }),
-          i.jsxs("div", {
+          i.jsx(DropSection, { id: "charts", title: "Pie Charts & Summary Charts · Listings Pie, Daily P&L vs Target, 5-Pod Comparison, Equity Curve", forceOpen: false, children: i.jsxs(i.Fragment, { children: [i.jsx(GlanceSummary, { feedTick: L, onBot: (O, pod) => { U(pod === "podium" ? "core" : pod || "listings"); N(O); } })] }) }),
+          i.jsx(DropSection, { id: "banner", title: "Banner, Official Motto & Desk Controls", forceOpen: false, children: i.jsxs(i.Fragment, { children: [i.jsx("div", {
+            className: "td-hero-banner",
+            children: i.jsx("img", {
+              src: "/el-hefe-trading-desk/hero-banner-gold.jpg",
+              alt: "24/7 AI Crypto Trading Desk, Wolf of Wall Street Bullpen: gold bull, gold-and-chrome typography, and a howling wolf on a carbon-fiber banner",
+            }),
+          }), i.jsx(MottoPlaque, {}), i.jsx("div", {
+            style: {
+              marginTop: 8,
+              color: f.amber,
+              fontSize: 12,
+              letterSpacing: 1.2,
+              fontWeight: 700,
+            },
+            children: "PAPER ONLY · NO LIVE ORDERS",
+          }), i.jsxs("div", {
+            className: "td-subbar",
+            children: [
+              i.jsxs("p", {
+                className: "td-mast-sub",
+                style: { margin: 0 },
+                children: [
+                  "27 bots · El Hefé + 26 specialists · Wave 3 · Paper Mode · Coinbase Advanced Intro fee model (futures 0.095%/0.10%, spot 0.50%/0.90%) · updated ",
+                  Ul,
+                ],
+              }),
+              i.jsxs("div", {
+                style: {
+                  display: "flex",
+                  gap: 10,
+                  alignItems: "center",
+                  flexWrap: "wrap",
+                },
+                children: [
+                  i.jsx(b5, { onPick: ye }),
+                  i.jsx("button", {
+                    className: "td-btn",
+                    onClick: () => pe(!0),
+                    style: { borderColor: "#d4af37", color: "#f5d76e" },
+                    children: "iPhone Widget",
+                  }),
+                  i.jsx(ma, {
+                    label: he
+                      ? "Bullpen Halted · Paper"
+                      : "Bullpen Live · Paper",
+                  }),
+                  i.jsx(Ca, { onClick: () => Ne(!0) }),
+                  i.jsx(ba, {}),
+                ],
+              }),
+            ],
+          }), i.jsx(y5, { seq: w.seq })] }) }),
+          i.jsx(DropSection, { id: "hefe", title: "El Hefé · Chief of Staff Panel", defaultOpen: true, forceOpen: false, children: i.jsxs(i.Fragment, { children: [i.jsxs("div", {
             className:
               "td-panel td-panel-expand" + (P ? " open" : " td-goldscroll"),
             style: {
               marginTop: 16,
               borderColor: de.color,
               boxShadow: "0 0 18px " + de.color + "33",
-              maxHeight: P ? "none" : de.id === "hefe" ? 360 : "72vh",
+              maxHeight: P || de.id === "hefe" ? "none" : "72vh",
             },
             children: [
               i.jsxs("div", {
@@ -21873,7 +22129,7 @@ function o4() {
                   E1(de),
                 ],
               }),
-              i.jsx(i0, { rows: ro(de).map((O) => [O[0], O[1]]) }),
+              de.id === "hefe" ? i.jsx(HefeVisuals, { feedTick: L }) : i.jsx(i0, { rows: ro(de).map((O) => [O[0], O[1]]) }),
               i.jsx("div", {
                 style: {
                   marginTop: 14,
@@ -21920,13 +22176,13 @@ function o4() {
                 ),
               }),
             ],
-          }),
-          i.jsx(D5, {
+          })] }) }),
+          i.jsx(DropSection, { id: "comms", title: "Bullpen Floor Comms Board", forceOpen: false, children: i.jsxs(i.Fragment, { children: [i.jsx(D5, {
             onPick: (O) => {
               (a(O), m(O));
             },
-          }),
-          i.jsxs("div", {
+          })] }) }),
+          i.jsx(DropSection, { id: "candles", title: "Candle Screens · Coins Worked by the Floor", forceOpen: false, children: i.jsxs(i.Fragment, { children: [i.jsxs("div", {
             ref: q,
             children: [
               i.jsx(E5, { screens: z, onLoad: ve }),
@@ -22032,8 +22288,8 @@ function o4() {
                 );
               }),
             ],
-          }),
-          i.jsxs("div", {
+          })] }) }),
+          i.jsx(DropSection, { id: "spot", title: "Crypto Spot Trader Desk", forceOpen: false, children: i.jsxs(i.Fragment, { children: [i.jsxs("div", {
             className: "td-panel",
             style: { marginTop: 16 },
             children: [
@@ -22158,11 +22414,11 @@ function o4() {
                 ],
               }),
             ],
-          }),
-          i.jsx(v5, {}),
+          })] }) }),
+          i.jsx(DropSection, { id: "lev", title: "1x vs 2x vs 3x Leverage Benchmark", forceOpen: false, children: i.jsxs(i.Fragment, { children: [i.jsx(v5, {})] }) }),
           i.jsx(w5, {}),
-          i.jsx(k5, {}),
-          i.jsxs("div", {
+          i.jsx(DropSection, { id: "trades", title: "Recent Paper Trades", forceOpen: false, children: i.jsxs(i.Fragment, { children: [i.jsx(k5, {})] }) }),
+          i.jsx(DropSection, { id: "snapshot", title: "Market Snapshot", forceOpen: false, children: i.jsxs(i.Fragment, { children: [i.jsxs("div", {
             className: "td-panel",
             style: { marginTop: 16 },
             children: [
@@ -22225,7 +22481,7 @@ function o4() {
                   "), spot-paper-log.json, futures-paper-log.json, risk-status.json, strategy-lab/leaderboard.json (Wave 3), leverage_benchmark.json, desk-summary.json. Paper mode only — no live orders placed.",
               }),
             ],
-          }),
+          })] }) }),
         ],
       }),
       M && i.jsx(r4, { onClose: () => pe(!1) }),
