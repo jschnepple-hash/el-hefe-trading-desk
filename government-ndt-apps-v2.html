@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>U.S. Government &amp; NDT Contract Applications — Live Desk (v2)</title>
+<style>
+html, body { margin: 0; padding: 0; background: #030804; }
+body { color: #b8f5c8; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; padding: 16px; font-size: 13px; line-height: 1.45; }
+.wrap { max-width: 1200px; margin: 0 auto; }
+a { color: #00ff66; text-decoration: none; }
+.panel { background: #07120a; border: 1px solid #14532d; border-radius: 8px; padding: 14px 16px; margin: 0 0 14px 0; }
+.header { border-left: 4px solid #00ff66; }
+h1 { margin: 0; font-size: 19px; color: #00ff66; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.3; }
+h1::before { content: "> "; color: #39ff14; }
+.sub { margin: 4px 0 0 0; font-size: 12px; color: #7ce89a; }
+h2 { margin: 0 0 10px 0; font-size: 15px; color: #00ff66; letter-spacing: 0.05em; text-transform: uppercase; }
+h2::before { content: "> "; color: #39ff14; }
+.edge { font-size: 12px; color: #9cf5b0; }
+.nav { margin: 0 0 14px 0; }
+.pill { display: inline-block; padding: 6px 11px; margin: 0 6px 6px 0; border: 1px solid #14532d; border-radius: 6px; background: #07120a; color: #00ff66; font-weight: 700; font-size: 11.5px; }
+.pill:hover, .kpi:hover, .opp-link:hover { border-color: #00ff66; }
+.kpis { margin: 0 0 14px 0; }
+.kpi { display: inline-block; vertical-align: top; box-sizing: border-box; width: calc(25% - 8px); margin: 0 6px 8px 0; padding: 12px; background: #07120a; border: 1px solid #14532d; border-radius: 8px; color: #b8f5c8; }
+.kpi .k { display: block; font-size: 10.5px; font-weight: 700; color: #6ee787; text-transform: uppercase; letter-spacing: 0.05em; }
+.kpi .v { display: block; font-size: 26px; font-weight: 700; color: #00ff66; margin: 4px 0; }
+.kpi .s { display: block; font-size: 10.5px; color: #7cb88b; }
+.scan-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.scan-table th { text-align: left; padding: 6px 8px; border-bottom: 1px solid #14532d; color: #6ee787; font-size: 10.5px; text-transform: uppercase; }
+.scan-table td { padding: 6px 8px; border-bottom: 1px solid #0d2a15; vertical-align: top; }
+.scan-wrap { overflow-x: auto; }
+.section { margin: 0 0 18px 0; }
+.opp { background: #07120a; border: 1px solid #14532d; border-radius: 8px; padding: 12px 14px; margin: 0 0 10px 0; }
+.opp-link { display: block; padding: 4px 6px; margin: -4px -6px 8px -6px; border: 1px solid #0d2a15; border-radius: 6px; color: #b8f5c8; }
+.badges { display: block; margin: 0 0 4px 0; font-size: 11px; }
+.badge { display: inline-block; padding: 1px 7px; margin: 0 6px 0 0; border-radius: 4px; font-weight: 700; font-size: 10.5px; letter-spacing: 0.05em; }
+.b-GO { background: #0a2412; color: #00ff66; border: 1px solid #00ff66; }
+.b-WATCH { background: #241d05; color: #ffb800; border: 1px solid #ffb800; }
+.b-PASS { background: #260a11; color: #ff3b5c; border: 1px solid #ff3b5c; }
+.lane-tag { display: inline-block; padding: 1px 7px; margin: 0 6px 0 0; border-radius: 4px; border: 1px solid #14532d; background: #030804; color: #6ee787; font-size: 10px; font-weight: 700; }
+.sol { color: #00e866; font-weight: 700; }
+.title { display: block; font-size: 14.5px; font-weight: 700; color: #e2ffe8; line-height: 1.35; }
+.meta { margin: 0 0 6px 0; font-size: 12px; }
+.meta b { color: #6ee787; font-weight: 700; }
+.due { color: #00ff66; font-weight: 700; }
+.notes { margin: 0 0 8px 0; font-size: 12px; color: #90d8a2; }
+.open { display: inline-block; padding: 5px 10px; border: 1px solid #00ff66; border-radius: 6px; background: #0a2412; color: #00ff66; font-weight: 700; font-size: 11.5px; margin: 0 0 8px 0; }
+details { border: 1px dashed #14532d; border-radius: 6px; padding: 8px 10px; background: #030804; }
+summary { cursor: pointer; color: #00ff66; font-weight: 700; font-size: 11.5px; text-transform: uppercase; }
+details ul { margin: 8px 0 0 0; padding: 0 0 0 18px; font-size: 12px; }
+details li { margin: 0 0 3px 0; }
+.footer { text-align: center; font-size: 10.5px; color: #5ca670; padding: 4px 0 12px 0; }
+@media (max-width: 780px) {
+  .kpi { width: calc(50% - 6px); }
+  h1 { font-size: 15px; }
+}
+@media (max-width: 480px) { body { padding: 10px; } .kpi .v { font-size: 22px; } }
+</style>
+</head>
+<body>
+  <div class="wrap" id="top">
+    <div class="panel header">
+      <h1>U.S. GOVERNMENT &amp; NDT CONTRACT APPLICATIONS — LIVE DESK</h1>
+      <p class="sub">EL HEFÉ CONTRACT TERMINAL · SAM.GOV + OREGONBUYS + NAICS 541380 NDT INSPECTION PIPELINE · NEXT SCAN: 2:00 AM PT · MON–FRI</p>
+    </div>
+
+    <div class="panel edge">
+      <b style="color:#00ff66">JASON CORE EDGE:</b> 28 Years NDT · UT / RT / MT / PT / Eddy Current · NAICS 541380 · AS9100 · CNC / Mastercam · Mechanical Engineering · Oregon City / Portland, OR
+    </div>
+
+    <div class="kpis">
+      <a class="kpi" href="#scan"><span class="k">TOTAL TRACKED OPPORTUNITIES</span><span class="v">28</span><span class="s">100% verified SAM.gov &amp; OregonBuys → scan summary</span></a>
+      <a class="kpi" href="#top"><span class="k">ACTIVE GO TARGETS</span><span class="v">12</span><span class="s">14 WATCH · 2 PASS → jump to lanes</span></a>
+      <a class="kpi" href="#ndt"><span class="k">NDT / INSPECTION LANE</span><span class="v">3</span><span class="s">NAICS 541380 → open NDT section</span></a>
+      <a class="kpi" href="#scan"><span class="k">NEXT OVERNIGHT SCAN</span><span class="v">02:00 PT</span><span class="s">Mon–Fri · SAM.gov + OregonBuys → scan summary</span></a>
+    </div>
+
+    <div class="nav">
+      <a class="pill" href="#ndt">▸ NDT INSPECTION [3]</a>
+      <a class="pill" href="#federal">▸ FEDERAL · SAM.GOV [8]</a>
+      <a class="pill" href="#oregon">▸ OREGONBUYS [9]</a>
+      <a class="pill" href="#aerospace">▸ AEROSPACE / CNC / MFG [8]</a>
+      <a class="pill" href="#scan">▸ SCAN SUMMARY</a>
+    </div>
+
+    <div class="panel" id="scan">
+      <h2>2:00 AM PT WEEKDAY OVERNIGHT TENDER SCAN SUMMARY</h2>
+      <div class="scan-wrap">
+        <table class="scan-table">
+          <thead><tr><th>TIMESTAMP</th><th>SOURCE</th><th>STATUS</th><th>DETAILS</th></tr></thead>
+          <tbody>
+            <tr><td style="white-space:nowrap;color:#6ee787">Dec 20, 2026 · 13:40 PT</td><td style="font-weight:700;color:#e2ffe8">Opportunities Tracker (Google Sheet)</td><td><span class="badge b-GO">SYNCED</span></td><td>4 [EXAMPLE] template rows detected; desk uses verified SAM.gov &amp; OregonBuys scan archives only (no example rows).</td></tr>
+            <tr><td style="white-space:nowrap;color:#6ee787">Dec 20, 2026 · Lane Added</td><td style="font-weight:700;color:#e2ffe8">NDT Inspection Lane (NAICS 541380)</td><td><span class="badge b-GO">ARMED</span></td><td>UT / RT / MT / PT / Eddy Current + Aerospace/Defense/Infrastructure NDT filter armed for next 2:00 AM PT weekday scan.</td></tr>
+            <tr><td style="white-space:nowrap;color:#6ee787">Dec 18, 2026 · 21:10 PT</td><td style="font-weight:700;color:#e2ffe8">SAM.gov Archive (sam_scan + rebid)</td><td><span class="badge b-GO">468 SEEN</span></td><td>468 unique federal notices scanned, 441 detailed, 83 Oregon PoP records indexed; deduplication active.</td></tr>
+            <tr><td style="white-space:nowrap;color:#6ee787">Dec 18, 2026 · 21:07 PT</td><td style="font-weight:700;color:#e2ffe8">OregonBuys Archive (oball + detail)</td><td><span class="badge b-GO">9 CURATED</span></td><td>Clackamas County, Canby OLCC, Columbia County Bridge, Oregon Military Dept, Portland CC &amp; Beaverton SD bids verified.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <section class="section" id="ndt">
+      <h2>NDT INSPECTION · NAICS 541380 [3]</h2>
+      <p class="notes"><b>NDT LANE STATUS:</b> Dedicated UT / RT / MT / PT / Eddy Current &amp; Aerospace/Defense/Infrastructure NDT searches (NAICS 541380) were added Dec 20, 2026. Shown: currently indexed inspection/testing records. Fresh NAICS 541380 matches arrive with the next 2:00 AM PT weekday overnight scan. Also see S-C00055-00018632 (Scappoose Bridge, OregonBuys) and W911WN27RA001 (USACE Metal Fab MATOC) for NDT weld-inspection sub-tier scope.</p>
+      <div class="opp">
+        <a class="opp-link" href="https://sam.gov/opp/b285ab9d09644caeb3a1f57f399ba460/view" target="_blank" rel="noopener noreferrer">
+          <span class="badges"><span class="badge b-GO">GO</span><span class="lane-tag">NDT</span><span class="sol">693C73-27-R-000006</span> <span style="color:#5ca670">· SAM.gov (rebid.json)</span></span>
+          <span class="title">2027 Construction Inspection Services Multiple Award Task Order Contract (MATOC)</span>
+        </a>
+        <p class="meta"><b>AGENCY:</b> TRANSPORTATION, DEPARTMENT OF / FEDERAL HIGHWAY ADMINISTRATION<br><b>LOCATION:</b> National / Multi-Region<br><b>DUE:</b> <span class="due">01/04/2027</span><br><b>NAICS / SET-ASIDE:</b> 541330 · Unrestricted / See Notice</p>
+        <p class="notes">Multi-award construction inspection services MATOC — strong fit for 28-yr NDT / structural weld &amp; QA inspection teaming.</p>
+        <a class="open" href="https://sam.gov/opp/b285ab9d09644caeb3a1f57f399ba460/view" target="_blank" rel="noopener noreferrer">[OPEN PORTAL ↗]</a>
+        <details>
+          <summary>Application Checklist · 693C73-27-R-000006</summary>
+          <ul>
+            <li>[ ] Verify SAM.gov UEI / CAGE or OregonBuys vendor registration</li>
+            <li>[ ] Download full solicitation package, drawings &amp; SOW</li>
+            <li>[ ] Identify 2–3 local Oregon/PNW subcontractors &amp; request quotes</li>
+            <li>[ ] Attach NDT Level II / AS9100 / Mechanical Eng. capability statement</li>
+            <li>[ ] Confirm insurance, bonding, set-aside &amp; compliance reps/certs</li>
+            <li>[ ] Final pricing review &amp; submit bid before deadline</li>
+          </ul>
+        </details>
+      </div>
+      <div class="opp">
+        <a class="opp-link" href="https://sam.gov/opp/bf480f24df504779b59c9f12610382a7/view" target="_blank" rel="noopener noreferrer">
+          <span class="badges"><span class="badge b-PASS">PASS</span><span class="lane-tag">NDT</span><span class="sol">FA860127Q0026</span> <span style="color:#5ca670">· SAM.gov (rebid.json)</span></span>
+          <span class="title">DNA sequencing and bioinformatics services</span>
+        </a>
+        <p class="meta"><b>AGENCY:</b> DEPT OF DEFENSE / DEPT OF THE AIR FORCE<br><b>LOCATION:</b> Ohio (WPAFB)<br><b>DUE:</b> <span class="due">01/05/2027</span><br><b>NAICS / SET-ASIDE:</b> 541380 · SBA</p>
+        <p class="notes">Matches NAICS 541380 Testing Laboratories but scope is DNA sequencing/bioinformatics. Logged to validate UT/RT/MT/PT/Eddy Current keyword filter for next 2:00 AM PT scan.</p>
+        <a class="open" href="https://sam.gov/opp/bf480f24df504779b59c9f12610382a7/view" target="_blank" rel="noopener noreferrer">[OPEN PORTAL ↗]</a>
+        <details>
+          <summary>Application Checklist · FA860127Q0026</summary>
+          <ul>
+            <li>[ ] Verify SAM.gov UEI / CAGE or OregonBuys vendor registration</li>
+            <li>[ ] Download full solicitation package, drawings &amp; SOW</li>
+            <li>[ ] Identify 2–3 local Oregon/PNW subcontractors &amp; request quotes</li>
+            <li>[ ] Attach NDT Level II / AS9100 / Mechanical Eng. capability statement</li>
+            <li>[ ] Confirm insurance, bonding, set-aside &amp; compliance reps/certs</li>
+            <li>[ ] Final pricing review &amp; submit bid before deadline</li>
+          </ul>
+        </details>
+      </div>
+      <div class="opp">
+        <a class="opp-link" href="https://sam.gov/opp/2e953966c57645a5b2ad6e6e2d7191e9/view" target="_blank" rel="noopener noreferrer">
+          <span class="badges"><span class="badge b-WATCH">WATCH</span><span class="lane-tag">NDT</span><span class="sol">36C24727Q0089</span> <span style="color:#5ca670">· SAM.gov (rebid.json)</span></span>
+          <span class="title">H359--ELECTRICAL MAINTENANCE AND TESTING SERVICES (VA-27-00020345)</span>
+        </a>
+        <p class="meta"><b>AGENCY:</b> VETERANS AFFAIRS, DEPARTMENT OF / VETERANS AFFAIRS, DEPARTMENT OF<br><b>LOCATION:</b> VA Regional<br><b>DUE:</b> <span class="due">01/07/2027</span><br><b>NAICS / SET-ASIDE:</b> 238210 · SDVOSBC</p>
+        <p class="notes">VA electrical maintenance &amp; testing services; evaluate sub-contracting / testing-inspection partner fit.</p>
+        <a class="open" href="https://sam.gov/opp/2e953966c57645a5b2ad6e6e2d7191e9/view" target="_blank" rel="noopener noreferrer">[OPEN PORTAL ↗]</a>
+        <details>
+          <summary>Application Checklist · 36C24727Q0089</summary>
+          <ul>
+            <li>[ ] Verify SAM.gov UEI / CAGE or OregonBuys vendor registration</li>
+            <li>[ ] Download full solicitation package, drawings &amp; SOW</li>
+            <li>[ ] Identify 2–3 local Oregon/PNW subcontractors &amp; request quotes</li>
+            <li>[ ] Attach NDT Level II / AS9100 / Mechanical Eng. capability statement</li>
+            <li>[ ] Confirm insurance, bonding, set-aside &amp; compliance reps/certs</li>
+            <li>[ ] Final pricing review &amp; submit bid before deadline</li>
+          </ul>
+        </details>
+      </div>
+      <a class="pill" href="#top">↑ BACK TO TOP</a>
+    </section>
+
+    <section class="section" id="federal">
+      <h2>FEDERAL · SAM.GOV [8]</h2>
+      <div class="opp">
+        <a class="opp-link" href="https://sam.gov/opp/e364130f536842a299a5d5447ab6501b/view" target="_blank" rel="noopener noreferrer">
+          <span class="badges"><span class="badge b-GO">GO</span><span class="lane-tag">FEDERAL</span><span class="sol">70ZU0327QSBPL0003</span> <span style="color:#5ca670">· SAM.gov (orpop.json)</span></span>
+          <span class="title">USCG STA COOS BAY (47302-47242) FY27 DD REPAIR</span>
+        </a>
+        <p class="meta"><b>AGENCY:</b> HOMELAND SECURITY, DEPARTMENT OF / U.S. COAST GUARD<br><b>LOCATION:</b> Charleston / Coos Bay, OR<br><b>DUE:</b> <span class="due">12/24/2026</span><br><b>NAICS / SET-ASIDE:</b> See SAM.gov · Unrestricted / See Notice</p>
+        <p class="notes">U.S. Coast Guard Station Coos Bay FY27 drydock repair. Marine hull/structural repair with weld &amp; NDT inspection touchpoints. Tight 12/24 deadline.</p>
+        <a class="open" href="https://sam.gov/opp/e364130f536842a299a5d5447ab6501b/view" target="_blank" rel="noopener noreferrer">[OPEN PORTAL ↗]</a>
+        <details>
+          <summary>Application Checklist · 70ZU0327QSBPL0003</summary>
+          <ul>
+            <li>[ ] Verify SAM.gov UEI / CAGE or OregonBuys vendor registration</li>
+            <li>[ ] Download full solicitation package, drawings &amp; SOW</li>
+            <li>[ ] Identify 2–3 local Oregon/PNW subcontractors &amp; request quotes</li>
+            <li>[ ] Attach NDT Level II / AS9100 / Mechanical Eng. capability statement</li>
+            <li>[ ] Confirm insurance, bonding, set-aside &amp; compliance reps/certs</li>
+            <li>[ ] Final pricing review &amp; submit bid before deadline</li>
+          </ul>
+        </details>
+      </div>
+      <div class="opp">
+        <a class="opp-link" href="https://sam.gov/opp/94268714e124485dae00907e12055bcd/view" target="_blank" rel="noopener noreferrer">
+          <span class="badges"><span class="badge b-WATCH">WATCH</span><span class="lane-tag">FEDERAL</span><span class="sol">1305M227Q0019</span> <span style="color:#5ca670">· SAM.gov (orpop.json)</span></span>
+          <span class="title">Hydrogen gas for NWS Upper Air Site in Salem, OR</span>
+        </a>
+        <p class="meta"><b>AGENCY:</b> COMMERCE, DEPARTMENT OF / NATIONAL OCEANIC AND ATMOSPHERIC ADMINISTRATION<br><b>LOCATION:</b> Salem, OR<br><b>DUE:</b> <span class="due">12/28/2026</span><br><b>NAICS / SET-ASIDE:</b> See SAM.gov · Unrestricted / See Notice</p>
+        <p class="notes">Hydrogen gas supply for NWS Upper Air Site in Salem, OR. Industrial gas distributor sub-quote angle.</p>
+        <a class="open" href="https://sam.gov/opp/94268714e124485dae00907e12055bcd/view" target="_blank" rel="noopener noreferrer">[OPEN PORTAL ↗]</a>
+        <details>
+          <summary>Application Checklist · 1305M227Q0019</summary>
+          <ul>
+            <li>[ ] Verify SAM.gov UEI / CAGE or OregonBuys vendor registration</li>
+            <li>[ ] Download full solicitation package, drawings &amp; SOW</li>
+            <li>[ ] Identify 2–3 local Oregon/PNW subcontractors &amp; request quotes</li>
+            <li>[ ] Attach NDT Level II / AS9100 / Mechanical Eng. capability statement</li>
+            <li>[ ] Confirm insurance, bonding, set-aside &amp; compliance reps/certs</li>
+            <li>[ ] Final pricing review &amp; submit bid before deadline</li>
+          </ul>
+        </details>
+      </div>
+      <div class="opp">
+        <a class="opp-link" href="https://sam.gov/opp/66bdad8ae09b41aea83c29ee48a4d36a/view" target="_blank" rel="noopener noreferrer">
+          <span class="badges"><span class="badge b-GO">GO</span><span class="lane-tag">FEDERAL</span><span class="sol">36C10F26R0084</span> <span style="color:#5ca670">· SAM.gov (sam_scan.json)</span></span>
+          <span class="title">Z2DZ--Project Number 653-105, Seismic Retrofit of Building 16,    Roseburg VAMC, Oregon</span>
+        </a>
+        <p class="meta"><b>AGENCY:</b> VETERANS AFFAIRS, DEPARTMENT OF / VETERANS AFFAIRS, DEPARTMENT OF<br><b>LOCATION:</b> Roseburg, OR<br><b>DUE:</b> <span class="due">01/06/2027</span><br><b>NAICS / SET-ASIDE:</b> 236220 · SDVOSBC</p>
+        <p class="notes">Seismic retrofit of Building 16 at Roseburg VAMC. Structural steel, anchoring &amp; special inspection / NDT weld testing sub opportunity.</p>
+        <a class="open" href="https://sam.gov/opp/66bdad8ae09b41aea83c29ee48a4d36a/view" target="_blank" rel="noopener noreferrer">[OPEN PORTAL ↗]</a>
+        <details>
+          <summary>Application Checklist · 36C10F26R0084</summary>
+          <ul>
+            <li>[ ] Verify SAM.gov UEI / CAGE or OregonBuys vendor registration</li>
+            <li>[ ] Download full solicitation package, drawings &amp; SOW</li>
+            <li>[ ] Identify 2–3 local Oregon/PNW subcontractors &amp; request quotes</li>
+            <li>[ ] Attach NDT Level II / AS9100 / Mechanical Eng. capability statement</li>
+            <li>[ ] Confirm insurance, bonding, set-aside &amp; compliance reps/certs</li>
+            <li>[ ] Final pricing review &amp; submit bid before deadline</li>
+          </ul>
+        </details>
+      </div>
+      <div class="opp">
+        <a class="opp-link" href="https://sam.gov/opp/829d0582d8c249b68f3a79d84e11552b/view" target="_blank" rel="noopener noreferrer">
+          <span class="badges"><span class="badge b-WATCH">WATCH</span><span class="lane-tag">FEDERAL</span><span class="sol">75H71327Q00009</span> <span style="color:#5ca670">· SAM.gov (rebid.json)</span></span>
+          <span class="title">Pharmacy Vault and Prescription Retrieval System for Western Oregon Service Unit</span>
+        </a>
+        <p class="meta"><b>AGENCY:</b> HEALTH AND HUMAN SERVICES, DEPARTMENT OF / INDIAN HEALTH SERVICE<br><b>LOCATION:</b> Salem, OR<br><b>DUE:</b> <span class="due">01/08/2027</span><br><b>NAICS / SET-ASIDE:</b> 532490 · NONE</p>
+        <p class="notes">Unrestricted RFQ for Western Oregon Service Unit pharmacy vault &amp; retrieval system in Salem, OR.</p>
+        <a class="open" href="https://sam.gov/opp/829d0582d8c249b68f3a79d84e11552b/view" target="_blank" rel="noopener noreferrer">[OPEN PORTAL ↗]</a>
+        <details>
+          <summary>Application Checklist · 75H71327Q00009</summary>
+          <ul>
+            <li>[ ] Verify SAM.gov UEI / CAGE or OregonBuys vendor registration</li>
+            <li>[ ] Download full solicitation package, drawings &amp; SOW</li>
+            <li>[ ] Identify 2–3 local Oregon/PNW subcontractors &amp; request quotes</li>
+            <li>[ ] Attach NDT Level II / AS9100 / Mechanical Eng. capability statement</li>
+            <li>[ ] Confirm insurance, bonding, set-aside &amp; compliance reps/certs</li>
+            <li>[ ] Final pricing review &amp; submit bid before deadline</li>
+          </ul>
+        </details>
+      </div>
+      <div class="opp">
+        <a class="opp-link" href="https://sam.gov/opp/f6559ca35ad54965ab4b6aca7981f524/view" target="_blank" rel="noopener noreferrer">
+          <span class="badges"><span class="badge b-PASS">PASS</span><span class="lane-tag">FEDERAL</span><span class="sol">124PSA27Q0033</span> <span style="color:#5ca670">· SAM.gov (sam_scan.json)</span></span>
+          <span class="title">Landscape maintenance contract for USDA-ARS in Corvallis, OR</span>
+        </a>
+        <p class="meta"><b>AGENCY:</b> AGRICULTURE, DEPARTMENT OF / USDA, DEPARTMENTAL ADMINISTRATION<br><b>LOCATION:</b> Corvallis, OR<br><b>DUE:</b> <span class="due">01/08/2027</span><br><b>NAICS / SET-ASIDE:</b> 561730 · SBA</p>
+        <p class="notes">Landscape maintenance in Corvallis, OR. Lower margin/non-technical compared to NDT, CNC &amp; mechanical targets.</p>
+        <a class="open" href="https://sam.gov/opp/f6559ca35ad54965ab4b6aca7981f524/view" target="_blank" rel="noopener noreferrer">[OPEN PORTAL ↗]</a>
+        <details>
+          <summary>Application Checklist · 124PSA27Q0033</summary>
+          <ul>
+            <li>[ ] Verify SAM.gov UEI / CAGE or OregonBuys vendor registration</li>
+            <li>[ ] Download full solicitation package, drawings &amp; SOW</li>
+            <li>[ ] Identify 2–3 local Oregon/PNW subcontractors &amp; request quotes</li>
+            <li>[ ] Attach NDT Level II / AS9100 / Mechanical Eng. capability statement</li>
+            <li>[ ] Confirm insurance, bonding, set-aside &amp; compliance reps/certs</li>
+            <li>[ ] Final pricing review &amp; submit bid before deadline</li>
+          </ul>
+        </details>
+      </div>
+      <div class="opp">
+        <a class="opp-link" href="https://sam.gov/opp/b110b508128f481c9f76f0f707d4697f/view" target="_blank" rel="noopener noreferrer">
+          <span class="badges"><span class="badge b-GO">GO</span><span class="lane-tag">FEDERAL</span><span class="sol">W9127N27QA017</span> <span style="color:#5ca670">· SAM.gov (rebid.json)</span></span>
+          <span class="title">Transformer Cooling Water Supply - Lookout Point Powerhouse Drawdown</span>
+        </a>
+        <p class="meta"><b>AGENCY:</b> DEPT OF DEFENSE / DEPT OF THE ARMY<br><b>LOCATION:</b> Lowell, OR (Lane County)<br><b>DUE:</b> <span class="due">01/11/2027</span><br><b>NAICS / SET-ASIDE:</b> 333415 · SBA</p>
+        <p class="notes">USACE Portland District powerhouse transformer cooling water supply in Lane County, OR. Strong mechanical/industrial systems &amp; local OR sub fit.</p>
+        <a class="open" href="https://sam.gov/opp/b110b508128f481c9f76f0f707d4697f/view" target="_blank" rel="noopener noreferrer">[OPEN PORTAL ↗]</a>
+        <details>
+          <summary>Application Checklist · W9127N27QA017</summary>
+          <ul>
+            <li>[ ] Verify SAM.gov UEI / CAGE or OregonBuys vendor registration</li>
+            <li>[ ] Download full solicitation package, drawings &amp; SOW</li>
+            <li>[ ] Identify 2–3 local Oregon/PNW subcontractors &amp; request quotes</li>
+            <li>[ ] Attach NDT Level II / AS9100 / Mechanical Eng. capability statement</li>
+            <li>[ ] Confirm insurance, bonding, set-aside &amp; compliance reps/certs</li>
+            <li>[ ] Final pricing review &amp; submit bid before deadline</li>
+          </ul>
+        </details>
+      </div>
+      <div class="opp">
+        <a class="opp-link" href="https://sam.gov/opp/f0e98b606acc4375a74b535106b8ac48/view" target="_blank" rel="noopener noreferrer">
+          <span class="badges"><span class="badge b-WATCH">WATCH</span><span class="lane-tag">FEDERAL</span><span class="sol">W50S8Z-27-Q-0041</span> <span style="color:#5ca670">· SAM.gov (orpop.json)</span></span>
+          <span class="title">Temporary Crowd Control Fencing – Delivery, Setup, &amp; Teardown</span>
+        </a>
+        <p class="meta"><b>AGENCY:</b> DEPT OF DEFENSE / DEPT OF THE ARMY<br><b>LOCATION:</b> Oregon (ANG)<br><b>DUE:</b> <span class="due">01/15/2027</span><br><b>NAICS / SET-ASIDE:</b> See SAM.gov · Unrestricted / See Notice</p>
+        <p class="notes">Temporary crowd control fencing delivery, setup &amp; teardown. Clean local Oregon sub-brokerage candidate.</p>
+        <a class="open" href="https://sam.gov/opp/f0e98b606acc4375a74b535106b8ac48/view" target="_blank" rel="noopener noreferrer">[OPEN PORTAL ↗]</a>
+        <details>
+          <summary>Application Checklist · W50S8Z-27-Q-0041</summary>
+          <ul>
+            <li>[ ] Verify SAM.gov UEI / CAGE or OregonBuys vendor registration</li>
+            <li>[ ] Download full solicitation package, drawings &amp; SOW</li>
+            <li>[ ] Identify 2–3 local Oregon/PNW subcontractors &amp; request quotes</li>
+            <li>[ ] Attach NDT Level II / AS9100 / Mechanical Eng. capability statement</li>
+            <li>[ ] Confirm insurance, bonding, set-aside &amp; compliance reps/certs</li>
+            <li>[ ] Final pricing review &amp; submit bid before deadline</li>
+          </ul>
+        </details>
+      </div>
+      <div class="opp">
+        <a class="opp-link" href="https://sam.gov/opp/fa9a1bb521044e5a89fecb446698af94/view" target="_blank" rel="noopener noreferrer">
+          <span class="badges"><span class="badge b-WATCH">WATCH</span><span class="lane-tag">FEDERAL</span><span class="sol">69056727B000001</span> <span style="color:#5ca670">· SAM.gov (rebid.json)</span></span>
+          <span class="title">OR FS FREWN602 28(1),  Road 28 Reconstruction</span>
+        </a>
+        <p class="meta"><b>AGENCY:</b> TRANSPORTATION, DEPARTMENT OF / FEDERAL HIGHWAY ADMINISTRATION<br><b>LOCATION:</b> Silver Lake, OR<br><b>DUE:</b> <span class="due">01/19/2027</span><br><b>NAICS / SET-ASIDE:</b> 237310 · SBA</p>
+        <p class="notes">Oregon Forest Service Road 28 reconstruction; civil prime opportunity or QA/materials testing sub-tier.</p>
+        <a class="open" href="https://sam.gov/opp/fa9a1bb521044e5a89fecb446698af94/view" target="_blank" rel="noopener noreferrer">[OPEN PORTAL ↗]</a>
+        <details>
+          <summary>Application Checklist · 69056727B000001</summary>
+          <ul>
+            <li>[ ] Verify SAM.gov UEI / CAGE or OregonBuys vendor registration</li>
+            <li>[ ] Download full solicitation package, drawings &amp; SOW</li>
+            <li>[ ] Identify 2–3 local Oregon/PNW subcontractors &amp; request quotes</li>
+            <li>[ ] Attach NDT Level II / AS9100 / Mechanical Eng. capability statement</li>
+            <li>[ ] Confirm insurance, bonding, set-aside &amp; compliance reps/certs</li>
+            <li>[ ] Final pricing review &amp; submit bid before deadline</li>
+          </ul>
+        </details>
+      </div>
+      <a class="pill" href="#top">↑ BACK TO TOP</a>
+    </section>
+
+    <section class="section" id="oregon">
+      <h2>OREGON STATE & COUNTY · OREGONBUYS [9]</h2>
+      <div class="opp">
+        <a class="opp-link" href="https://oregonbuys.gov/bso/external/bidDetail.sdo?docId=S-C00055-00018632&amp;external=true&amp;parentUrl=close" target="_blank" rel="noopener noreferrer">
+          <span class="badges"><span class="badge b-GO">GO</span><span class="lane-tag">OREGONBUYS</span><span class="sol">S-C00055-00018632</span> <span style="color:#5ca670">· OregonBuys Scan (Dec 18, 2026)</span></span>
+          <span class="title">Scappoose Vernonia MP 2 Bridge Replacement</span>
+        </a>
+        <p class="meta"><b>AGENCY:</b> Columbia County<br><b>LOCATION:</b> Scappoose / Columbia County, OR<br><b>DUE:</b> <span class="due">01/22/2027 2:00 PM</span><br><b>NAICS / SET-ASIDE:</b> OregonBuys · Open State/Local</p>
+        <p class="notes">Scappoose Vernonia MP 2 Bridge Replacement — prime structural steel, weld &amp; NDT inspection sub-tier right in NW Oregon.</p>
+        <a class="open" href="https://oregonbuys.gov/bso/external/bidDetail.sdo?docId=S-C00055-00018632&amp;external=true&amp;parentUrl=close" target="_blank" rel="noopener noreferrer">[OPEN PORTAL ↗]</a>
+        <details>
+          <summary>Application Checklist · S-C00055-00018632</summary>
+          <ul>
+            <li>[ ] Verify SAM.gov UEI / CAGE or OregonBuys vendor registration</li>
+            <li>[ ] Download full solicitation package, drawings &amp; SOW</li>
+            <li>[ ] Identify 2–3 local Oregon/PNW subcontractors &amp; request quotes</li>
+            <li>[ ] Attach NDT Level II / AS9100 / Mechanical Eng. capability statement</li>
+            <li>[ ] Confirm insurance, bonding, set-aside &amp; compliance reps/certs</li>
+            <li>[ ] Final pricing review &amp; submit bid before deadline</li>
+          </ul>
+        </details>
+      </div>
+      <div class="opp">
+        <a class="opp-link" href="https://oregonbuys.gov/bso/external/bidDetail.sdo?docId=S-84500-00018662&amp;external=true&amp;parentUrl=close" target="_blank" rel="noopener noreferrer">
+          <span class="badges"><span class="badge b-GO">GO</span><span class="lane-tag">OREGONBUYS</span><span class="sol">S-84500-00018662</span> <span style="color:#5ca670">· OregonBuys Scan (Dec 18, 2026)</span></span>
+          <span class="title">A&amp;E Related Services - Canby Warehouse Racking</span>
+        </a>
+        <p class="meta"><b>AGENCY:</b> Oregon Liquor and Cannabis Commission<br><b>LOCATION:</b> Canby / Portland, OR<br><b>DUE:</b> <span class="due">12/30/2026 3:00 PM</span><br><b>NAICS / SET-ASIDE:</b> OregonBuys · Open State/Local</p>
+        <p class="notes">OLCC Canby Warehouse Racking A&amp;E — 15 min from Oregon City. Structural/industrial layout &amp; inspection fit; eQuote enabled.</p>
+        <a class="open" href="https://oregonbuys.gov/bso/external/bidDetail.sdo?docId=S-84500-00018662&amp;external=true&amp;parentUrl=close" target="_blank" rel="noopener noreferrer">[OPEN PORTAL ↗]</a>
+        <details>
+          <summary>Application Checklist · S-84500-00018662</summary>
+          <ul>
+            <li>[ ] Verify SAM.gov UEI / CAGE or OregonBuys vendor registration</li>
+            <li>[ ] Download full solicitation package, drawings &amp; SOW</li>
+            <li>[ ] Identify 2–3 local Oregon/PNW subcontractors &amp; request quotes</li>
+            <li>[ ] Attach NDT Level II / AS9100 / Mechanical Eng. capability statement</li>
+            <li>[ ] Confirm insurance, bonding, set-aside &amp; compliance reps/certs</li>
+            <li>[ ] Final pricing review &amp; submit bid before deadline</li>
+          </ul>
+        </details>
+      </div>
+      <div class="opp">
+        <a class="opp-link" href="https://oregonbuys.gov/bso/external/bidDetail.sdo?docId=S-C01010-00018641&amp;external=true&amp;parentUrl=close" target="_blank" rel="noopener noreferrer">
+          <span class="badges"><span class="badge b-GO">GO</span><span class="lane-tag">OREGONBUYS</span><span class="sol">S-C01010-00018641</span> <span style="color:#5ca670">· OregonBuys Scan (Dec 18, 2026)</span></span>
+          <span class="title">BID 2026-90 Medical Examiner Building Remodel and Improvement Project</span>
+        </a>
+        <p class="meta"><b>AGENCY:</b> Clackamas County<br><b>LOCATION:</b> Clackamas County, OR<br><b>DUE:</b> <span class="due">01/13/2027 2:00 PM</span><br><b>NAICS / SET-ASIDE:</b> OregonBuys · Open State/Local</p>
+        <p class="notes">Clackamas County Medical Examiner Building Remodel — home county (Oregon City). Local GC/MEP sub-brokerage &amp; QA inspection fit.</p>
+        <a class="open" href="https://oregonbuys.gov/bso/external/bidDetail.sdo?docId=S-C01010-00018641&amp;external=true&amp;parentUrl=close" target="_blank" rel="noopener noreferrer">[OPEN PORTAL ↗]</a>
+        <details>
+          <summary>Application Checklist · S-C01010-00018641</summary>
+          <ul>
+            <li>[ ] Verify SAM.gov UEI / CAGE or OregonBuys vendor registration</li>
+            <li>[ ] Download full solicitation package, drawings &amp; SOW</li>
+            <li>[ ] Identify 2–3 local Oregon/PNW subcontractors &amp; request quotes</li>
+            <li>[ ] Attach NDT Level II / AS9100 / Mechanical Eng. capability statement</li>
+            <li>[ ] Confirm insurance, bonding, set-aside &amp; compliance reps/certs</li>
+            <li>[ ] Final pricing review &amp; submit bid before deadline</li>
+          </ul>
+        </details>
+      </div>
+      <div class="opp">
+        <a class="opp-link" href="https://oregonbuys.gov/bso/external/bidDetail.sdo?docId=S-C01010-00018629&amp;external=true&amp;parentUrl=close" target="_blank" rel="noopener noreferrer">
+          <span class="badges"><span class="badge b-WATCH">WATCH</span><span class="lane-tag">OREGONBUYS</span><span class="sol">S-C01010-00018629</span> <span style="color:#5ca670">· OregonBuys Scan (Dec 18, 2026)</span></span>
+          <span class="title">BID 2026-87 Clackamas Area Interceptor Improvements — Middle Interceptor Project</span>
+        </a>
+        <p class="meta"><b>AGENCY:</b> Clackamas County<br><b>LOCATION:</b> Clackamas County, OR<br><b>DUE:</b> <span class="due">01/27/2027 2:00 PM</span><br><b>NAICS / SET-ASIDE:</b> OregonBuys · Open State/Local</p>
+        <p class="notes">Clackamas Area Interceptor Improvements — local Clackamas County civil/piping scope; check weld/NDT inspection sub needs.</p>
+        <a class="open" href="https://oregonbuys.gov/bso/external/bidDetail.sdo?docId=S-C01010-00018629&amp;external=true&amp;parentUrl=close" target="_blank" rel="noopener noreferrer">[OPEN PORTAL ↗]</a>
+        <details>
+          <summary>Application Checklist · S-C01010-00018629</summary>
+          <ul>
+            <li>[ ] Verify SAM.gov UEI / CAGE or OregonBuys vendor registration</li>
+            <li>[ ] Download full solicitation package, drawings &amp; SOW</li>
+            <li>[ ] Identify 2–3 local Oregon/PNW subcontractors &amp; request quotes</li>
+            <li>[ ] Attach NDT Level II / AS9100 / Mechanical Eng. capability statement</li>
+            <li>[ ] Confirm insurance, bonding, set-aside &amp; compliance reps/certs</li>
+            <li>[ ] Final pricing review &amp; submit bid before deadline</li>
+          </ul>
+        </details>
+      </div>
+      <div class="opp">
+        <a class="opp-link" href="https://oregonbuys.gov/bso/external/bidDetail.sdo?docId=S-C01010-00018627&amp;external=true&amp;parentUrl=close" target="_blank" rel="noopener noreferrer">
+          <span class="badges"><span class="badge b-WATCH">WATCH</span><span class="lane-tag">OREGONBUYS</span><span class="sol">S-C01010-00018627</span> <span style="color:#5ca670">· OregonBuys Scan (Dec 18, 2026)</span></span>
+          <span class="title">BID 2026-91 SE 172nd Avenue Improvements Project</span>
+        </a>
+        <p class="meta"><b>AGENCY:</b> Clackamas County<br><b>LOCATION:</b> Clackamas County, OR<br><b>DUE:</b> <span class="due">01/26/2027 2:00 PM</span><br><b>NAICS / SET-ASIDE:</b> OregonBuys · Open State/Local</p>
+        <p class="notes">Clackamas County SE 172nd Avenue Improvements Project — local county infrastructure bid.</p>
+        <a class="open" href="https://oregonbuys.gov/bso/external/bidDetail.sdo?docId=S-C01010-00018627&amp;external=true&amp;parentUrl=close" target="_blank" rel="noopener noreferrer">[OPEN PORTAL ↗]</a>
+        <details>
+          <summary>Application Checklist · S-C01010-00018627</summary>
+          <ul>
+            <li>[ ] Verify SAM.gov UEI / CAGE or OregonBuys vendor registration</li>
+            <li>[ ] Download full solicitation package, drawings &amp; SOW</li>
+            <li>[ ] Identify 2–3 local Oregon/PNW subcontractors &amp; request quotes</li>
+            <li>[ ] Attach NDT Level II / AS9100 / Mechanical Eng. capability statement</li>
+            <li>[ ] Confirm insurance, bonding, set-aside &amp; compliance reps/certs</li>
+            <li>[ ] Final pricing review &amp; submit bid before deadline</li>
+          </ul>
+        </details>
+      </div>
+      <div class="opp">
+        <a class="opp-link" href="https://oregonbuys.gov/bso/external/bidDetail.sdo?docId=S-KN0010-00018672&amp;external=true&amp;parentUrl=close" target="_blank" rel="noopener noreferrer">
+          <span class="badges"><span class="badge b-WATCH">WATCH</span><span class="lane-tag">OREGONBUYS</span><span class="sol">S-KN0010-00018672</span> <span style="color:#5ca670">· OregonBuys Scan (Dec 18, 2026)</span></span>
+          <span class="title">NEWPORT AQUATIC CENTER SITE AND FOUNDATION REPAIR — STORM DRAIN IMPROVEMENT</span>
+        </a>
+        <p class="meta"><b>AGENCY:</b> City of Newport<br><b>LOCATION:</b> Newport, OR<br><b>DUE:</b> <span class="due">01/14/2027 2:00 PM</span><br><b>NAICS / SET-ASIDE:</b> OregonBuys · Open State/Local</p>
+        <p class="notes">Newport Aquatic Center site &amp; foundation repair / storm drain improvement; coastal mobilization required.</p>
+        <a class="open" href="https://oregonbuys.gov/bso/external/bidDetail.sdo?docId=S-KN0010-00018672&amp;external=true&amp;parentUrl=close" target="_blank" rel="noopener noreferrer">[OPEN PORTAL ↗]</a>
+        <details>
+          <summary>Application Checklist · S-KN0010-00018672</summary>
+          <ul>
+            <li>[ ] Verify SAM.gov UEI / CAGE or OregonBuys vendor registration</li>
+            <li>[ ] Download full solicitation package, drawings &amp; SOW</li>
+            <li>[ ] Identify 2–3 local Oregon/PNW subcontractors &amp; request quotes</li>
+            <li>[ ] Attach NDT Level II / AS9100 / Mechanical Eng. capability statement</li>
+            <li>[ ] Confirm insurance, bonding, set-aside &amp; compliance reps/certs</li>
+            <li>[ ] Final pricing review &amp; submit bid before deadline</li>
+          </ul>
+        </details>
+      </div>
+      <div class="opp">
+        <a class="opp-link" href="https://oregonbuys.gov/bso/external/bidDetail.sdo?docId=S-24800-00018668&amp;external=true&amp;parentUrl=close" target="_blank" rel="noopener noreferrer">
+          <span class="badges"><span class="badge b-GO">GO</span><span class="lane-tag">OREGONBUYS</span><span class="sol">S-24800-00018668</span> <span style="color:#5ca670">· OregonBuys Scan (Dec 18, 2026)</span></span>
+          <span class="title">Anderson Readiness Center HVAC replacement Project</span>
+        </a>
+        <p class="meta"><b>AGENCY:</b> Oregon Military Department<br><b>LOCATION:</b> Salem, OR<br><b>DUE:</b> <span class="due">01/20/2027 10:00 AM</span><br><b>NAICS / SET-ASIDE:</b> OregonBuys · Open State/Local</p>
+        <p class="notes">Oregon Military Dept Anderson Readiness Center HVAC replacement. Direct mechanical engineering &amp; local HVAC sub match.</p>
+        <a class="open" href="https://oregonbuys.gov/bso/external/bidDetail.sdo?docId=S-24800-00018668&amp;external=true&amp;parentUrl=close" target="_blank" rel="noopener noreferrer">[OPEN PORTAL ↗]</a>
+        <details>
+          <summary>Application Checklist · S-24800-00018668</summary>
+          <ul>
+            <li>[ ] Verify SAM.gov UEI / CAGE or OregonBuys vendor registration</li>
+            <li>[ ] Download full solicitation package, drawings &amp; SOW</li>
+            <li>[ ] Identify 2–3 local Oregon/PNW subcontractors &amp; request quotes</li>
+            <li>[ ] Attach NDT Level II / AS9100 / Mechanical Eng. capability statement</li>
+            <li>[ ] Confirm insurance, bonding, set-aside &amp; compliance reps/certs</li>
+            <li>[ ] Final pricing review &amp; submit bid before deadline</li>
+          </ul>
+        </details>
+      </div>
+      <div class="opp">
+        <a class="opp-link" href="https://oregonbuys.gov/bso/external/bidDetail.sdo?docId=S-P26801-00018674&amp;external=true&amp;parentUrl=close" target="_blank" rel="noopener noreferrer">
+          <span class="badges"><span class="badge b-WATCH">WATCH</span><span class="lane-tag">OREGONBUYS</span><span class="sol">S-P26801-00018674</span> <span style="color:#5ca670">· OregonBuys Scan (Dec 18, 2026)</span></span>
+          <span class="title">DW Auxiliary Services Renovation Design</span>
+        </a>
+        <p class="meta"><b>AGENCY:</b> Portland Community College<br><b>LOCATION:</b> Portland, OR<br><b>DUE:</b> <span class="due">01/28/2027 2:00 PM</span><br><b>NAICS / SET-ASIDE:</b> OregonBuys · Open State/Local</p>
+        <p class="notes">Portland Community College Auxiliary Services renovation design; local Portland metro A&amp;E/PM angle.</p>
+        <a class="open" href="https://oregonbuys.gov/bso/external/bidDetail.sdo?docId=S-P26801-00018674&amp;external=true&amp;parentUrl=close" target="_blank" rel="noopener noreferrer">[OPEN PORTAL ↗]</a>
+        <details>
+          <summary>Application Checklist · S-P26801-00018674</summary>
+          <ul>
+            <li>[ ] Verify SAM.gov UEI / CAGE or OregonBuys vendor registration</li>
+            <li>[ ] Download full solicitation package, drawings &amp; SOW</li>
+            <li>[ ] Identify 2–3 local Oregon/PNW subcontractors &amp; request quotes</li>
+            <li>[ ] Attach NDT Level II / AS9100 / Mechanical Eng. capability statement</li>
+            <li>[ ] Confirm insurance, bonding, set-aside &amp; compliance reps/certs</li>
+            <li>[ ] Final pricing review &amp; submit bid before deadline</li>
+          </ul>
+        </details>
+      </div>
+      <div class="opp">
+        <a class="opp-link" href="https://oregonbuys.gov/bso/external/bidDetail.sdo?docId=S-P34048-00018640&amp;external=true&amp;parentUrl=close" target="_blank" rel="noopener noreferrer">
+          <span class="badges"><span class="badge b-WATCH">WATCH</span><span class="lane-tag">OREGONBUYS</span><span class="sol">S-P34048-00018640</span> <span style="color:#5ca670">· OregonBuys Scan (Dec 18, 2026)</span></span>
+          <span class="title">26-0011 Meadow Park MS ISC Classroom Remodel</span>
+        </a>
+        <p class="meta"><b>AGENCY:</b> Beaverton School District #48J<br><b>LOCATION:</b> Beaverton, OR<br><b>DUE:</b> <span class="due">01/28/2027 2:00 PM</span><br><b>NAICS / SET-ASIDE:</b> OregonBuys · Open State/Local</p>
+        <p class="notes">Beaverton School District #48J Meadow Park MS ISC classroom remodel; eQuote enabled.</p>
+        <a class="open" href="https://oregonbuys.gov/bso/external/bidDetail.sdo?docId=S-P34048-00018640&amp;external=true&amp;parentUrl=close" target="_blank" rel="noopener noreferrer">[OPEN PORTAL ↗]</a>
+        <details>
+          <summary>Application Checklist · S-P34048-00018640</summary>
+          <ul>
+            <li>[ ] Verify SAM.gov UEI / CAGE or OregonBuys vendor registration</li>
+            <li>[ ] Download full solicitation package, drawings &amp; SOW</li>
+            <li>[ ] Identify 2–3 local Oregon/PNW subcontractors &amp; request quotes</li>
+            <li>[ ] Attach NDT Level II / AS9100 / Mechanical Eng. capability statement</li>
+            <li>[ ] Confirm insurance, bonding, set-aside &amp; compliance reps/certs</li>
+            <li>[ ] Final pricing review &amp; submit bid before deadline</li>
+          </ul>
+        </details>
+      </div>
+      <a class="pill" href="#top">↑ BACK TO TOP</a>
+    </section>
+
+    <section class="section" id="aerospace">
+      <h2>AEROSPACE / CNC / MFG [8]</h2>
+      <div class="opp">
+        <a class="opp-link" href="https://sam.gov/opp/29fe5b993db548c284403a810653a740/view" target="_blank" rel="noopener noreferrer">
+          <span class="badges"><span class="badge b-GO">GO</span><span class="lane-tag">AEROSPACE</span><span class="sol">140A1227Q0014</span> <span style="color:#5ca670">· SAM.gov (sam_scan.json)</span></span>
+          <span class="title">Pumps &amp; Motors for Wapato Irrigation Project (WIP)</span>
+        </a>
+        <p class="meta"><b>AGENCY:</b> INTERIOR, DEPARTMENT OF THE / BUREAU OF INDIAN AFFAIRS<br><b>LOCATION:</b> Wapato, WA (PNW)<br><b>DUE:</b> <span class="due">12/28/2026</span><br><b>NAICS / SET-ASIDE:</b> 333996 · ISBEE</p>
+        <p class="notes">DOI/BIA Pumps &amp; Motors for Wapato Irrigation Project (PNW). Direct mechanical/industrial supply &amp; local PNW machine shop angle.</p>
+        <a class="open" href="https://sam.gov/opp/29fe5b993db548c284403a810653a740/view" target="_blank" rel="noopener noreferrer">[OPEN PORTAL ↗]</a>
+        <details>
+          <summary>Application Checklist · 140A1227Q0014</summary>
+          <ul>
+            <li>[ ] Verify SAM.gov UEI / CAGE or OregonBuys vendor registration</li>
+            <li>[ ] Download full solicitation package, drawings &amp; SOW</li>
+            <li>[ ] Identify 2–3 local Oregon/PNW subcontractors &amp; request quotes</li>
+            <li>[ ] Attach NDT Level II / AS9100 / Mechanical Eng. capability statement</li>
+            <li>[ ] Confirm insurance, bonding, set-aside &amp; compliance reps/certs</li>
+            <li>[ ] Final pricing review &amp; submit bid before deadline</li>
+          </ul>
+        </details>
+      </div>
+      <div class="opp">
+        <a class="opp-link" href="https://sam.gov/opp/1a2a1ed8156d4a9489d770ce5fa5ac44/view" target="_blank" rel="noopener noreferrer">
+          <span class="badges"><span class="badge b-WATCH">WATCH</span><span class="lane-tag">AEROSPACE</span><span class="sol">N0010427QFA67</span> <span style="color:#5ca670">· SAM.gov (rebid.json)</span></span>
+          <span class="title">STUD,CONTINUOUS THR</span>
+        </a>
+        <p class="meta"><b>AGENCY:</b> DEPT OF DEFENSE / DEPT OF THE NAVY<br><b>LOCATION:</b> DoD / NAVSUP<br><b>DUE:</b> <span class="due">12/31/2026</span><br><b>NAICS / SET-ASIDE:</b> 332722 · Unrestricted / See Notice</p>
+        <p class="notes">NAVSUP Continuous Threaded Stud (NAICS 332722); tight 12/31 deadline — quick-turn CNC/fastener sub check.</p>
+        <a class="open" href="https://sam.gov/opp/1a2a1ed8156d4a9489d770ce5fa5ac44/view" target="_blank" rel="noopener noreferrer">[OPEN PORTAL ↗]</a>
+        <details>
+          <summary>Application Checklist · N0010427QFA67</summary>
+          <ul>
+            <li>[ ] Verify SAM.gov UEI / CAGE or OregonBuys vendor registration</li>
+            <li>[ ] Download full solicitation package, drawings &amp; SOW</li>
+            <li>[ ] Identify 2–3 local Oregon/PNW subcontractors &amp; request quotes</li>
+            <li>[ ] Attach NDT Level II / AS9100 / Mechanical Eng. capability statement</li>
+            <li>[ ] Confirm insurance, bonding, set-aside &amp; compliance reps/certs</li>
+            <li>[ ] Final pricing review &amp; submit bid before deadline</li>
+          </ul>
+        </details>
+      </div>
+      <div class="opp">
+        <a class="opp-link" href="https://sam.gov/opp/35d070fda83d4d0a827cd7942bed2696/view" target="_blank" rel="noopener noreferrer">
+          <span class="badges"><span class="badge b-GO">GO</span><span class="lane-tag">AEROSPACE</span><span class="sol">W911WN27RA001</span> <span style="color:#5ca670">· SAM.gov (sam_scan.json)</span></span>
+          <span class="title">LRD Regional Metal Fabrication Multiple Award Task Order Contract (MATOC)</span>
+        </a>
+        <p class="meta"><b>AGENCY:</b> DEPT OF DEFENSE / DEPT OF THE ARMY<br><b>LOCATION:</b> USACE Regional<br><b>DUE:</b> <span class="due">01/07/2027</span><br><b>NAICS / SET-ASIDE:</b> 332312 · SBA</p>
+        <p class="notes">USACE LRD Regional Metal Fabrication MATOC — direct fit for structural metal fabrication, CNC/welding &amp; NDT Level II QA.</p>
+        <a class="open" href="https://sam.gov/opp/35d070fda83d4d0a827cd7942bed2696/view" target="_blank" rel="noopener noreferrer">[OPEN PORTAL ↗]</a>
+        <details>
+          <summary>Application Checklist · W911WN27RA001</summary>
+          <ul>
+            <li>[ ] Verify SAM.gov UEI / CAGE or OregonBuys vendor registration</li>
+            <li>[ ] Download full solicitation package, drawings &amp; SOW</li>
+            <li>[ ] Identify 2–3 local Oregon/PNW subcontractors &amp; request quotes</li>
+            <li>[ ] Attach NDT Level II / AS9100 / Mechanical Eng. capability statement</li>
+            <li>[ ] Confirm insurance, bonding, set-aside &amp; compliance reps/certs</li>
+            <li>[ ] Final pricing review &amp; submit bid before deadline</li>
+          </ul>
+        </details>
+      </div>
+      <div class="opp">
+        <a class="opp-link" href="https://sam.gov/opp/9e51b27fdff045d1843e8923310a84c4/view" target="_blank" rel="noopener noreferrer">
+          <span class="badges"><span class="badge b-WATCH">WATCH</span><span class="lane-tag">AEROSPACE</span><span class="sol">N0010427QFA72</span> <span style="color:#5ca670">· SAM.gov (rebid.json)</span></span>
+          <span class="title">NUT,SELF-LOCKING,HE</span>
+        </a>
+        <p class="meta"><b>AGENCY:</b> DEPT OF DEFENSE / DEPT OF THE NAVY<br><b>LOCATION:</b> DoD / NAVSUP<br><b>DUE:</b> <span class="due">01/19/2027</span><br><b>NAICS / SET-ASIDE:</b> 332722 · Unrestricted / See Notice</p>
+        <p class="notes">NAVSUP Self-Locking Hex Nut (NAICS 332722); standard defense hardware bid.</p>
+        <a class="open" href="https://sam.gov/opp/9e51b27fdff045d1843e8923310a84c4/view" target="_blank" rel="noopener noreferrer">[OPEN PORTAL ↗]</a>
+        <details>
+          <summary>Application Checklist · N0010427QFA72</summary>
+          <ul>
+            <li>[ ] Verify SAM.gov UEI / CAGE or OregonBuys vendor registration</li>
+            <li>[ ] Download full solicitation package, drawings &amp; SOW</li>
+            <li>[ ] Identify 2–3 local Oregon/PNW subcontractors &amp; request quotes</li>
+            <li>[ ] Attach NDT Level II / AS9100 / Mechanical Eng. capability statement</li>
+            <li>[ ] Confirm insurance, bonding, set-aside &amp; compliance reps/certs</li>
+            <li>[ ] Final pricing review &amp; submit bid before deadline</li>
+          </ul>
+        </details>
+      </div>
+      <div class="opp">
+        <a class="opp-link" href="https://sam.gov/opp/ae146fb0f5cb4a51bb5c3cedd0a4571e/view" target="_blank" rel="noopener noreferrer">
+          <span class="badges"><span class="badge b-WATCH">WATCH</span><span class="lane-tag">AEROSPACE</span><span class="sol">N0010427QFA42</span> <span style="color:#5ca670">· SAM.gov (rebid.json)</span></span>
+          <span class="title">VALVE,BALL</span>
+        </a>
+        <p class="meta"><b>AGENCY:</b> DEPT OF DEFENSE / DEPT OF THE NAVY<br><b>LOCATION:</b> DoD / NAVSUP<br><b>DUE:</b> <span class="due">01/22/2027</span><br><b>NAICS / SET-ASIDE:</b> 332919 · Unrestricted / See Notice</p>
+        <p class="notes">NAVSUP Ball Valve procurement; evaluate qualified PNW defense machine shop partner quote.</p>
+        <a class="open" href="https://sam.gov/opp/ae146fb0f5cb4a51bb5c3cedd0a4571e/view" target="_blank" rel="noopener noreferrer">[OPEN PORTAL ↗]</a>
+        <details>
+          <summary>Application Checklist · N0010427QFA42</summary>
+          <ul>
+            <li>[ ] Verify SAM.gov UEI / CAGE or OregonBuys vendor registration</li>
+            <li>[ ] Download full solicitation package, drawings &amp; SOW</li>
+            <li>[ ] Identify 2–3 local Oregon/PNW subcontractors &amp; request quotes</li>
+            <li>[ ] Attach NDT Level II / AS9100 / Mechanical Eng. capability statement</li>
+            <li>[ ] Confirm insurance, bonding, set-aside &amp; compliance reps/certs</li>
+            <li>[ ] Final pricing review &amp; submit bid before deadline</li>
+          </ul>
+        </details>
+      </div>
+      <div class="opp">
+        <a class="opp-link" href="https://sam.gov/opp/285fea4a65ae4507ad545e1f6e983b5e/view" target="_blank" rel="noopener noreferrer">
+          <span class="badges"><span class="badge b-WATCH">WATCH</span><span class="lane-tag">AEROSPACE</span><span class="sol">N0010427QFA56</span> <span style="color:#5ca670">· SAM.gov (rebid.json)</span></span>
+          <span class="title">NEEDLE VALVE</span>
+        </a>
+        <p class="meta"><b>AGENCY:</b> DEPT OF DEFENSE / DEPT OF THE NAVY<br><b>LOCATION:</b> DoD / NAVSUP<br><b>DUE:</b> <span class="due">01/30/2027</span><br><b>NAICS / SET-ASIDE:</b> 332919 · Unrestricted / See Notice</p>
+        <p class="notes">NAVSUP precision Needle Valve solicitation; verify drawing package &amp; material cert requirements.</p>
+        <a class="open" href="https://sam.gov/opp/285fea4a65ae4507ad545e1f6e983b5e/view" target="_blank" rel="noopener noreferrer">[OPEN PORTAL ↗]</a>
+        <details>
+          <summary>Application Checklist · N0010427QFA56</summary>
+          <ul>
+            <li>[ ] Verify SAM.gov UEI / CAGE or OregonBuys vendor registration</li>
+            <li>[ ] Download full solicitation package, drawings &amp; SOW</li>
+            <li>[ ] Identify 2–3 local Oregon/PNW subcontractors &amp; request quotes</li>
+            <li>[ ] Attach NDT Level II / AS9100 / Mechanical Eng. capability statement</li>
+            <li>[ ] Confirm insurance, bonding, set-aside &amp; compliance reps/certs</li>
+            <li>[ ] Final pricing review &amp; submit bid before deadline</li>
+          </ul>
+        </details>
+      </div>
+      <div class="opp">
+        <a class="opp-link" href="https://sam.gov/opp/fdc23246be4a415aa3560a3b5dc1cdce/view" target="_blank" rel="noopener noreferrer">
+          <span class="badges"><span class="badge b-GO">GO</span><span class="lane-tag">AEROSPACE</span><span class="sol">N0010427QZA23</span> <span style="color:#5ca670">· SAM.gov (rebid.json)</span></span>
+          <span class="title">VALVE,GLOBE</span>
+        </a>
+        <p class="meta"><b>AGENCY:</b> DEPT OF DEFENSE / DEPT OF THE NAVY<br><b>LOCATION:</b> DoD / NAVSUP<br><b>DUE:</b> <span class="due">02/01/2027</span><br><b>NAICS / SET-ASIDE:</b> 332919 · Unrestricted / See Notice</p>
+        <p class="notes">NAVSUP Weapon Systems Support precision Globe Valve. High-spec DoD CNC machining &amp; NDT inspection fit for AS9100 shop partners.</p>
+        <a class="open" href="https://sam.gov/opp/fdc23246be4a415aa3560a3b5dc1cdce/view" target="_blank" rel="noopener noreferrer">[OPEN PORTAL ↗]</a>
+        <details>
+          <summary>Application Checklist · N0010427QZA23</summary>
+          <ul>
+            <li>[ ] Verify SAM.gov UEI / CAGE or OregonBuys vendor registration</li>
+            <li>[ ] Download full solicitation package, drawings &amp; SOW</li>
+            <li>[ ] Identify 2–3 local Oregon/PNW subcontractors &amp; request quotes</li>
+            <li>[ ] Attach NDT Level II / AS9100 / Mechanical Eng. capability statement</li>
+            <li>[ ] Confirm insurance, bonding, set-aside &amp; compliance reps/certs</li>
+            <li>[ ] Final pricing review &amp; submit bid before deadline</li>
+          </ul>
+        </details>
+      </div>
+      <div class="opp">
+        <a class="opp-link" href="https://sam.gov/opp/1625389168d54575871e64104122f9e8/view" target="_blank" rel="noopener noreferrer">
+          <span class="badges"><span class="badge b-GO">GO</span><span class="lane-tag">AEROSPACE</span><span class="sol">N0010427QZA26</span> <span style="color:#5ca670">· SAM.gov (rebid.json)</span></span>
+          <span class="title">STEM,FLUID VALVE</span>
+        </a>
+        <p class="meta"><b>AGENCY:</b> DEPT OF DEFENSE / DEPT OF THE NAVY<br><b>LOCATION:</b> DoD / NAVSUP<br><b>DUE:</b> <span class="due">02/01/2027</span><br><b>NAICS / SET-ASIDE:</b> 332919 · Unrestricted / See Notice</p>
+        <p class="notes">NAVSUP Weapon Systems Support precision Fluid Valve Stem — classic multi-axis CNC turning/milling &amp; penetrant/MT inspection part.</p>
+        <a class="open" href="https://sam.gov/opp/1625389168d54575871e64104122f9e8/view" target="_blank" rel="noopener noreferrer">[OPEN PORTAL ↗]</a>
+        <details>
+          <summary>Application Checklist · N0010427QZA26</summary>
+          <ul>
+            <li>[ ] Verify SAM.gov UEI / CAGE or OregonBuys vendor registration</li>
+            <li>[ ] Download full solicitation package, drawings &amp; SOW</li>
+            <li>[ ] Identify 2–3 local Oregon/PNW subcontractors &amp; request quotes</li>
+            <li>[ ] Attach NDT Level II / AS9100 / Mechanical Eng. capability statement</li>
+            <li>[ ] Confirm insurance, bonding, set-aside &amp; compliance reps/certs</li>
+            <li>[ ] Final pricing review &amp; submit bid before deadline</li>
+          </ul>
+        </details>
+      </div>
+      <a class="pill" href="#top">↑ BACK TO TOP</a>
+    </section>
+
+    <div class="footer">EL HEFÉ GOVERNMENT &amp; NDT CONTRACT DESK · PURE STATIC HTML/CSS · VERIFIED DATA ONLY (SAM.GOV + OREGONBUYS) · ZERO FABRICATED BIDS</div>
+  </div>
+</body>
+</html>
