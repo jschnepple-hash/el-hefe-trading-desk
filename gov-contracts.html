@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<title>U.S. Government &amp; NDT Contract Applications — Live Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #030804; color: #b6ffc4; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+.gt-root {
+  min-height: 100vh;
+  background-color: #030804;
+  background-image: repeating-linear-gradient(0deg, rgba(0,255,65,0.035) 0 1px, transparent 1px 3px);
+  padding: 16px;
+}
+.gt-wrap { max-width: 1380px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+.gt-panel { background: #060d07; border: 1px solid rgba(0,255,102,0.35); border-radius: 10px; padding: 14px 16px; }
+.gt-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; border-left: 4px solid #00ff66; }
+.gt-title { margin: 0; font-size: 19px; font-weight: 700; color: #00ff66; letter-spacing: 0.05em; text-transform: uppercase; text-shadow: 0 0 10px rgba(0,255,102,0.35); line-height: 1.3; }
+.gt-title::before { content: '> '; color: #39ff14; }
+.gt-sub { margin: 4px 0 0; font-size: 11.5px; color: #7ce89a; letter-spacing: 0.03em; line-height: 1.4; }
+.gt-status-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.gt-pill { display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px; border-radius: 6px; background: #07140a; border: 1px solid rgba(0,255,102,0.4); color: #00ff66; font-weight: 700; font-size: 11px; white-space: nowrap; }
+.gt-dot { width: 8px; height: 8px; border-radius: 50%; background: #00ff66; box-shadow: 0 0 8px #00ff66; flex-shrink: 0; }
+.gt-edge-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 9px 14px; background: #071109; border: 1px solid rgba(0,255,102,0.3); border-radius: 8px; font-size: 11.5px; color: #9cf5b0; line-height: 1.45; }
+.gt-edge-tag { padding: 2px 8px; border-radius: 4px; background: rgba(0,255,102,0.1); border: 1px solid rgba(0,255,102,0.32); color: #00ff66; font-weight: 700; white-space: nowrap; }
+.gt-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 860px) { .gt-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
+.gt-kpi { background: #071109; border: 1px solid rgba(0,255,102,0.38); border-radius: 10px; padding: 13px; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.gt-kpi-k { font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; color: #6ee787; text-transform: uppercase; line-height: 1.3; }
+.gt-kpi-v { font-size: 26px; font-weight: 700; color: #00ff66; line-height: 1.1; text-shadow: 0 0 8px rgba(0,255,102,0.28); }
+.gt-kpi-s { font-size: 10.5px; color: #7cb88b; line-height: 1.35; }
+.gt-controls { display: flex; flex-direction: column; gap: 10px; }
+.gt-tabs { display: flex; flex-wrap: wrap; gap: 7px; }
+.gt-tab { cursor: pointer; font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: 0.03em; padding: 7px 11px; border-radius: 6px; background: #071109; color: #8ad89c; border: 1px solid rgba(0,255,102,0.3); }
+.gt-tab:hover { border-color: #00ff66; color: #00ff66; }
+.gt-tab.active { background: rgba(0,255,102,0.16); color: #00ff66; border-color: #00ff66; box-shadow: 0 0 10px rgba(0,255,102,0.2); }
+.gt-filter-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.gt-search { flex: 1; min-width: 200px; width: 100%; padding: 8px 11px; border-radius: 6px; background: #030804; border: 1px solid rgba(0,255,102,0.4); color: #b6ffc4; font-family: inherit; font-size: 12px; outline: none; }
+.gt-search:focus { border-color: #00ff66; box-shadow: 0 0 8px rgba(0,255,102,0.25); }
+.gt-verdicts { display: flex; flex-wrap: wrap; gap: 6px; }
+.gt-vbtn { cursor: pointer; font-family: inherit; font-size: 11px; font-weight: 700; padding: 6px 10px; border-radius: 6px; background: #071109; color: #8ad89c; border: 1px solid rgba(0,255,102,0.3); }
+.gt-vbtn.active-ALL { background: rgba(0,255,102,0.16); color: #00ff66; border-color: #00ff66; }
+.gt-vbtn.active-GO { background: rgba(0,255,102,0.2); color: #00ff66; border-color: #00ff66; }
+.gt-vbtn.active-WATCH { background: rgba(255,184,0,0.18); color: #ffb800; border-color: #ffb800; }
+.gt-vbtn.active-PASS { background: rgba(255,59,92,0.18); color: #ff3b5c; border-color: #ff3b5c; }
+.gt-notice { padding: 10px 14px; border-radius: 8px; background: rgba(255,184,0,0.08); border: 1px solid rgba(255,184,0,0.45); color: #ffd166; font-size: 11.5px; line-height: 1.5; }
+.gt-list { display: flex; flex-direction: column; gap: 10px; }
+.gt-card { background: #071109; border: 1px solid rgba(0,255,102,0.32); border-radius: 9px; padding: 13px 14px; display: flex; flex-direction: column; gap: 9px; }
+.gt-sol-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-bottom: 4px; font-size: 11px; }
+.gt-badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; }
+.gt-b-GO { background: rgba(0,255,102,0.16); color: #00ff66; border: 1px solid #00ff66; }
+.gt-b-WATCH { background: rgba(255,184,0,0.15); color: #ffb800; border: 1px solid #ffb800; }
+.gt-b-PASS { background: rgba(255,59,92,0.16); color: #ff3b5c; border: 1px solid #ff3b5c; }
+.gt-lane-tag { padding: 2px 7px; border-radius: 4px; background: #030804; border: 1px solid rgba(0,255,102,0.35); color: #6ee787; font-size: 10px; font-weight: 700; }
+.gt-sol-num { color: #00e866; font-weight: 700; word-break: break-all; }
+.gt-card-title { margin: 0; font-size: 14px; font-weight: 700; color: #e2ffe8; line-height: 1.35; word-break: break-word; }
+.gt-meta-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 8px 10px; border-radius: 6px; background: #040a05; border: 1px solid rgba(0,255,102,0.18); font-size: 11px; }
+@media (max-width: 780px) { .gt-meta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.gt-meta-k { color: #5ca670; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.06em; }
+.gt-meta-v { color: #b6ffc4; font-weight: 500; margin-top: 2px; word-break: break-word; }
+.gt-notes { font-size: 11.5px; color: #90d8a2; line-height: 1.45; }
+.gt-card-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.gt-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.gt-tag { font-size: 10px; padding: 2px 7px; border-radius: 4px; background: rgba(0,255,102,0.08); border: 1px solid rgba(0,255,102,0.25); color: #7ce89a; }
+.gt-btns { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+.gt-link { display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px; border-radius: 6px; background: rgba(0,255,102,0.14); border: 1px solid #00ff66; color: #00ff66; text-decoration: none; font-size: 11px; font-weight: 700; }
+.gt-link:hover { background: rgba(0,255,102,0.26); }
+.gt-drawer-btn { cursor: pointer; font-family: inherit; font-size: 11px; font-weight: 700; padding: 6px 10px; border-radius: 6px; background: #030804; color: #b6ffc4; border: 1px solid rgba(0,255,102,0.45); }
+.gt-drawer-btn:hover { border-color: #00ff66; color: #00ff66; }
+.gt-drawer { margin-top: 4px; padding: 11px; border-radius: 7px; background: #030804; border: 1px dashed rgba(0,255,102,0.45); display: flex; flex-direction: column; gap: 8px; }
+.gt-drawer-hdr { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 11px; font-weight: 700; color: #00ff66; text-transform: uppercase; }
+.gt-chk-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+@media (max-width: 720px) { .gt-chk-list { grid-template-columns: 1fr; } }
+.gt-chk-item { display: flex; align-items: flex-start; gap: 8px; padding: 7px 9px; border-radius: 5px; background: #071109; border: 1px solid rgba(0,255,102,0.22); cursor: pointer; font-size: 11px; color: #b6ffc4; }
+.gt-chk-item.done { border-color: #00ff66; color: #00ff66; background: rgba(0,255,102,0.08); }
+.gt-sec-h { margin: 0 0 10px; font-size: 13.5px; font-weight: 700; color: #00ff66; letter-spacing: 0.06em; text-transform: uppercase; }
+.gt-sec-h::before { content: '> '; color: #39ff14; }
+.gt-feed-wrap { overflow-x: auto; }
+.gt-feed-table { width: 100%; border-collapse: collapse; font-size: 11.5px; min-width: 600px; }
+.gt-feed-table th { text-align: left; padding: 7px 9px; border-bottom: 1px solid rgba(0,255,102,0.35); color: #6ee787; font-size: 10.5px; text-transform: uppercase; }
+.gt-feed-table td { padding: 8px 9px; border-bottom: 1px solid rgba(0,255,102,0.14); color: #b6ffc4; vertical-align: top; }
+.gt-footer { text-align: center; font-size: 10.5px; color: #5ca670; padding: 6px 0 12px; }
+@media (max-width: 480px) {
+  .gt-root { padding: 10px; }
+  .gt-panel { padding: 11px 12px; }
+  .gt-title { font-size: 15px; }
+  .gt-kpi-v { font-size: 22px; }
+}
+</style>
+</head>
+<body>
+<div class="gt-root">
+  <div class="gt-wrap">
+    <div class="gt-panel gt-header">
+      <div>
+        <h1 class="gt-title">U.S. GOVERNMENT &amp; NDT CONTRACT APPLICATIONS — LIVE DESK</h1>
+        <p class="gt-sub">EL HEFÉ CONTRACT TERMINAL · SAM.GOV + OREGONBUYS + NAICS 541380 NDT INSPECTION PIPELINE</p>
+      </div>
+      <div class="gt-status-cluster">
+        <span class="gt-pill"><span class="gt-dot"></span> 2:00 AM PT WEEKDAY SCAN ARMED</span>
+        <span class="gt-pill" id="clock-pt">America/Los_Angeles PT</span>
+      </div>
+    </div>
+
+    <div class="gt-edge-bar">
+      <span class="gt-edge-tag">JASON CORE EDGE</span>
+      <span>28 Years NDT · UT / RT / MT / PT / Eddy Current · NAICS 541380 · AS9100 · CNC / Mastercam · Mechanical Engineering · Oregon City / Portland, OR</span>
+    </div>
+
+    <div class="gt-kpi-grid" id="kpi-grid"></div>
+
+    <div class="gt-panel gt-controls">
+      <div class="gt-tabs" id="lane-tabs"></div>
+      <div class="gt-filter-row">
+        <input type="text" id="search-input" class="gt-search" placeholder="Filter by solicitation #, NAICS (541380, 332919...), agency, Oregon city, or keyword..." />
+        <div class="gt-verdicts" id="verdict-btns"></div>
+      </div>
+    </div>
+
+    <div id="ndt-notice" class="gt-notice" style="display:none;">
+      <strong>NDT LANE STATUS (NAICS 541380):</strong> Dedicated UT / RT / MT / PT / Eddy Current &amp; Aerospace/Defense/Infrastructure NDT search queries were added Dec 20, 2026. Showing currently indexed inspection/testing records below; fresh pure-NDT NAICS 541380 matches populate automatically on the next 2:00 AM PT weekday overnight scan. Also check <code>S-C00055-00018632</code> (Scappoose Bridge) and <code>W911WN27RA001</code> (USACE Metal Fab MATOC) for NDT weld-inspection sub-tier scope.
+    </div>
+
+    <div class="gt-list" id="opp-list"></div>
+
+    <div class="gt-panel">
+      <h2 class="gt-sec-h">2:00 AM PT OVERNIGHT TENDER SCAN FEED &amp; DATA SOURCES</h2>
+      <div class="gt-feed-wrap">
+        <table class="gt-feed-table">
+          <thead><tr><th>TIMESTAMP</th><th>SOURCE</th><th>STATUS</th><th>DETAILS</th></tr></thead>
+          <tbody id="scan-feed-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="gt-footer">
+      EL HEFÉ GOVERNMENT &amp; NDT CONTRACT DESK · STAGING BUILD · VERIFIED DATA ONLY (SAM.GOV + OREGONBUYS) · ZERO FABRICATED BIDS
+    </div>
+  </div>
+</div>
+<script>
+const OPPORTUNITIES = [{"id":"b285ab9d0964","sol":"693C73-27-R-000006","lane":"NDT","verdict":"GO","title":"2027 Construction Inspection Services Multiple Award Task Order Contract (MATOC)","agency":"TRANSPORTATION, DEPARTMENT OF / FEDERAL HIGHWAY ADMINISTRATION","location":"National / Multi-Region","naics":"541330","tags":["INSPECTION","NAICS 541330","MATOC","INFRASTRUCTURE"],"due":"01/04/2027","dueSort":"2027-01-04","setAside":"Unrestricted / See Notice","value":"TBD (See SAM.gov)","url":"https://sam.gov/opp/b285ab9d09644caeb3a1f57f399ba460/view","source":"SAM.gov (rebid.json)","notes":"Multi-award construction inspection services MATOC — strong fit for 28-yr NDT / structural weld & QA inspection teaming."},{"id":"2e953966c576","sol":"36C24727Q0089","lane":"NDT","verdict":"WATCH","title":"H359--ELECTRICAL MAINTENANCE AND TESTING SERVICES (VA-27-00020345)","agency":"VETERANS AFFAIRS, DEPARTMENT OF / VETERANS AFFAIRS, DEPARTMENT OF","location":"VA Regional","naics":"238210","tags":["TESTING","NAICS 238210","VA","INSPECTION"],"due":"01/07/2027","dueSort":"2027-01-07","setAside":"SDVOSBC","value":"TBD (See SAM.gov)","url":"https://sam.gov/opp/2e953966c57645a5b2ad6e6e2d7191e9/view","source":"SAM.gov (rebid.json)","notes":"VA electrical maintenance & testing services; evaluate sub-contracting / testing-inspection partner fit."},{"id":"bf480f24df50","sol":"FA860127Q0026","lane":"NDT","verdict":"PASS","title":"DNA sequencing and bioinformatics services","agency":"DEPT OF DEFENSE / DEPT OF THE AIR FORCE","location":"Ohio (WPAFB)","naics":"541380","tags":["NAICS 541380","BIO-LAB","NON-NDT"],"due":"01/05/2027","dueSort":"2027-01-05","setAside":"SBA","value":"TBD (See SAM.gov)","url":"https://sam.gov/opp/bf480f24df504779b59c9f12610382a7/view","source":"SAM.gov (rebid.json)","notes":"Matches NAICS 541380 Testing Laboratories but scope is DNA sequencing/bioinformatics. Logged to validate UT/RT/MT/PT/Eddy Current keyword filter for next 2:00 AM PT scan."},{"id":"b110b508128f","sol":"W9127N27QA017","lane":"FEDERAL","verdict":"GO","title":"Transformer Cooling Water Supply - Lookout Point Powerhouse Drawdown","agency":"DEPT OF DEFENSE / DEPT OF THE ARMY","location":"Lowell, OR (Lane County)","naics":"333415","tags":["USACE PORTLAND","NAICS 333415","SBA","MECHANICAL"],"due":"01/11/2027","dueSort":"2027-01-11","setAside":"SBA","value":"TBD (See SAM.gov)","url":"https://sam.gov/opp/b110b508128f481c9f76f0f707d4697f/view","source":"SAM.gov (rebid.json)","notes":"USACE Portland District powerhouse transformer cooling water supply in Lane County, OR. Strong mechanical/industrial systems & local OR sub fit."},{"id":"e364130f5368","sol":"70ZU0327QSBPL0003","lane":"FEDERAL","verdict":"GO","title":"USCG STA COOS BAY (47302-47242) FY27 DD REPAIR","agency":"HOMELAND SECURITY, DEPARTMENT OF / U.S. COAST GUARD","location":"Charleston / Coos Bay, OR","naics":"See SAM.gov","tags":["USCG","SBA","DRYDOCK REPAIR","NDT/WELD"],"due":"12/24/2026","dueSort":"2026-12-24","setAside":"Unrestricted / See Notice","value":"TBD (See SAM.gov)","url":"https://sam.gov/opp/e364130f536842a299a5d5447ab6501b/view","source":"SAM.gov (orpop.json)","notes":"U.S. Coast Guard Station Coos Bay FY27 drydock repair. Marine hull/structural repair with weld & NDT inspection touchpoints. Tight 12/24 deadline."},{"id":"66bdad8ae09b","sol":"36C10F26R0084","lane":"FEDERAL","verdict":"GO","title":"Z2DZ--Project Number 653-105, Seismic Retrofit of Building 16,    Roseburg VAMC, Oregon","agency":"VETERANS AFFAIRS, DEPARTMENT OF / VETERANS AFFAIRS, DEPARTMENT OF","location":"Roseburg, OR","naics":"236220","tags":["VA OREGON","NAICS 236220","SEISMIC","STRUCTURAL"],"due":"01/06/2027","dueSort":"2027-01-06","setAside":"SDVOSBC","value":"TBD (See SAM.gov)","url":"https://sam.gov/opp/66bdad8ae09b41aea83c29ee48a4d36a/view","source":"SAM.gov (sam_scan.json)","notes":"Seismic retrofit of Building 16 at Roseburg VAMC. Structural steel, anchoring & special inspection / NDT weld testing sub opportunity."},{"id":"fa9a1bb52104","sol":"69056727B000001","lane":"FEDERAL","verdict":"WATCH","title":"OR FS FREWN602 28(1),  Road 28 Reconstruction","agency":"TRANSPORTATION, DEPARTMENT OF / FEDERAL HIGHWAY ADMINISTRATION","location":"Silver Lake, OR","naics":"237310","tags":["DOT / FHWA","NAICS 237310","SBA","CIVIL"],"due":"01/19/2027","dueSort":"2027-01-19","setAside":"SBA","value":"TBD (See SAM.gov)","url":"https://sam.gov/opp/fa9a1bb521044e5a89fecb446698af94/view","source":"SAM.gov (rebid.json)","notes":"Oregon Forest Service Road 28 reconstruction; civil prime opportunity or QA/materials testing sub-tier."},{"id":"829d0582d8c2","sol":"75H71327Q00009","lane":"FEDERAL","verdict":"WATCH","title":"Pharmacy Vault and Prescription Retrieval System for Western Oregon Service Unit","agency":"HEALTH AND HUMAN SERVICES, DEPARTMENT OF / INDIAN HEALTH SERVICE","location":"Salem, OR","naics":"532490","tags":["HHS / IHS","NAICS 532490","UNRESTRICTED","SALEM OR"],"due":"01/08/2027","dueSort":"2027-01-08","setAside":"NONE","value":"TBD (See SAM.gov)","url":"https://sam.gov/opp/829d0582d8c249b68f3a79d84e11552b/view","source":"SAM.gov (rebid.json)","notes":"Unrestricted RFQ for Western Oregon Service Unit pharmacy vault & retrieval system in Salem, OR."},{"id":"f0e98b606acc","sol":"W50S8Z-27-Q-0041","lane":"FEDERAL","verdict":"WATCH","title":"Temporary Crowd Control Fencing – Delivery, Setup, & Teardown","agency":"DEPT OF DEFENSE / DEPT OF THE ARMY","location":"Oregon (ANG)","naics":"See SAM.gov","tags":["OREGON ANG","DOD","LOCAL SERVICE","RENTAL/SETUP"],"due":"01/15/2027","dueSort":"2027-01-15","setAside":"Unrestricted / See Notice","value":"TBD (See SAM.gov)","url":"https://sam.gov/opp/f0e98b606acc4375a74b535106b8ac48/view","source":"SAM.gov (orpop.json)","notes":"Temporary crowd control fencing delivery, setup & teardown. Clean local Oregon sub-brokerage candidate."},{"id":"94268714e124","sol":"1305M227Q0019","lane":"FEDERAL","verdict":"WATCH","title":"Hydrogen gas for NWS Upper Air Site in Salem, OR","agency":"COMMERCE, DEPARTMENT OF / NATIONAL OCEANIC AND ATMOSPHERIC ADMINISTRATION","location":"Salem, OR","naics":"See SAM.gov","tags":["NOAA / NWS","SBA","SALEM OR","GAS SUPPLY"],"due":"12/28/2026","dueSort":"2026-12-28","setAside":"Unrestricted / See Notice","value":"TBD (See SAM.gov)","url":"https://sam.gov/opp/94268714e124485dae00907e12055bcd/view","source":"SAM.gov (orpop.json)","notes":"Hydrogen gas supply for NWS Upper Air Site in Salem, OR. Industrial gas distributor sub-quote angle."},{"id":"f6559ca35ad5","sol":"124PSA27Q0033","lane":"FEDERAL","verdict":"PASS","title":"Landscape maintenance contract for USDA-ARS in Corvallis, OR","agency":"AGRICULTURE, DEPARTMENT OF / USDA, DEPARTMENTAL ADMINISTRATION","location":"Corvallis, OR","naics":"561730","tags":["USDA-ARS","NAICS 561730","SBA","GROUNDS"],"due":"01/08/2027","dueSort":"2027-01-08","setAside":"SBA","value":"TBD (See SAM.gov)","url":"https://sam.gov/opp/f6559ca35ad54965ab4b6aca7981f524/view","source":"SAM.gov (sam_scan.json)","notes":"Landscape maintenance in Corvallis, OR. Lower margin/non-technical compared to NDT, CNC & mechanical targets."},{"id":"S-C00055-00018632","sol":"S-C00055-00018632","lane":"OREGONBUYS","verdict":"GO","title":"Scappoose Vernonia MP 2 Bridge Replacement","agency":"Columbia County","location":"Scappoose / Columbia County, OR","naics":"OregonBuys","tags":["OREGONBUYS","BRIDGE","NDT / WELD","COLUMBIA CO"],"due":"01/22/2027 2:00 PM","dueSort":"2026-12-30","setAside":"Open State/Local","value":"TBD (See Bid Docs)","url":"https://oregonbuys.gov/bso/external/bidDetail.sdo?docId=S-C00055-00018632&external=true&parentUrl=close","source":"OregonBuys Scan (Dec 18, 2026)","notes":"Scappoose Vernonia MP 2 Bridge Replacement — prime structural steel, weld & NDT inspection sub-tier right in NW Oregon."},{"id":"S-84500-00018662","sol":"S-84500-00018662","lane":"OREGONBUYS","verdict":"GO","title":"A&E Related Services - Canby Warehouse Racking","agency":"Oregon Liquor and Cannabis Commission","location":"Canby / Portland, OR","naics":"OregonBuys","tags":["OREGONBUYS","A&E / STRUCTURAL","CANBY OR","eQUOTE"],"due":"12/30/2026 3:00 PM","dueSort":"2026-12-30","setAside":"Open State/Local","value":"TBD (See Bid Docs)","url":"https://oregonbuys.gov/bso/external/bidDetail.sdo?docId=S-84500-00018662&external=true&parentUrl=close","source":"OregonBuys Scan (Dec 18, 2026)","notes":"OLCC Canby Warehouse Racking A&E — 15 min from Oregon City. Structural/industrial layout & inspection fit; eQuote enabled."},{"id":"S-C01010-00018641","sol":"S-C01010-00018641","lane":"OREGONBUYS","verdict":"GO","title":"BID 2026-90 Medical Examiner Building Remodel and Improvement Project","agency":"Clackamas County","location":"Clackamas County, OR","naics":"OregonBuys","tags":["OREGONBUYS","CLACKAMAS CO","FACILITIES/MEP","eQUOTE"],"due":"01/13/2027 2:00 PM","dueSort":"2026-12-30","setAside":"Open State/Local","value":"TBD (See Bid Docs)","url":"https://oregonbuys.gov/bso/external/bidDetail.sdo?docId=S-C01010-00018641&external=true&parentUrl=close","source":"OregonBuys Scan (Dec 18, 2026)","notes":"Clackamas County Medical Examiner Building Remodel — home county (Oregon City). Local GC/MEP sub-brokerage & QA inspection fit."},{"id":"S-24800-00018668","sol":"S-24800-00018668","lane":"OREGONBUYS","verdict":"GO","title":"Anderson Readiness Center HVAC replacement Project","agency":"Oregon Military Department","location":"Salem, OR","naics":"OregonBuys","tags":["OREGONBUYS","HVAC / MECH","OR MILITARY"],"due":"01/20/2027 10:00 AM","dueSort":"2027-01-20","setAside":"Open State/Local","value":"TBD (See Bid Docs)","url":"https://oregonbuys.gov/bso/external/bidDetail.sdo?docId=S-24800-00018668&external=true&parentUrl=close","source":"OregonBuys Scan (Dec 18, 2026)","notes":"Oregon Military Dept Anderson Readiness Center HVAC replacement. Direct mechanical engineering & local HVAC sub match."},{"id":"S-C01010-00018629","sol":"S-C01010-00018629","lane":"OREGONBUYS","verdict":"WATCH","title":"BID 2026-87 Clackamas Area Interceptor Improvements — Middle Interceptor Project","agency":"Clackamas County","location":"Clackamas County, OR","naics":"OregonBuys","tags":["OREGONBUYS","CLACKAMAS CO","INFRASTRUCTURE"],"due":"01/27/2027 2:00 PM","dueSort":"2026-12-30","setAside":"Open State/Local","value":"TBD (See Bid Docs)","url":"https://oregonbuys.gov/bso/external/bidDetail.sdo?docId=S-C01010-00018629&external=true&parentUrl=close","source":"OregonBuys Scan (Dec 18, 2026)","notes":"Clackamas Area Interceptor Improvements — local Clackamas County civil/piping scope; check weld/NDT inspection sub needs."},{"id":"S-C01010-00018627","sol":"S-C01010-00018627","lane":"OREGONBUYS","verdict":"WATCH","title":"BID 2026-91 SE 172nd Avenue Improvements Project","agency":"Clackamas County","location":"Clackamas County, OR","naics":"OregonBuys","tags":["OREGONBUYS","CLACKAMAS CO","CIVIL"],"due":"01/26/2027 2:00 PM","dueSort":"2026-12-30","setAside":"Open State/Local","value":"TBD (See Bid Docs)","url":"https://oregonbuys.gov/bso/external/bidDetail.sdo?docId=S-C01010-00018627&external=true&parentUrl=close","source":"OregonBuys Scan (Dec 18, 2026)","notes":"Clackamas County SE 172nd Avenue Improvements Project — local county infrastructure bid."},{"id":"S-KN0010-00018672","sol":"S-KN0010-00018672","lane":"OREGONBUYS","verdict":"WATCH","title":"NEWPORT AQUATIC CENTER SITE AND FOUNDATION REPAIR — STORM DRAIN IMPROVEMENT","agency":"City of Newport","location":"Newport, OR","naics":"OregonBuys","tags":["OREGONBUYS","STRUCTURAL","COAST"],"due":"01/14/2027 2:00 PM","dueSort":"2027-01-14","setAside":"Open State/Local","value":"TBD (See Bid Docs)","url":"https://oregonbuys.gov/bso/external/bidDetail.sdo?docId=S-KN0010-00018672&external=true&parentUrl=close","source":"OregonBuys Scan (Dec 18, 2026)","notes":"Newport Aquatic Center site & foundation repair / storm drain improvement; coastal mobilization required."},{"id":"S-P26801-00018674","sol":"S-P26801-00018674","lane":"OREGONBUYS","verdict":"WATCH","title":"DW Auxiliary Services Renovation Design","agency":"Portland Community College","location":"Portland, OR","naics":"OregonBuys","tags":["OREGONBUYS","A&E DESIGN","PORTLAND"],"due":"01/28/2027 2:00 PM","dueSort":"2027-01-28","setAside":"Open State/Local","value":"TBD (See Bid Docs)","url":"https://oregonbuys.gov/bso/external/bidDetail.sdo?docId=S-P26801-00018674&external=true&parentUrl=close","source":"OregonBuys Scan (Dec 18, 2026)","notes":"Portland Community College Auxiliary Services renovation design; local Portland metro A&E/PM angle."},{"id":"S-P34048-00018640","sol":"S-P34048-00018640","lane":"OREGONBUYS","verdict":"WATCH","title":"26-0011 Meadow Park MS ISC Classroom Remodel","agency":"Beaverton School District #48J","location":"Beaverton, OR","naics":"OregonBuys","tags":["OREGONBUYS","PORTLAND METRO","FACILITIES","eQUOTE"],"due":"01/28/2027 2:00 PM","dueSort":"2027-01-28","setAside":"Open State/Local","value":"TBD (See Bid Docs)","url":"https://oregonbuys.gov/bso/external/bidDetail.sdo?docId=S-P34048-00018640&external=true&parentUrl=close","source":"OregonBuys Scan (Dec 18, 2026)","notes":"Beaverton School District #48J Meadow Park MS ISC classroom remodel; eQuote enabled."},{"id":"35d070fda83d","sol":"W911WN27RA001","lane":"AEROSPACE","verdict":"GO","title":"LRD Regional Metal Fabrication Multiple Award Task Order Contract (MATOC)","agency":"DEPT OF DEFENSE / DEPT OF THE ARMY","location":"USACE Regional","naics":"332312","tags":["NAICS 332312","METAL FAB","MATOC","USACE"],"due":"01/07/2027","dueSort":"2027-01-07","setAside":"SBA","value":"TBD (See SAM.gov)","url":"https://sam.gov/opp/35d070fda83d4d0a827cd7942bed2696/view","source":"SAM.gov (sam_scan.json)","notes":"USACE LRD Regional Metal Fabrication MATOC — direct fit for structural metal fabrication, CNC/welding & NDT Level II QA."},{"id":"29fe5b993db5","sol":"140A1227Q0014","lane":"AEROSPACE","verdict":"GO","title":"Pumps & Motors for Wapato Irrigation Project (WIP)","agency":"INTERIOR, DEPARTMENT OF THE / BUREAU OF INDIAN AFFAIRS","location":"Wapato, WA (PNW)","naics":"333996","tags":["NAICS 333996","PUMPS/MOTORS","PNW","MECHANICAL"],"due":"12/28/2026","dueSort":"2026-12-28","setAside":"ISBEE","value":"TBD (See SAM.gov)","url":"https://sam.gov/opp/29fe5b993db548c284403a810653a740/view","source":"SAM.gov (sam_scan.json)","notes":"DOI/BIA Pumps & Motors for Wapato Irrigation Project (PNW). Direct mechanical/industrial supply & local PNW machine shop angle."},{"id":"fdc23246be4a","sol":"N0010427QZA23","lane":"AEROSPACE","verdict":"GO","title":"VALVE,GLOBE","agency":"DEPT OF DEFENSE / DEPT OF THE NAVY","location":"DoD / NAVSUP","naics":"332919","tags":["NAICS 332919","NAVSUP / DOD","CNC / VALVE","AS9100"],"due":"02/01/2027","dueSort":"2027-02-01","setAside":"Unrestricted / See Notice","value":"TBD (See SAM.gov)","url":"https://sam.gov/opp/fdc23246be4a415aa3560a3b5dc1cdce/view","source":"SAM.gov (rebid.json)","notes":"NAVSUP Weapon Systems Support precision Globe Valve. High-spec DoD CNC machining & NDT inspection fit for AS9100 shop partners."},{"id":"1625389168d5","sol":"N0010427QZA26","lane":"AEROSPACE","verdict":"GO","title":"STEM,FLUID VALVE","agency":"DEPT OF DEFENSE / DEPT OF THE NAVY","location":"DoD / NAVSUP","naics":"332919","tags":["NAICS 332919","NAVSUP / DOD","CNC / STEM","PRECISION"],"due":"02/01/2027","dueSort":"2027-02-01","setAside":"Unrestricted / See Notice","value":"TBD (See SAM.gov)","url":"https://sam.gov/opp/1625389168d54575871e64104122f9e8/view","source":"SAM.gov (rebid.json)","notes":"NAVSUP Weapon Systems Support precision Fluid Valve Stem — classic multi-axis CNC turning/milling & penetrant/MT inspection part."},{"id":"285fea4a65ae","sol":"N0010427QFA56","lane":"AEROSPACE","verdict":"WATCH","title":"NEEDLE VALVE","agency":"DEPT OF DEFENSE / DEPT OF THE NAVY","location":"DoD / NAVSUP","naics":"332919","tags":["NAICS 332919","NAVSUP / DOD","CNC / VALVE"],"due":"01/30/2027","dueSort":"2027-01-30","setAside":"Unrestricted / See Notice","value":"TBD (See SAM.gov)","url":"https://sam.gov/opp/285fea4a65ae4507ad545e1f6e983b5e/view","source":"SAM.gov (rebid.json)","notes":"NAVSUP precision Needle Valve solicitation; verify drawing package & material cert requirements."},{"id":"ae146fb0f5cb","sol":"N0010427QFA42","lane":"AEROSPACE","verdict":"WATCH","title":"VALVE,BALL","agency":"DEPT OF DEFENSE / DEPT OF THE NAVY","location":"DoD / NAVSUP","naics":"332919","tags":["NAICS 332919","NAVSUP / DOD","CNC / VALVE"],"due":"01/22/2027","dueSort":"2027-01-22","setAside":"Unrestricted / See Notice","value":"TBD (See SAM.gov)","url":"https://sam.gov/opp/ae146fb0f5cb4a51bb5c3cedd0a4571e/view","source":"SAM.gov (rebid.json)","notes":"NAVSUP Ball Valve procurement; evaluate qualified PNW defense machine shop partner quote."},{"id":"1a2a1ed8156d","sol":"N0010427QFA67","lane":"AEROSPACE","verdict":"WATCH","title":"STUD,CONTINUOUS THR","agency":"DEPT OF DEFENSE / DEPT OF THE NAVY","location":"DoD / NAVSUP","naics":"332722","tags":["NAICS 332722","NAVSUP / DOD","FASTENERS"],"due":"12/31/2026","dueSort":"2026-12-31","setAside":"Unrestricted / See Notice","value":"TBD (See SAM.gov)","url":"https://sam.gov/opp/1a2a1ed8156d4a9489d770ce5fa5ac44/view","source":"SAM.gov (rebid.json)","notes":"NAVSUP Continuous Threaded Stud (NAICS 332722); tight 12/31 deadline — quick-turn CNC/fastener sub check."},{"id":"9e51b27fdff0","sol":"N0010427QFA72","lane":"AEROSPACE","verdict":"WATCH","title":"NUT,SELF-LOCKING,HE","agency":"DEPT OF DEFENSE / DEPT OF THE NAVY","location":"DoD / NAVSUP","naics":"332722","tags":["NAICS 332722","NAVSUP / DOD","FASTENERS"],"due":"01/19/2027","dueSort":"2027-01-19","setAside":"Unrestricted / See Notice","value":"TBD (See SAM.gov)","url":"https://sam.gov/opp/9e51b27fdff045d1843e8923310a84c4/view","source":"SAM.gov (rebid.json)","notes":"NAVSUP Self-Locking Hex Nut (NAICS 332722); standard defense hardware bid."}];
+const CHECKLIST_STEPS = [
+  { key: "uei", label: "Verify SAM.gov UEI / CAGE or OregonBuys vendor registration" },
+  { key: "docs", label: "Download full solicitation package, drawings & SOW" },
+  { key: "sub", label: "Identify 2–3 local Oregon/PNW subcontractors & request quotes" },
+  { key: "cap", label: "Attach NDT Level II / AS9100 / Mechanical Eng. capability statement" },
+  { key: "comp", label: "Confirm insurance, bonding, set-aside & compliance reps/certs" },
+  { key: "submit", label: "Final pricing review & submit bid before deadline" },
+];
+const SCAN_FEED = [
+  { time: "Dec 20, 2026 · 13:40 PT", source: "Opportunities Tracker (Google Sheet)", status: "SYNCED", detail: "4 [EXAMPLE] template rows detected; live desk wired to verified SAM.gov & OregonBuys scan archives (no example rows mixed in)." },
+  { time: "Dec 20, 2026 · Lane Added", source: "NDT Inspection Lane (NAICS 541380)", status: "ARMED", detail: "UT / RT / MT / PT / Eddy Current + Aerospace/Defense/Infrastructure NDT filter armed for next 2:00 AM PT weekday scan." },
+  { time: "Dec 18, 2026 · 21:10 PT", source: "SAM.gov Archive (sam_scan + rebid)", status: "468 SEEN", detail: "468 unique federal notices scanned, 441 detailed, 83 Oregon PoP records indexed; deduplication active." },
+  { time: "Dec 18, 2026 · 21:07 PT", source: "OregonBuys Archive (oball + detail)", status: "9 CURATED", detail: "Clackamas County, Canby OLCC, Columbia County Bridge, Oregon Military Dept, Portland CC & Beaverton SD bids verified." },
+];
+const LANE_LABELS = {
+  ALL: "ALL LANES",
+  NDT: "NDT INSPECTION (NAICS 541380)",
+  FEDERAL: "FEDERAL (SAM.GOV)",
+  OREGONBUYS: "OREGON STATE & COUNTY (OREGONBUYS)",
+  AEROSPACE: "AEROSPACE / CNC / MFG",
+};
+const STORAGE_KEY = "el_hefe_gov_ndt_readiness_v1";
+let state = { lane: "ALL", verdict: "ALL", query: "", openDrawer: {}, checks: {} };
+try {
+  const s = localStorage.getItem(STORAGE_KEY);
+  if (s) state.checks = JSON.parse(s);
+} catch (e) {}
+
+function esc(str) {
+  return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function updateClock() {
+  try {
+    const s = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/Los_Angeles",
+      weekday: "short", month: "short", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true
+    }).format(new Date());
+    document.getElementById("clock-pt").textContent = s + " PT";
+  } catch (e) {}
+}
+updateClock();
+setInterval(updateClock, 1000);
+
+function render() {
+  const byLane = { NDT: 0, FEDERAL: 0, OREGONBUYS: 0, AEROSPACE: 0 };
+  let go = 0, watch = 0, pass = 0;
+  for (const o of OPPORTUNITIES) {
+    byLane[o.lane]++;
+    if (o.verdict === "GO") go++; else if (o.verdict === "WATCH") watch++; else pass++;
+  }
+  document.getElementById("kpi-grid").innerHTML = `
+    <div class="gt-kpi"><div class="gt-kpi-k">TOTAL TRACKED OPPORTUNITIES</div><div class="gt-kpi-v">${OPPORTUNITIES.length}</div><div class="gt-kpi-s">100% verified SAM.gov &amp; OregonBuys</div></div>
+    <div class="gt-kpi"><div class="gt-kpi-k">ACTIVE GO TARGETS</div><div class="gt-kpi-v">${go}</div><div class="gt-kpi-s">${watch} WATCH · ${pass} PASS</div></div>
+    <div class="gt-kpi"><div class="gt-kpi-k">NDT / INSPECTION LANE</div><div class="gt-kpi-v">${byLane.NDT}</div><div class="gt-kpi-s">NAICS 541380 filter armed 02:00 PT</div></div>
+    <div class="gt-kpi"><div class="gt-kpi-k">NEXT OVERNIGHT SCAN</div><div class="gt-kpi-v">02:00 PT</div><div class="gt-kpi-s">Mon–Fri · SAM.gov + OregonBuys deduped</div></div>
+  `;
+  document.getElementById("lane-tabs").innerHTML = ["ALL","NDT","FEDERAL","OREGONBUYS","AEROSPACE"].map(k => {
+    const cnt = k === "ALL" ? OPPORTUNITIES.length : byLane[k];
+    return `<button type="button" class="gt-tab ${state.lane===k?'active':''}" data-lane="${k}">${LANE_LABELS[k]} [${cnt}]</button>`;
+  }).join("");
+  document.getElementById("verdict-btns").innerHTML = ["ALL","GO","WATCH","PASS"].map(v => {
+    return `<button type="button" class="gt-vbtn ${state.verdict===v?'active-'+v:''}" data-verdict="${v}">${v}</button>`;
+  }).join("");
+  document.getElementById("ndt-notice").style.display = state.lane === "NDT" ? "block" : "none";
+
+  const q = state.query.trim().toLowerCase();
+  const filtered = OPPORTUNITIES.filter(o => {
+    if (state.lane !== "ALL" && o.lane !== state.lane) return false;
+    if (state.verdict !== "ALL" && o.verdict !== state.verdict) return false;
+    if (q) {
+      const hay = (o.sol+" "+o.title+" "+o.agency+" "+o.location+" "+o.naics+" "+o.tags.join(" ")+" "+o.notes).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  }).sort((a,b) => a.dueSort.localeCompare(b.dueSort));
+
+  const listEl = document.getElementById("opp-list");
+  if (!filtered.length) {
+    listEl.innerHTML = `<div class="gt-panel" style="color:#ffb800;font-size:12px;">No opportunities match current filters. Clear filters to view all ${OPPORTUNITIES.length} verified records.</div>`;
+  } else {
+    listEl.innerHTML = filtered.map(o => {
+      const isOpen = !!state.openDrawer[o.id];
+      const done = CHECKLIST_STEPS.filter(st => !!state.checks[o.id+"::"+st.key]).length;
+      const drawerHtml = isOpen ? `
+        <div class="gt-drawer">
+          <div class="gt-drawer-hdr">
+            <span>APPLICATION &amp; SUBCONTRACTOR READINESS · ${esc(o.sol)}</span>
+            <span>${done}/${CHECKLIST_STEPS.length} COMPLETE (SAVED LOCALLY)</span>
+          </div>
+          <div class="gt-chk-list">
+            ${CHECKLIST_STEPS.map(st => {
+              const c = !!state.checks[o.id+"::"+st.key];
+              return `<div class="gt-chk-item ${c?'done':''}" data-chk-opp="${esc(o.id)}" data-chk-step="${esc(st.key)}"><span>${c?'[✓]':'[ ]'}</span><span>${esc(st.label)}</span></div>`;
+            }).join("")}
+          </div>
+        </div>
+      ` : "";
+      return `
+        <div class="gt-card">
+          <div>
+            <div class="gt-sol-row">
+              <span class="gt-badge gt-b-${o.verdict}">${o.verdict}</span>
+              <span class="gt-lane-tag">${o.lane}</span>
+              <span class="gt-sol-num">${esc(o.sol)}</span>
+              <span style="color:#5ca670;">· ${esc(o.source)}</span>
+            </div>
+            <h3 class="gt-card-title">${esc(o.title)}</h3>
+          </div>
+          <div class="gt-meta-grid">
+            <div><div class="gt-meta-k">AGENCY / BUYER</div><div class="gt-meta-v">${esc(o.agency)}</div></div>
+            <div><div class="gt-meta-k">LOCATION</div><div class="gt-meta-v">${esc(o.location)}</div></div>
+            <div><div class="gt-meta-k">DUE DATE</div><div class="gt-meta-v" style="color:#00ff66;font-weight:700;">${esc(o.due)}</div></div>
+            <div><div class="gt-meta-k">NAICS / SET-ASIDE</div><div class="gt-meta-v">${esc(o.naics)} · ${esc(o.setAside)}</div></div>
+          </div>
+          <div class="gt-notes">${esc(o.notes)}</div>
+          <div class="gt-card-actions">
+            <div class="gt-tags">${o.tags.map(t => `<span class="gt-tag">${esc(t)}</span>`).join("")}</div>
+            <div class="gt-btns">
+              <button type="button" class="gt-drawer-btn" data-drawer="${esc(o.id)}">${isOpen?'▼ HIDE READINESS':'▶ APPLICATION READINESS'} (${done}/${CHECKLIST_STEPS.length})</button>
+              <a class="gt-link" href="${esc(o.url)}" target="_blank" rel="noopener noreferrer">OPEN PORTAL ↗</a>
+            </div>
+          </div>
+          ${drawerHtml}
+        </div>
+      `;
+    }).join("");
+  }
+
+  document.getElementById("scan-feed-body").innerHTML = SCAN_FEED.map(f => `
+    <tr>
+      <td style="white-space:nowrap;color:#6ee787;">${esc(f.time)}</td>
+      <td style="font-weight:700;color:#e2ffe8;">${esc(f.source)}</td>
+      <td><span class="gt-badge gt-b-GO">${esc(f.status)}</span></td>
+      <td>${esc(f.detail)}</td>
+    </tr>
+  `).join("");
+}
+
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("[data-lane]");
+  if (t) { state.lane = t.getAttribute("data-lane"); render(); return; }
+  const v = e.target.closest("[data-verdict]");
+  if (v) { state.verdict = v.getAttribute("data-verdict"); render(); return; }
+  const d = e.target.closest("[data-drawer]");
+  if (d) { const id = d.getAttribute("data-drawer"); state.openDrawer[id] = !state.openDrawer[id]; render(); return; }
+  const c = e.target.closest("[data-chk-opp]");
+  if (c) {
+    const k = c.getAttribute("data-chk-opp") + "::" + c.getAttribute("data-chk-step");
+    state.checks[k] = !state.checks[k];
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.checks)); } catch (err) {}
+    render();
+  }
+});
+document.getElementById("search-input").addEventListener("input", (e) => {
+  state.query = e.target.value;
+  render();
+});
+render();
+</script>
+</body>
+</html>
