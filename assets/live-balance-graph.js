@@ -46,6 +46,10 @@
     "#lb-graph .lb-tfs{display:flex;gap:6px;margin-top:12px;}",
     "#lb-graph .lb-tfs button{flex:1 1 0;min-width:0;padding:8px 0;border-radius:999px;border:1px solid rgba(0,255,102,0.28);background:transparent;color:#7dff8f;font:700 13px/1 'JetBrains Mono',ui-monospace,monospace;cursor:pointer;}",
     "#lb-graph .lb-tfs button.on{border-color:#00ff66;background:rgba(0,255,102,0.16);color:#eafff1;box-shadow:0 0 10px rgba(0,255,102,0.55), inset 0 0 8px rgba(0,255,102,0.25);}",
+    "#lb-b5-openval{box-sizing:border-box;align-self:flex-end;margin-top:8px;max-width:100%;border:1px solid rgba(0,255,65,0.55);border-radius:8px;padding:6px 8px;background:rgb(7,17,9);display:block !important;justify-content:flex-start !important;}",
+    "#lb-b5-openval .hv-tile-v{white-space:nowrap;}",
+    "#lb-b5-openval.lb-narrow .hv-tile-v{font-size:15px !important;}",
+    "#lb-b5-openval.lb-narrow .hv-tile-s{font-size:9px;}",
     "#lb-open-row{box-sizing:border-box;min-width:0;display:flex;}",
     ".td-charts-row.lb-open-grid{grid-template-columns:repeat(2, minmax(0, 1fr)) !important;}",
     "@media (max-width:767px){.td-charts-row.lb-open-grid{grid-template-columns:minmax(0, 1fr) !important;}}",
@@ -435,6 +439,7 @@
   }
   function usd2(v) { return "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
   function renderOpen() {
+    renderB5();
     if (!opRow) return;
     var d = opState.desk;
     if (!d) { opUi.v.textContent = opState.err ? "Unavailable" : "Syncing live\u2026"; opUi.s1.textContent = opState.err || ""; return; }
@@ -468,15 +473,73 @@
     opRow.setAttribute("data-total", total.toFixed(2));
     opRow.setAttribute("data-count", String(list.length));
   }
+  // ---- Jason-approved: 4th KPI box "Open Positions Value" inside Box #5 > ACTIVE ACCOUNTS, under the 4 legend rows ----
+  var b5 = null, b5Ui = {};
+  function buildB5() {
+    b5 = document.createElement("div");
+    b5.id = "lb-b5-openval";
+    b5.className = "hv-tile";
+    b5.setAttribute("data-open-positions-value", "1");
+    b5Ui.k = el("div", "hv-tile-k", "Open pos. value");
+    b5Ui.v = el("div", "hv-tile-v", "\u2026");
+    b5Ui.s = el("div", "hv-tile-s", "");
+    b5.appendChild(b5Ui.k); b5.appendChild(b5Ui.v); b5.appendChild(b5Ui.s);
+  }
+  function cleanupOldOpenCard() {
+    // remove the earlier duplicate card from #12 and restore #12's original 3-column grid
+    document.querySelectorAll("#lb-open-row").forEach(function (n) { n.remove(); });
+    document.querySelectorAll(".td-charts-row.lb-open-grid").forEach(function (n) { n.classList.remove("lb-open-grid"); });
+    opRow = null;
+  }
   function placeOpen() {
-    var row = document.querySelector('[data-drop="charts"] .td-charts-row');
-    if (!row) return;
-    var pie = row.querySelector(".td-pz-panel") || row.firstElementChild;
-    if (!pie) return;
-    if (!opRow) buildOpen();
-    if (!row.classList.contains("lb-open-grid")) row.classList.add("lb-open-grid");
-    // Jason: same grid, right next to the pie chart, same full card size as the other boxes.
-    if (opRow.parentElement !== row || pie.nextElementSibling !== opRow) pie.insertAdjacentElement("afterend", opRow);
+    cleanupOldOpenCard();
+    var legend = document.querySelector('[data-drop="hefe"] .hv-acct-legend');
+    if (!legend) return;
+    if (!b5) buildB5();
+    if (b5.parentElement !== legend || legend.lastElementChild !== b5) legend.appendChild(b5);
+    // match the top KPI tiles exactly (width / height / border colour)
+    var tiles = document.querySelectorAll('[data-drop="hefe"] .hv-tiles .hv-tile');
+    var ref = tiles[2] || tiles[0];
+    if (ref) {
+      var rr = ref.getBoundingClientRect();
+      b5.classList.toggle("lb-narrow", rr.width > 0 && rr.width < 170);
+      if (rr.width > 0) {
+        b5.style.width = Math.round(rr.width) + "px";
+        b5.style.minHeight = Math.round(rr.height) + "px";
+      }
+      var bc = ref.style.borderColor || getComputedStyle(ref).borderColor;
+      if (bc && b5.style.borderColor !== bc) b5.style.borderColor = bc;
+      b5.style.background = getComputedStyle(ref).backgroundColor;
+      b5.style.boxShadow = getComputedStyle(ref).boxShadow;
+    }
+    renderB5();
+  }
+  function renderB5() {
+    if (!b5) return;
+    var d = opState.desk;
+    if (!d) { b5Ui.v.textContent = opState.err ? "n/a" : "\u2026"; return; }
+    var list = positionsOf(d);
+    var total = 0, count = 0, L = 0, S = 0;
+    list.forEach(function (x) {
+      var ps = x.p;
+      var n = Number(ps.size_usd || ps.notional_usd || ps.notional || 0);
+      var en = Number(ps.entry || ps.entry_price || 0);
+      var mk = Number(ps.mark || ps.mark_price || 0);
+      if (!(n > 0)) { var q = Number(ps.qty || 0); if (q > 0) n = q * (en || mk); }
+      if (!(n > 0)) return;
+      var sym = String(ps.pair || ps.symbol || "").split(/[\/-]/)[0].toUpperCase();
+      var lv = opState.px[sym];
+      var val;
+      if (lv > 0 && en > 0) val = n * lv / en; else if (mk > 0 && en > 0) val = n * mk / en; else val = n;
+      total += val; count++;
+      if (/short/i.test(String(ps.side || ""))) S++; else L++;
+    });
+    var vt = "$" + Math.round(total).toLocaleString("en-US");
+    if (b5Ui.v.textContent !== vt) b5Ui.v.textContent = vt;
+    b5Ui.v.style.color = "#39ff14";
+    var st = count + " OPEN \u00b7 " + L + "L / " + S + "S";
+    if (b5Ui.s.textContent !== st) b5Ui.s.textContent = st;
+    b5.setAttribute("data-total", total.toFixed(2));
   }
 
 
