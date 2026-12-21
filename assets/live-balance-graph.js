@@ -46,9 +46,23 @@
     "#lb-graph .lb-tfs{display:flex;gap:6px;margin-top:12px;}",
     "#lb-graph .lb-tfs button{flex:1 1 0;min-width:0;padding:8px 0;border-radius:999px;border:1px solid rgba(0,255,102,0.28);background:transparent;color:#7dff8f;font:700 13px/1 'JetBrains Mono',ui-monospace,monospace;cursor:pointer;}",
     "#lb-graph .lb-tfs button.on{border-color:#00ff66;background:rgba(0,255,102,0.16);color:#eafff1;box-shadow:0 0 10px rgba(0,255,102,0.55), inset 0 0 8px rgba(0,255,102,0.25);}",
+    "#lb-radar-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;margin-bottom:10px;width:100%;box-sizing:border-box;}",
+    "#lb-radar-row > .td-cmdstation{grid-column:2;justify-self:center;margin-bottom:0 !important;text-align:center !important;max-width:100%;}",
+    "#lb-radar-row .td-cmdstation > canvas{display:block !important;margin-left:auto !important;margin-right:auto !important;max-width:100% !important;}",
+    "#lb-radar-row .td-cmdstation-h{text-align:center !important;}",
+    "#lb-radar-slot{grid-column:1;justify-self:start;min-width:0;max-width:100%;}",
+    "#lb-radar-slot > .td-panel{margin-top:0 !important;padding:8px !important;box-sizing:border-box;max-width:100%;}",
+    "#lb-radar-slot .td-radar-stage{grid-template-columns:minmax(0,1fr) !important;display:grid !important;}",
+    "#lb-radar-slot .td-radar-stage > :not(.td-radar-scope){display:none !important;}",
+    "#lb-radar-slot .td-radar-scope{width:100% !important;max-width:280px;height:auto !important;aspect-ratio:1/1;}",
+    "#lb-radar-slot .td-radar-scope canvas{width:100% !important;height:100% !important;}",
+    "#lb-radar-slot .td-panel > div:first-child{margin-bottom:6px !important;}",
+    "#lb-radar-slot .td-panel > div:first-child button{display:none !important;}",
+    "#lb-radar-slot h2{font-size:12px !important;}",
+    "@media (max-width:767px){#lb-radar-row{grid-template-columns:minmax(0,1fr);justify-items:center;} #lb-radar-slot{grid-column:1;justify-self:center;} #lb-radar-row > .td-cmdstation{grid-column:1;} #lb-radar-slot .td-radar-scope{max-width:260px;}}",
     "#lb-graph .lb-live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#00ff66;margin-right:7px;box-shadow:0 0 6px #00ff66;animation:lb-pulse 1.2s ease-in-out infinite;vertical-align:middle;}",
     "@keyframes lb-pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.35;transform:scale(0.8);}}",
-    "#lb-b5-openval{box-sizing:border-box;align-self:flex-end;margin-top:8px;max-width:100%;border:1px solid rgba(0,255,65,0.55);border-radius:8px;padding:6px 8px;background:rgb(7,17,9);display:block !important;justify-content:flex-start !important;}",
+    "#lb-b5-openval{box-sizing:border-box;align-self:flex-end;margin-top:0;margin-bottom:8px;max-width:100%;border:1px solid rgba(0,255,65,0.55);border-radius:8px;padding:6px 8px;background:rgb(7,17,9);display:block !important;justify-content:flex-start !important;}",
     "#lb-b5-openval .hv-tile-v{white-space:nowrap;}",
     "#lb-b5-openval.lb-narrow .hv-tile-v{font-size:15px !important;}",
     "#lb-b5-openval.lb-narrow .hv-tile-s{font-size:9px;}",
@@ -653,7 +667,7 @@
     var legend = document.querySelector('[data-drop="hefe"] .hv-acct-legend');
     if (!legend) return;
     if (!b5) buildB5();
-    if (b5.parentElement !== legend || legend.lastElementChild !== b5) legend.appendChild(b5);
+    if (b5.parentElement !== legend || legend.firstElementChild !== b5) legend.insertBefore(b5, legend.firstElementChild);
     // match the top KPI tiles exactly (width / height / border colour)
     var tiles = document.querySelectorAll('[data-drop="hefe"] .hv-tiles .hv-tile');
     var ref = tiles[2] || tiles[0];
@@ -832,6 +846,40 @@
     col.style.marginBottom = "";
   }
 
+  var radarAsked = 0;
+  function placeRadar() {
+    var cmd = document.querySelector(".td-cmdstation");
+    var floorDrop = document.querySelector('[data-drop="floor"]');
+    if (!cmd || !floorDrop || !floorDrop.contains(cmd)) return;
+    var rowEl = document.getElementById("lb-radar-row");
+    if (!rowEl) {
+      rowEl = document.createElement("div");
+      rowEl.id = "lb-radar-row";
+      cmd.parentElement.insertBefore(rowEl, cmd);
+      var slot = document.createElement("div");
+      slot.id = "lb-radar-slot";
+      rowEl.appendChild(slot);
+      rowEl.appendChild(cmd);
+    }
+    if (cmd.parentElement !== rowEl) rowEl.appendChild(cmd);
+    var slotEl = document.getElementById("lb-radar-slot");
+    var stage = document.querySelector(".td-radar-stage");
+    var panel = stage ? stage.closest(".td-panel") : null;
+    if (panel && panel.parentElement !== slotEl) slotEl.appendChild(panel);
+    if (!panel && Date.now() - radarAsked > 3000) {
+      radarAsked = Date.now();
+      var wall = document.querySelector('[data-drop="wall"]');
+      if (!wall) return;
+      var btn = [].filter.call(wall.querySelectorAll("button"), function (x) { return /Floor Radar/i.test(x.textContent || ""); })[0];
+      if (!btn) {
+        var tg = wall.querySelector(".td-drop-toggle");
+        if (tg && !/COLLAPSE/i.test(tg.textContent || "")) tg.click();
+        return;
+      }
+      btn.click();
+    }
+  }
+
   function relayoutFloor() {
     // Jason (Dec 21 11:00): Command Station podium moves to the top of Trading Floor Bullpen (#6 -> new #5),
     // and the whole Trading Floor section moves above Active Accounts (new #6).
@@ -844,8 +892,12 @@
     if (cmd) {
       var wrap = floorDrop.querySelector(".td-floorwrap");
       var body = floorDrop.querySelector(".td-drop-body") || floorDrop;
+      var rowEl0 = document.getElementById("lb-radar-row");
       if (wrap && wrap.parentElement) {
-        if (cmd.nextElementSibling !== wrap || cmd.parentElement !== wrap.parentElement) wrap.parentElement.insertBefore(cmd, wrap);
+        if (rowEl0 && rowEl0.parentElement === wrap.parentElement) {
+          if (rowEl0.nextElementSibling !== wrap) wrap.parentElement.insertBefore(rowEl0, wrap);
+          if (cmd.parentElement !== rowEl0) rowEl0.appendChild(cmd);
+        } else if (cmd.nextElementSibling !== wrap || cmd.parentElement !== wrap.parentElement) wrap.parentElement.insertBefore(cmd, wrap);
       } else if (cmd.parentElement !== body) body.appendChild(cmd);
       if (!cmd.__lbFloor) { cmd.__lbFloor = true; cmd.style.marginBottom = "10px"; }
     }
@@ -873,13 +925,14 @@
     moveHefe();
     setTimeout(fixNumbers, 0);
     relayoutFloor();
+    placeRadar();
     return true;
   }
 
   function start() {
     var tries = 0;
     (function wait() {
-      if (place()) { render(); loadTf("24H"); loadOpen(); setInterval(loadOpen, 30000); setInterval(refreshLive, 20000); setInterval(realtimeTick, 2000); setInterval(function () { loadTf(state.tf); }, 60000); setInterval(place, 2000); setInterval(fixNumbers, 250); setInterval(relayoutFloor, 500); return; }
+      if (place()) { render(); loadTf("24H"); loadOpen(); setInterval(loadOpen, 30000); setInterval(refreshLive, 20000); setInterval(realtimeTick, 2000); setInterval(function () { loadTf(state.tf); }, 60000); setInterval(place, 2000); setInterval(fixNumbers, 250); setInterval(relayoutFloor, 500); setInterval(placeRadar, 1000); return; }
       if (++tries < 60) setTimeout(wait, 250);
     })();
   }
