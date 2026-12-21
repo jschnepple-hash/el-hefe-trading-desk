@@ -20,8 +20,8 @@ h2::before { content: "> "; color: #39ff14; }
 .nav { margin: 0 0 14px 0; }
 .pill { display: inline-block; padding: 6px 11px; margin: 0 6px 6px 0; border: 1px solid #14532d; border-radius: 6px; background: #07120a; color: #00ff66; font-weight: 700; font-size: 11.5px; }
 .pill:hover, .kpi:hover, .opp-link:hover { border-color: #00ff66; }
-.kpis { margin: 0 0 14px 0; }
-.kpi { display: inline-block; vertical-align: top; box-sizing: border-box; width: calc(25% - 8px); margin: 0 6px 8px 0; padding: 12px; background: #07120a; border: 1px solid #14532d; border-radius: 8px; color: #b8f5c8; }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0 0 14px 0; }
+.kpi { display: inline-block; vertical-align: top; box-sizing: border-box; padding: 12px; background: #07120a; border: 1px solid #14532d; border-radius: 8px; color: #b8f5c8; }
 .kpi .k { display: block; font-size: 10.5px; font-weight: 700; color: #6ee787; text-transform: uppercase; letter-spacing: 0.05em; }
 .kpi .v { display: block; font-size: 26px; font-weight: 700; color: #00ff66; margin: 4px 0; }
 .kpi .s { display: block; font-size: 10.5px; color: #7cb88b; }
@@ -51,7 +51,7 @@ details ul { margin: 8px 0 0 0; padding: 0 0 0 18px; font-size: 12px; }
 details li { margin: 0 0 3px 0; }
 .footer { text-align: center; font-size: 10.5px; color: #5ca670; padding: 4px 0 12px 0; }
 @media (max-width: 780px) {
-  .kpi { width: calc(50% - 6px); }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   h1 { font-size: 15px; }
 }
 @media (max-width: 480px) { body { padding: 10px; } .kpi .v { font-size: 22px; } }
