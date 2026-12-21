@@ -22375,8 +22375,7 @@ function o4() {
           i.jsx(DropSection, { id: "candles", title: "Candle Screens · Coins Worked by the Floor", forceOpen: false, children: i.jsxs(i.Fragment, { children: [i.jsxs("div", {
             ref: q,
             children: [
-              i.jsx(E5, { screens: z, onLoad: ve }),
-              [0, 1].map((O) => {
+[0, 1].map((O) => {
                 const ge = z[O],
                   Le = _e[ge],
                   w0 = Xt(Le.chg24);
@@ -22477,6 +22476,7 @@ function o4() {
                   O,
                 );
               }),
+              i.jsx(E5, { screens: z, onLoad: ve }),
             ],
           })] }) }),
           i.jsx(DropSection, { id: "spot", title: "Crypto Spot Trader Desk", forceOpen: false, children: i.jsxs(i.Fragment, { children: [i.jsxs("div", {
