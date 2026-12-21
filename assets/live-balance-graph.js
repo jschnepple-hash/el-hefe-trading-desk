@@ -809,10 +809,11 @@
     if (document.querySelector(".td-motto-below")) return;
     var stats = document.querySelector(".td-stats.top") || document.querySelector(".td-stats");
     setBadge(stats, "#4");
-    setBadge(document.querySelector('[data-drop="hefe"]'), "#5");
+    setBadge(document.querySelector('[data-drop="hefe"]'), "#6");
+    setBadge(document.querySelector('[data-drop="floor"]'), "#5");
     var all = document.querySelectorAll("[data-secnum]");
     [].forEach.call(all, function (c) {
-      if (c === root || c === stats || c.getAttribute("data-drop") === "hefe") return;
+      if (c === root || c === stats || c.getAttribute("data-drop") === "hefe" || c.getAttribute("data-drop") === "floor") return;
       var n = parseInt(c.getAttribute("data-secnum"), 10);
       if (!(n >= 5)) return; // floor and everything below it: app number + 1 = original number
       var b = null;
@@ -831,6 +832,31 @@
     col.style.marginBottom = "";
   }
 
+  function relayoutFloor() {
+    // Jason (Dec 21 11:00): Command Station podium moves to the top of Trading Floor Bullpen (#6 -> new #5),
+    // and the whole Trading Floor section moves above Active Accounts (new #6).
+    var row = document.querySelector(".td-hefe-floor-row");
+    var hefeCol = row && row.querySelector(":scope > .td-hefe-col");
+    var floorCol = row && row.querySelector(":scope > .td-floor-col");
+    var cmd = document.querySelector(".td-cmdstation");
+    var floorDrop = document.querySelector('[data-drop="floor"]');
+    if (!row || !floorCol || !floorDrop) return;
+    if (cmd) {
+      var wrap = floorDrop.querySelector(".td-floorwrap");
+      var body = floorDrop.querySelector(".td-drop-body") || floorDrop;
+      if (wrap && wrap.parentElement) {
+        if (cmd.nextElementSibling !== wrap || cmd.parentElement !== wrap.parentElement) wrap.parentElement.insertBefore(cmd, wrap);
+      } else if (cmd.parentElement !== body) body.appendChild(cmd);
+      if (!cmd.__lbFloor) { cmd.__lbFloor = true; cmd.style.marginBottom = "10px"; }
+    }
+    if (row.firstElementChild !== floorCol) row.insertBefore(floorCol, row.firstElementChild);
+    // badges: floor = #5, Active Accounts (hefe) = #6
+    if (!document.querySelector(".td-motto-below")) {
+      setBadge(floorDrop, "#5");
+      setBadge(document.querySelector('[data-drop="hefe"]'), "#6");
+    }
+  }
+
   function place() {
     removeBox2();
     decorateScreens();
@@ -846,13 +872,14 @@
     }
     moveHefe();
     setTimeout(fixNumbers, 0);
+    relayoutFloor();
     return true;
   }
 
   function start() {
     var tries = 0;
     (function wait() {
-      if (place()) { render(); loadTf("24H"); loadOpen(); setInterval(loadOpen, 30000); setInterval(refreshLive, 20000); setInterval(realtimeTick, 2000); setInterval(function () { loadTf(state.tf); }, 60000); setInterval(place, 2000); setInterval(fixNumbers, 250); return; }
+      if (place()) { render(); loadTf("24H"); loadOpen(); setInterval(loadOpen, 30000); setInterval(refreshLive, 20000); setInterval(realtimeTick, 2000); setInterval(function () { loadTf(state.tf); }, 60000); setInterval(place, 2000); setInterval(fixNumbers, 250); setInterval(relayoutFloor, 500); return; }
       if (++tries < 60) setTimeout(wait, 250);
     })();
   }
