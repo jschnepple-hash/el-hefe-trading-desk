@@ -27,7 +27,7 @@
   var state = { tf: "24H", series: {}, loading: {}, hidden: false, scrub: null, livePrice: {}, errors: {} };
 
   var css = [
-    "#lb-graph{position:relative;margin:12px 0 0;padding:16px 14px 14px;border:1px solid rgba(0,255,102,0.45);border-radius:14px;background:#07120a;color:#00ff66;font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;box-sizing:border-box;width:100%;overflow:hidden;}",
+    "#lb-graph{position:relative;margin:12px 0 0;padding:36px 14px 14px;border:1px solid rgba(0,255,102,0.45);border-radius:14px;background:#07120a;color:#00ff66;font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;box-sizing:border-box;width:100%;overflow:hidden;}",
     "#lb-graph *{box-sizing:border-box;}",
     "#lb-graph .lb-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;border:1px solid rgba(0,255,102,0.55);background:rgba(0,255,102,0.08);color:#9dffbf;font-size:13px;font-weight:700;letter-spacing:.3px;}",
     "#lb-graph .lb-balrow{display:flex;align-items:center;gap:12px;margin-top:12px;}",
@@ -46,6 +46,8 @@
     "#lb-graph .lb-tfs{display:flex;gap:6px;margin-top:12px;}",
     "#lb-graph .lb-tfs button{flex:1 1 0;min-width:0;padding:8px 0;border-radius:999px;border:1px solid rgba(0,255,102,0.28);background:transparent;color:#7dff8f;font:700 13px/1 'JetBrains Mono',ui-monospace,monospace;cursor:pointer;}",
     "#lb-graph .lb-tfs button.on{border-color:#00ff66;background:rgba(0,255,102,0.16);color:#eafff1;box-shadow:0 0 10px rgba(0,255,102,0.55), inset 0 0 8px rgba(0,255,102,0.25);}",
+    "#lb-graph .lb-live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#00ff66;margin-right:7px;box-shadow:0 0 6px #00ff66;animation:lb-pulse 1.2s ease-in-out infinite;vertical-align:middle;}",
+    "@keyframes lb-pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.35;transform:scale(0.8);}}",
     "#lb-b5-openval{box-sizing:border-box;align-self:flex-end;margin-top:8px;max-width:100%;border:1px solid rgba(0,255,65,0.55);border-radius:8px;padding:6px 8px;background:rgb(7,17,9);display:block !important;justify-content:flex-start !important;}",
     "#lb-b5-openval .hv-tile-v{white-space:nowrap;}",
     "#lb-b5-openval.lb-narrow .hv-tile-v{font-size:15px !important;}",
@@ -120,7 +122,7 @@
   }
 
   // ---- Paper Desk · Combined Equity (Jason, Dec 21): real recorded combined_paper_equity snapshots ----
-  var PAPER_HIST = "./assets/paper-desk-equity-history.json";
+  var PAPER_HIST = "./assets/paper-desk-open-positions-history.json";
   var GIST_ID = "4f9dc9ac03d3859eef9281fc57c7abb7";
   var paper = { pts: {}, bundled: false, startT: null, liveT: null, err: null, busy: false };
   function paperAdd(t, v) {
@@ -136,10 +138,30 @@
     try { return await fetch(url, { cache: "no-store", signal: ctl ? ctl.signal : undefined }); }
     finally { if (to) clearTimeout(to); }
   }
+  // Total open-positions value from a desk snapshot, same formula as Box #5 OPEN POS. VALUE.
+  function openPosValue(d, px) {
+    var total = 0, count = 0;
+    (d.bots || []).forEach(function (bt) {
+      [].concat(bt.positions || [], bt.open_positions || []).forEach(function (ps) {
+        if (!ps || typeof ps !== "object") return;
+        var n = Number(ps.size_usd || ps.notional_usd || ps.notional || 0);
+        var en = Number(ps.entry || ps.entry_price || 0);
+        var mk = Number(ps.mark || ps.mark_price || 0);
+        if (!(n > 0)) { var q = Number(ps.qty || 0); if (q > 0) n = q * (en || mk); }
+        if (!(n > 0)) return;
+        var sym = String(ps.pair || ps.symbol || "").split(/[\/-]/)[0].toUpperCase();
+        var lv = px ? px[sym] : 0;
+        var val;
+        if (lv > 0 && en > 0) val = n * lv / en; else if (mk > 0 && en > 0) val = n * mk / en; else val = n;
+        total += val; count++;
+      });
+    });
+    return { total: total, count: count };
+  }
   async function paperLoadBundled() {
     if (paper.bundled) return;
     try {
-      var r = await timedFetch(PAPER_HIST + "?v=20261221-1040", 10000);
+      var r = await timedFetch(PAPER_HIST + "?v=20261221-1045", 10000);
       if (r.ok) {
         var j = await r.json();
         (j.points || []).forEach(function (p) { paperAdd(p[0], p[1]); });
@@ -150,7 +172,7 @@
   // Pull any recorded snapshots published after the bundled history (gist revision history), cached locally.
   async function paperLoadRevisions() {
     try {
-      var cached = JSON.parse(localStorage.getItem("lb-paper-hist-extra") || "[]");
+      var cached = JSON.parse(localStorage.getItem("lb-paper-opv-hist-extra") || "[]");
       cached.forEach(function (p) { paperAdd(p[0], p[1]); });
     } catch (e) {}
     var all = paperSorted();
@@ -175,22 +197,36 @@
           var rr = await timedFetch("https://gist.githubusercontent.com/jschnepple-hash/" + GIST_ID + "/raw/" + v + "/live-desk-state.json", 10000);
           if (!rr.ok) return;
           var d = await rr.json();
-          if (d.updated_at_iso && d.equity && d.equity.combined_paper_equity != null)
-            paperAdd(new Date(d.updated_at_iso).getTime() / 1000, d.equity.combined_paper_equity);
+          if (d.updated_at_iso) {
+            var ov = openPosValue(d, null);
+            if (ov.count > 0) paperAdd(new Date(d.updated_at_iso).getTime() / 1000, Math.round(ov.total * 100) / 100);
+          }
         } catch (e) {}
       }));
     }
     try {
       var extra = paperSorted().filter(function (p) { return true; }).map(function (p) { return [p.t, p.v]; });
-      localStorage.setItem("lb-paper-hist-extra", JSON.stringify(extra.slice(-3000)));
+      localStorage.setItem("lb-paper-opv-hist-extra", JSON.stringify(extra.slice(-3000)));
     } catch (e) {}
   }
   async function paperLoadLive() {
     var r = await timedFetch("https://gist.githubusercontent.com/jschnepple-hash/" + GIST_ID + "/raw/live-desk-state.json?t=" + Date.now(), 10000);
     if (!r.ok) throw new Error("desk feed " + r.status);
     var d = await r.json();
-    var eq = d.equity && d.equity.combined_paper_equity;
-    if (eq == null) throw new Error("no combined equity");
+    var syms = {};
+    (d.bots || []).forEach(function (bt) {
+      [].concat(bt.positions || [], bt.open_positions || []).forEach(function (ps) {
+        if (ps && typeof ps === "object") { var sy = String(ps.pair || ps.symbol || "").split(/[\/-]/)[0].toUpperCase(); if (sy) syms[sy] = 1; }
+      });
+    });
+    await Promise.all(Object.keys(syms).map(async function (sy) {
+      try { var rr = await timedFetch("https://api.coinbase.com/v2/prices/" + sy + "-USD/spot", 8000); if (rr.ok) { var j = await rr.json(); var v = Number(j.data.amount); if (v > 0) opState.px[sy] = v; } } catch (e) {}
+    }));
+    var ovl = openPosValue(d, opState.px);
+    if (!(ovl.count > 0)) throw new Error("no open positions detail");
+    paper.desk = d;
+    var eq = Math.round(ovl.total * 100) / 100;
+    paper.count = ovl.count;
     var t = d.updated_at_iso ? Math.floor(new Date(d.updated_at_iso).getTime() / 1000) : Math.floor(Date.now() / 1000);
     if (!isFinite(t)) t = Math.floor(Date.now() / 1000);
     paperAdd(t, eq);
@@ -203,6 +239,10 @@
     if (all.length < 2) return;
     paper.startT = all[0].t;
     var now = Math.floor(Date.now() / 1000);
+    if (paper.ticks.length) {
+      var lastRec = all.length ? all[all.length - 1].t : 0;
+      paper.ticks.forEach(function (tk) { if (tk.t > lastRec) all.push({ t: tk.t, v: tk.v }); });
+    }
     TFS.forEach(function (tf) {
       var from = now - tf.secs;
       var pts = all.filter(function (p) { return p.t >= from; });
@@ -226,6 +266,7 @@
       paperBuildSeries();
       render();
       await paperLoadRevisions().catch(function () {});
+      await paperLoadLive().catch(function (e) { paper.err = String(e && e.message || e); });
       paperBuildSeries();
       paper.err = null;
     } catch (e) {
@@ -243,14 +284,54 @@
     } catch (e) { /* keep last good value */ }
   }
 
+  // Jason: 24H view live in real time — re-mark the actual open positions to fresh spot prices every ~2s.
+  paper.ticks = [];
+  var rtBusy = false;
+  async function realtimeTick() {
+    if (rtBusy || !paper.desk) return;
+    rtBusy = true;
+    try {
+      var d = paper.desk;
+      var syms = {};
+      (d.bots || []).forEach(function (bt) {
+        [].concat(bt.positions || [], bt.open_positions || []).forEach(function (ps) {
+          if (ps && typeof ps === "object") { var sy = String(ps.pair || ps.symbol || "").split(/[\/-]/)[0].toUpperCase(); if (sy) syms[sy] = 1; }
+        });
+      });
+      var px = {}, got = 0;
+      await Promise.all(Object.keys(syms).map(async function (sy) {
+        try {
+          var rr = await timedFetch("https://api.coinbase.com/v2/prices/" + sy + "-USD/spot", 4000);
+          if (rr.ok) { var j = await rr.json(); var v = Number(j.data.amount); if (v > 0) { px[sy] = v; got++; } }
+        } catch (e) {}
+      }));
+      if (!got) return;
+      Object.keys(px).forEach(function (k) { opState.px[k] = px[k]; });
+      var ov = openPosValue(d, opState.px);
+      if (!(ov.count > 0)) return;
+      var now = Math.floor(Date.now() / 1000);
+      var v2 = Math.round(ov.total * 100) / 100;
+      paper.ticks.push({ t: now, v: v2, live: true });
+      if (paper.ticks.length > 1800) paper.ticks = paper.ticks.slice(-1800);
+      paper.rtV = v2;
+      paper.rtAt = new Date();
+      paperBuildSeries();
+      if (state.tf === "24H" || true) render();
+      renderB5();
+    } finally { rtBusy = false; }
+  }
+
   var root, ui = {};
   function build() {
     root = el("div");
     root.id = "lb-graph";
     root.setAttribute("data-balance-graph", "paper-desk");
-    root.setAttribute("aria-label", "Paper Desk combined equity graph");
+    root.setAttribute("aria-label", "Paper Desk open positions value graph");
     var st = el("style"); st.textContent = css; root.appendChild(st);
-    ui.pill = el("div", "lb-pill", "Paper Desk · Combined Equity");
+    ui.pill = el("div", "lb-pill");
+    ui.dot = el("span", "lb-live-dot");
+    ui.pill.appendChild(ui.dot);
+    ui.pill.appendChild(document.createTextNode("Paper Desk · Open Positions Value"));
     root.appendChild(ui.pill);
     var row = el("div", "lb-balrow");
     ui.bal = el("div", "lb-bal", "—");
@@ -332,7 +413,7 @@
     ui.eye.innerHTML = state.hidden ? EYE_OFF : EYE_ON;
     var hold = ACCOUNT.holdings.map(function (h) { return h.qty + " " + h.sym; }).join(" + ");
     var st0 = paper.startT ? new Date(paper.startT * 1000).toLocaleString("en-US", { timeZone: "America/Los_Angeles", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " PT" : "";
-    ui.sub.textContent = "Recorded Paper Desk combined equity (26-bot book + spot/futures + Market Intel)" + (st0 ? " · desk history from " + st0 : "") + (paper.feedPt ? " · desk feed " + paper.feedPt : "");
+    ui.sub.textContent = "Recorded Paper Desk open positions value (all desks, marked to market)" + (paper.count ? " · " + paper.count + " open" : "") + (st0 ? " · desk history from " + st0 : "") + (paper.feedPt ? " · desk feed " + paper.feedPt : "");
 
     while (ui.svg.firstChild) ui.svg.removeChild(ui.svg.firstChild);
     if (!pts) {
@@ -712,6 +793,46 @@
     document.querySelectorAll('.td-motto-below[data-secnum="2"], .td-wrap > .td-motto-below').forEach(function (n) { n.remove(); });
   }
 
+  function setBadge(elm, txt) {
+    if (!elm) return;
+    if (getComputedStyle(elm).position === "static") elm.style.position = "relative";
+    var b = null;
+    for (var k = elm.firstElementChild; k; k = k.nextElementSibling) if (k.classList && k.classList.contains("td-secnum")) { b = k; break; }
+    if (!b) { b = document.createElement("span"); b.className = "td-secnum"; b.setAttribute("aria-hidden", "true"); elm.insertBefore(b, elm.firstChild); }
+    if (b.textContent !== txt) b.textContent = txt;
+  }
+  function fixNumbers() {
+    // Jason: #1 masthead, #2 Jump To, #3 graph, #5 El Hefe (moved above #4), #4 KPI grid, #6 floor, #7+ back to original numbers.
+    if (!root || !root.parentElement) return;
+    setBadge(root, "#3");
+    root.setAttribute("data-secnum", "3");
+    if (document.querySelector(".td-motto-below")) return;
+    var stats = document.querySelector(".td-stats.top") || document.querySelector(".td-stats");
+    setBadge(stats, "#4");
+    setBadge(document.querySelector('[data-drop="hefe"]'), "#5");
+    var all = document.querySelectorAll("[data-secnum]");
+    [].forEach.call(all, function (c) {
+      if (c === root || c === stats || c.getAttribute("data-drop") === "hefe") return;
+      var n = parseInt(c.getAttribute("data-secnum"), 10);
+      if (!(n >= 5)) return; // floor and everything below it: app number + 1 = original number
+      var b = null;
+      for (var k = c.firstElementChild; k; k = k.nextElementSibling) if (k.classList && k.classList.contains("td-secnum")) { b = k; break; }
+      if (b && b.textContent !== "#" + (n + 1)) b.textContent = "#" + (n + 1);
+    });
+  }
+  function moveHefe() {
+    // Jason: the whole EL HEFE Command Podium (Box #5) goes above the KPI grid (Box #4).
+    var stats = document.querySelector(".td-stats.top") || document.querySelector(".td-stats");
+    var hefe = document.querySelector('[data-drop="hefe"]');
+    if (!stats || !hefe) return;
+    var col = hefe.closest(".td-hefe-col") || hefe;
+    var anchor = (root && root.parentElement === stats.parentElement) ? root.nextElementSibling : stats;
+    if (anchor === stats && col.nextElementSibling === stats && col.parentElement === stats.parentElement) return;
+    if (col.parentElement === stats.parentElement && col.nextElementSibling === stats) return;
+    stats.parentElement.insertBefore(col, stats);
+    if (!col.__lbMoved) { col.__lbMoved = true; col.style.marginBottom = "12px"; }
+  }
+
   function place() {
     removeBox2();
     decorateScreens();
@@ -720,16 +841,20 @@
     var stats = document.querySelector(".td-stats.top") || document.querySelector(".td-stats");
     if (!stats) return false;
     if (!root) build();
-    // Jason: place ABOVE yellow #4 (the KPI grid), i.e. between yellow #3 (jump box) and #4.
-    if (root.parentElement && root.nextElementSibling === stats) return true;
-    stats.parentElement.insertBefore(root, stats);
+    var jump = document.querySelector(".td-jump-box");
+    if (!(root.parentElement === stats.parentElement && jump && root.previousElementSibling === jump)) {
+      if (jump && jump.parentElement === stats.parentElement) jump.parentElement.insertBefore(root, jump.nextElementSibling);
+      else stats.parentElement.insertBefore(root, stats);
+    }
+    moveHefe();
+    setTimeout(fixNumbers, 0);
     return true;
   }
 
   function start() {
     var tries = 0;
     (function wait() {
-      if (place()) { render(); loadTf("24H"); loadOpen(); setInterval(loadOpen, 30000); setInterval(refreshLive, 20000); setInterval(function () { loadTf(state.tf); }, 60000); setInterval(place, 2000); return; }
+      if (place()) { render(); loadTf("24H"); loadOpen(); setInterval(loadOpen, 30000); setInterval(refreshLive, 20000); setInterval(realtimeTick, 2000); setInterval(function () { loadTf(state.tf); }, 60000); setInterval(place, 2000); setInterval(fixNumbers, 250); return; }
       if (++tries < 60) setTimeout(wait, 250);
     })();
   }
