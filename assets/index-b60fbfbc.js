@@ -12931,6 +12931,48 @@ function a5({
   return i.jsxs("div", {
     children: [
       i.jsxs("div", {
+        "data-section": "wall",
+        style: { marginTop: 14 },
+        children: [
+          i.jsx("h2", { className: "td-h", children: "Mission Control Wall" }),
+          i.jsx("canvas", {
+            ref: P,
+            role: "img",
+            "aria-label":
+              "Mission Control Wall with live BTC and SOL 15-minute candles",
+            style: {
+              display: "block",
+              width: "100%",
+              aspectRatio: String(Yt.w) + " / " + String(Yt.h),
+              imageRendering: "pixelated",
+              borderRadius: 8,
+              cursor: "pointer",
+              border: "1px solid " + f.line,
+              touchAction: "pan-y",
+            },
+            onClick: (K) => {
+              if (!(j.current || z.current)) return;
+              const q = P.current;
+              if (!q) return;
+              const ne = q.getBoundingClientRect(),
+                ve = ((K.clientX - ne.left) / ne.width) * ze,
+                ye = ((K.clientY - ne.top) / ne.height) * Qe;
+              ve >= Ae.x - 6 &&
+                ve <= Ae.x + Ae.w + 6 &&
+                ye >= Ae.y - 6 &&
+                ye <= Ae.y + Ae.h + 6 &&
+                m();
+            },
+          }),
+        ],
+      }),
+      E,
+      i.jsx("h2", {
+        className: "td-h",
+        style: { marginTop: 16 },
+        children: "Trading Floor Bullpen / Agents (Tap Any Bot)",
+      }),
+      i.jsxs("div", {
         className: "td-floorwrap",
         "data-section": "floor",
         children: [
@@ -13131,43 +13173,6 @@ function a5({
           style: { marginTop: 12 },
           children: i.jsx(ListingsPieChart, { feedTick: Ql, onBot: (O) => { a(O); } }),
         }),
-      i.jsxs("div", {
-        "data-section": "wall",
-        style: { marginTop: 14 },
-        children: [
-          i.jsx("h2", { className: "td-h", children: "Mission Control Wall" }),
-          i.jsx("canvas", {
-            ref: P,
-            role: "img",
-            "aria-label":
-              "Mission Control Wall with live BTC and SOL 15-minute candles",
-            style: {
-              display: "block",
-              width: "100%",
-              aspectRatio: String(Yt.w) + " / " + String(Yt.h),
-              imageRendering: "pixelated",
-              borderRadius: 8,
-              cursor: "pointer",
-              border: "1px solid " + f.line,
-              touchAction: "pan-y",
-            },
-            onClick: (K) => {
-              if (!(j.current || z.current)) return;
-              const q = P.current;
-              if (!q) return;
-              const ne = q.getBoundingClientRect(),
-                ve = ((K.clientX - ne.left) / ne.width) * ze,
-                ye = ((K.clientY - ne.top) / ne.height) * Qe;
-              ve >= Ae.x - 6 &&
-                ve <= Ae.x + Ae.w + 6 &&
-                ye >= Ae.y - 6 &&
-                ye <= Ae.y + Ae.h + 6 &&
-                m();
-            },
-          }),
-        ],
-      }),
-      E,
     ],
   });
 }
@@ -21596,10 +21601,6 @@ function o4() {
             className: "td-panel",
             style: { marginTop: 16 },
             children: [
-              i.jsx("h2", {
-                className: "td-h",
-                children: "Trading Floor / Agents (Tap Any Bot)",
-              }),
               i.jsx("div", {
                 ref: h ? K : Be,
                 style: { scrollMarginTop: 12 },
