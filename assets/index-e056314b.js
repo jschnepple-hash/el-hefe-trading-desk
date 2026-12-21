@@ -10479,13 +10479,14 @@ const $9 = [
     "[style*='border'][style*='#1d2450'] { border-color: rgba(0,255,65,0.45) !important; }",
     ".hv-acct-donut { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: 4px 0 10px; } .hv-acct-legend { display: flex; flex-direction: column; gap: 6px; font-size: 12px; min-width: 0; flex: 1 1 200px; } .hv-acct-legend div { display: flex; gap: 8px; align-items: center; justify-content: space-between; border-bottom: 1px dashed rgba(0,255,65,0.25); padding-bottom: 3px; } .hv-acct-legend i { width: 12px; height: 12px; display: inline-block; border-radius: 2px; flex-shrink: 0; }",
     ".td-tophead { margin: 0 0 10px; }",
-    ".td-tophead-bar { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; padding: 6px 12px; border: 1px solid rgba(0,255,65,0.7); border-radius: 6px; background: #05100a; box-shadow: 0 0 10px rgba(0,255,65,0.18), inset 0 0 14px rgba(0,255,65,0.05); }",
-    ".td-tophead-title { font-family: 'JetBrains Mono', ui-monospace, monospace !important; font-weight: 700; font-size: clamp(15px, 1.8vw, 22px); letter-spacing: 0.16em; text-transform: uppercase; color: #00ff41; text-shadow: 0 0 6px rgba(0,255,65,0.85), 0 0 16px rgba(57,255,20,0.4); }",
-    ".td-tophead-sub { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.1em; color: #7dff8f; }",
-    ".td-tophead .td-motto-plaque { margin-top: 6px !important; padding: 6px 26px !important; border: 1px solid rgba(0,255,65,0.7) !important; border-radius: 6px !important; background: #071109 !important; box-shadow: 0 0 10px rgba(0,255,65,0.14) !important; }",
+    ".td-tophead-bar { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 18px; min-height: 280px; padding: 36px 24px; border: 2px solid rgba(0,255,65,0.8); border-radius: 10px; position: relative; overflow: hidden; background-image: repeating-linear-gradient(0deg, rgba(0,255,65,0.05) 0 1px, transparent 1px 4px), radial-gradient(ellipse at center, rgba(0,255,65,0.10), transparent 70%); background: #05100a; box-shadow: 0 0 10px rgba(0,255,65,0.18), inset 0 0 14px rgba(0,255,65,0.05); }",
+    ".td-tophead-title { font-family: 'JetBrains Mono', ui-monospace, monospace !important; font-weight: 700; font-size: clamp(28px, 3.2vw, 38px); line-height: 1.2; letter-spacing: 0.14em; text-transform: uppercase; color: #00ff41; text-shadow: 0 0 8px rgba(0,255,65,0.95), 0 0 22px rgba(57,255,20,0.55), 0 0 44px rgba(0,255,65,0.3); }",
+    ".td-tophead-cursor { display: inline-block; margin-left: 8px; animation: tdTermBlink 1.1s steps(1) infinite; } @keyframes tdTermBlink { 50% { opacity: 0; } }",
+    ".td-tophead-sub { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: clamp(12px, 1.3vw, 16px); letter-spacing: 0.1em; color: #7dff8f; }",
+    ".td-tophead .td-motto-plaque { margin-top: 10px !important; padding: 24px 40px !important; border: 1px solid rgba(0,255,65,0.7) !important; border-radius: 6px !important; background: #071109 !important; box-shadow: 0 0 10px rgba(0,255,65,0.14) !important; }",
     ".td-tophead .td-motto-plaque .rivet { background: #00ff41 !important; box-shadow: 0 0 5px rgba(0,255,65,0.8) !important; width: 6px !important; height: 6px !important; }",
-    ".td-tophead .td-motto-kicker { color: #7dff8f !important; -webkit-text-fill-color: #7dff8f !important; font-size: 9.5px !important; margin-bottom: 2px !important; text-shadow: 0 0 6px rgba(0,255,65,0.5) !important; }",
-    ".td-tophead .td-motto-quote { color: #39ff14 !important; font-family: 'JetBrains Mono', ui-monospace, monospace !important; font-size: clamp(13px, 1.4vw, 17px) !important; text-shadow: 0 0 8px rgba(0,255,65,0.6) !important; }",
+    ".td-tophead .td-motto-kicker { color: #7dff8f !important; -webkit-text-fill-color: #7dff8f !important; font-size: 13px !important; margin-bottom: 10px !important; letter-spacing: 0.2em !important; text-shadow: 0 0 6px rgba(0,255,65,0.5) !important; }",
+    ".td-tophead .td-motto-quote { color: #39ff14 !important; font-family: 'JetBrains Mono', ui-monospace, monospace !important; font-size: clamp(18px, 1.8vw, 22px) !important; font-weight: 700 !important; line-height: 1.4 !important; text-shadow: 0 0 8px rgba(0,255,65,0.6) !important; }",
     ".td-stats.top { margin-top: 0 !important; }",
     ".td-ticker { overflow-x: auto; overflow-y: hidden; touch-action: pan-x pan-y; white-space: nowrap; border-bottom: 2px solid " +
       f.cyan +
@@ -21648,7 +21649,7 @@ function o4() {
 
           i.jsxs("header", { className: "td-tophead", "data-section": "top-header-motto", children: [
             i.jsxs("div", { className: "td-tophead-bar", children: [
-              i.jsx("span", { className: "td-tophead-title", children: "> EL HEFE // 24/7 AI CRYPTO TRADING DESK" }),
+              i.jsx("span", { className: "td-tophead-title", children: ["> EL HEFE // 24/7 AI CRYPTO TRADING DESK", i.jsx("span", { className: "td-tophead-cursor", "aria-hidden": "true", children: "\u2588" })] }),
               i.jsx("span", { className: "td-tophead-sub", children: "WOLF OF WALL STREET BULLPEN \u00b7 EL HEF\u00c9 + 26 SPECIALISTS \u00b7 WAVE 3 \u00b7 PAPER ONLY" }),
             ] }),
             i.jsx(MottoPlaque, {}),
