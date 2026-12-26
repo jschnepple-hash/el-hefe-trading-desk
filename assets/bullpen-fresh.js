@@ -436,7 +436,7 @@
     document.querySelectorAll('.td-stats.top .td-stat').forEach(function (b) {
       var k = b.querySelector('.k');
       var isLev = b.querySelector('.lev-cmp') || (k && /^1x Leverage Benchmark/.test(k.textContent.trim()));
-      if (!isLev) return;
+      if (!isLev || b.getAttribute('data-kpi') === 'lev') return;
       var rows = ['1x', '2x', '3x', '5x'].map(function (name) { return levTier(name); }).filter(Boolean);
       if (rows.length < 4) return;
       var sig = JSON.stringify(rows) + (L.rerun || '') + (L.range_label || '');
