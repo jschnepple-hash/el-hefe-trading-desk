@@ -23951,3 +23951,110 @@ _9.createRoot(document.getElementById("root")).render(
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+;(function () {
+  /* Unrealized P&L tile (top right): add live open-position donut, unrealized P&L trend, and a breakdown.
+     Real desk data only (live desk feed + recorded unrealized history). Paper only. Keeps the tile the same size as the others. */
+  var FEED = 'https://api.github.com/gists/4f9dc9ac03d3859eef9281fc57c7abb7';
+  var HIST = './assets/paper-desk-unrealized-pnl-history.json';
+  var feed = null, hist = null;
+  var COLORS = ['#22f0ff', '#ffe08a', '#c9b6ff', '#39ff88', '#ff7ab8', '#ff9f43', '#7fdcff'];
+  function n(x) { var v = Number(x); return isFinite(v) ? v : null; }
+  function usd(x) { var v = n(x); if (v === null) return 'n/a'; return (v < 0 ? '-$' : v > 0 ? '+$' : '$') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function positions() {
+    var out = [];
+    if (!feed) return out;
+    (feed.bots || []).forEach(function (b) {
+      (b.positions || []).forEach(function (p) {
+        var size = n(p.notional); if (size === null) size = n(p.notional_usd);
+        out.push({ label: String(p.pair || '').split('-')[0] + ' ' + String(p.side || '').toLowerCase(), who: b.name, venue: /fut|perp/i.test(b.venue || '') || /perp/i.test(b.name || '') ? 'futures' : 'spot', size: size, pnl: n(p.pnl) });
+      });
+    });
+    var sp = (((feed.bullpen || {}).spot_desk) || {}).positions || [];
+    sp.forEach(function (p) {
+      var q = n(p.qty), m = n(p.mark) || n(p.entry);
+      out.push({ label: String(p.pair || '').split('/')[0] + ' long', who: 'Spot desk', venue: 'spot', size: q !== null && m !== null ? q * m : null, pnl: n(p.unreal) });
+    });
+    return out;
+  }
+  function donut(pos) {
+    var total = pos.reduce(function (a, p) { return a + (p.size > 0 ? p.size : 0); }, 0);
+    var R = 26, C = 2 * Math.PI * R, off = 0;
+    var svg = '<svg width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Donut chart of current open positions by size">';
+    svg += '<circle cx="32" cy="32" r="' + R + '" fill="none" stroke="#1a2148" stroke-width="10"/>';
+    if (total > 0) pos.forEach(function (p, i) {
+      if (!(p.size > 0)) return;
+      var len = p.size / total * C;
+      svg += '<circle cx="32" cy="32" r="' + R + '" fill="none" stroke="' + COLORS[i % COLORS.length] + '" stroke-width="10" stroke-dasharray="' + Math.max(0, len - 1).toFixed(2) + ' ' + (C - Math.max(0, len - 1)).toFixed(2) + '" stroke-dashoffset="' + (-off).toFixed(2) + '" transform="rotate(-90 32 32)"/>';
+      off += len;
+    });
+    svg += '<text x="32" y="31" text-anchor="middle" fill="#e8ecff" font-size="13" font-weight="800">' + pos.length + '</text><text x="32" y="41" text-anchor="middle" fill="#8b95c9" font-size="7">open</text></svg>';
+    var legend = pos.map(function (p, i) {
+      var pct = total > 0 && p.size > 0 ? (p.size / total * 100).toFixed(0) + '%' : 'n/a';
+      return '<div style="white-space:normal;overflow-wrap:anywhere"><span style="display:inline-block;width:7px;height:7px;border-radius:2px;background:' + COLORS[i % COLORS.length] + ';margin-right:4px"></span>' + p.label + ' ' + pct + '</div>';
+    }).join('');
+    return '<div style="display:flex;gap:6px;align-items:center;margin-top:4px"><div style="flex:0 0 64px">' + svg + '</div><div style="flex:1 1 auto;min-width:0;font-size:9.5px;line-height:12px;color:#e8ecff"><div style="font-weight:800;color:#ffe08a;font-size:9.5px">Open positions by size (' + pos.length + ')</div>' + (legend || '<div>No open positions</div>') + '</div></div>';
+  }
+  function trend() {
+    var pts = hist && hist.points ? hist.points.slice(-120) : [];
+    if (pts.length < 2) return '<div style="font-size:9.5px;color:#8b95c9;margin-top:4px">Unrealized P&amp;L trend: waiting for recorded history</div>';
+    var vals = pts.map(function (p) { return Number(p[1]); });
+    var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals);
+    if (mx - mn < 1e-9) { mx += 1; mn -= 1; }
+    var W = 300, H = 40;
+    var d = vals.map(function (v, i) { var x = i / (vals.length - 1) * W; var y = H - 3 - (v - mn) / (mx - mn) * (H - 6); return (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); }).join(' ');
+    var zero = '';
+    if (mn < 0 && mx > 0) { var zy = H - 3 - (0 - mn) / (mx - mn) * (H - 6); zero = '<line x1="0" x2="' + W + '" y1="' + zy.toFixed(1) + '" y2="' + zy.toFixed(1) + '" stroke="#8b95c9" stroke-dasharray="3 3" stroke-width="0.7"/>'; }
+    var last = vals[vals.length - 1];
+    var t0 = new Date(pts[0][0] * 1000), t1 = new Date(pts[pts.length - 1][0] * 1000);
+    var fmt = function (d) { return d.toLocaleString('en-US', { timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); };
+    return '<div style="margin-top:5px"><div style="font-weight:800;color:#ffe08a;font-size:9.5px">Unrealized P&amp;L trend · recorded ' + usd(last) + '</div>' +
+      '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" style="display:block;width:100%;height:40px" role="img" aria-label="Unrealized P&L trend chart">' + zero + '<path d="' + d + '" fill="none" stroke="' + (last < 0 ? '#ff5c8a' : '#39ff88') + '" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>' +
+      '<div style="display:flex;justify-content:space-between;font-size:8.5px;color:#8b95c9"><span>' + fmt(t0) + '</span><span>low ' + usd(mn) + ' · high ' + usd(mx) + '</span><span>' + fmt(t1) + ' PT</span></div></div>';
+  }
+  function breakdown(pos) {
+    var spot = 0, fut = 0, sp = 0, fp = 0;
+    pos.forEach(function (p) { if (p.venue === 'futures') { fut += p.pnl || 0; fp++; } else { spot += p.pnl || 0; sp++; } });
+    var rows = pos.map(function (p) {
+      return '<div style="display:flex;justify-content:space-between;gap:6px;font-size:9.5px;line-height:12px"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + p.who + ' · ' + p.label + '</span><span style="color:' + ((p.pnl || 0) < 0 ? '#ff5c8a' : '#39ff88') + ';font-weight:700">' + usd(p.pnl) + '</span></div>';
+    }).join('');
+    return '<div style="margin-top:5px;border-top:1px solid rgba(255,255,255,.12);padding-top:3px"><div style="font-weight:800;color:#ffe08a;font-size:9.5px">Unrealized by position</div>' + rows +
+      '<div style="display:flex;justify-content:space-between;font-size:9.5px;line-height:12px;margin-top:2px"><span style="color:#7fdcff">Spot positions (' + sp + ')</span><span>' + usd(spot) + '</span></div>' +
+      '<div style="display:flex;justify-content:space-between;font-size:9.5px;line-height:12px"><span style="color:#c9b6ff">Futures positions (' + fp + ')</span><span>' + usd(fut) + '</span></div>' +
+      '<div style="font-size:8.5px;color:#8b95c9">Desk feed ' + ((feed && feed.updated_at_pt) || '') + ' · paper only</div></div>';
+  }
+  function render() {
+    var tile = document.querySelector('.td-stats.top [data-kpi="btc"]');
+    if (!tile || !feed) return;
+    var box = tile.querySelector(':scope > .bsp-upnl-extra');
+    if (!box) {
+      box = document.createElement('div');
+      box.className = 'bsp-upnl-extra';
+      box.style.cssText = 'margin-top:4px;text-align:left;font-family:inherit';
+      tile.appendChild(box);
+    }
+    var pos = positions();
+    var html = donut(pos) + trend() + breakdown(pos);
+    if (box.getAttribute('data-html') !== html) { box.innerHTML = html; box.setAttribute('data-html', html); }
+  }
+  function pull() {
+    fetch(FEED + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (g) {
+      var f = g && g.files && g.files['live-desk-state.json'];
+      if (!f) return;
+      if (f.content && !f.truncated) { feed = JSON.parse(f.content); render(); return; }
+      return fetch(f.raw_url, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) { feed = j; render(); });
+    }).catch(function () {});
+    fetch(HIST + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j) { hist = j; render(); } }).catch(function () {});
+  }
+  function start() {
+    var st = document.createElement('style');
+    st.id = 'bsp-upnl-style';
+    st.textContent = '.td-stats.top .td-stat[data-kpi="btc"]{height:var(--bsp-top-tile-h,170px) !important;max-height:var(--bsp-top-tile-h,170px) !important;min-height:0 !important;box-sizing:border-box !important;overflow-y:auto !important;overflow-x:hidden !important;-webkit-overflow-scrolling:touch;touch-action:pan-y !important;scrollbar-width:thin;scrollbar-color:#39ff88 #0a1a10}' +
+      '.td-stats.top .td-stat[data-kpi="btc"]::-webkit-scrollbar{width:8px;-webkit-appearance:none;display:block}' +
+      '.td-stats.top .td-stat[data-kpi="btc"]::-webkit-scrollbar-thumb{background:#39ff88;border-radius:4px}';
+    document.head.appendChild(st);
+    pull();
+    setInterval(pull, 60000);
+    setInterval(render, 1500);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
