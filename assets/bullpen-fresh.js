@@ -501,8 +501,8 @@
           if (narrow) {
             return '<div style="margin:0 0 8px;min-width:0">' +
               '<div style="font-weight:800;font-size:11px;line-height:1.2;margin-bottom:2px">' + t.tier + ' <span style="color:' + pc + '">' + dol(net) + '</span></div>' +
-              '<div style="font-size:9px;line-height:1.2;color:#c9d0f0">Profit</div>' +
-              '<div style="height:12px;background:rgba(255,255,255,.08);border-radius:4px;margin:2px 0"><div style="height:12px;width:' + pw.toFixed(1) + '%;background:' + pc + ';border-radius:4px"></div></div>' +
+              '<div style="font-size:9px;line-height:1.2;color:#c9d0f0">' + (net < 0 ? 'Loss' : 'Profit') + '</div>' +
+              '<div style="height:12px;background:rgba(255,255,255,.08);border-radius:4px;margin:2px 0"><div style="height:12px;width:' + pw.toFixed(1) + '%;min-width:' + (Math.abs(net) > 0 ? '46px' : '0') + ';background:' + pc + ';border-radius:4px"></div></div>' +
               '<div style="font-size:9px;line-height:1.25;color:#c9d0f0">Start ' + cash(t.start || L.capital || 25000) + '</div>' +
               '<div style="font-size:9px;line-height:1.25;color:#c9d0f0">End ' + cash(t.end) + '</div>' +
               '<div style="font-size:9px;line-height:1.2;color:#c9d0f0;margin-top:3px">Worst drop</div>' +
