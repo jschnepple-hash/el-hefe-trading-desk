@@ -23915,3 +23915,39 @@ _9.createRoot(document.getElementById("root")).render(
   function start(){ run(); setInterval(run, 250); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+
+;(function () {
+  /* Bottom KPI tiles (Paper Strategies Ready / Profitable, 1x Leverage Benchmark): restore the original size
+     that matches the top tiles, and let each bottom tile scroll inside itself. All four leverage charts keep
+     their current size. Paper only. Does not touch the Active Paper Equity split. */
+  function start() {
+    var st = document.createElement('style');
+    st.id = 'bsp-bottom-tile-size';
+    st.textContent = [
+            '.td-stats.top .td-stat[data-kpi="promote"],.td-stats.top .td-stat[data-kpi="lev"]{height:var(--bsp-top-tile-h,170px) !important;min-height:0 !important;max-height:var(--bsp-top-tile-h,170px) !important;box-sizing:border-box !important;display:flex !important;flex-direction:column !important;justify-content:flex-start !important;align-items:stretch !important;overflow-y:scroll !important;overflow-x:hidden !important;-webkit-overflow-scrolling:touch;touch-action:pan-y !important;overscroll-behavior-y:auto;scrollbar-width:thin;scrollbar-color:#39ff88 #0a1a10;scrollbar-gutter:stable}',
+      '.td-stats.top .td-stat[data-kpi="promote"]>*,.td-stats.top .td-stat[data-kpi="lev"]>*{flex:0 0 auto}',
+      '.td-stats.top .td-stat[data-kpi="promote"]::-webkit-scrollbar,.td-stats.top .td-stat[data-kpi="lev"]::-webkit-scrollbar{width:8px;-webkit-appearance:none;display:block}',
+      '.td-stats.top .td-stat[data-kpi="promote"]::-webkit-scrollbar-track,.td-stats.top .td-stat[data-kpi="lev"]::-webkit-scrollbar-track{background:#0a1a10;border-radius:4px}',
+      '.td-stats.top .td-stat[data-kpi="promote"]::-webkit-scrollbar-thumb,.td-stats.top .td-stat[data-kpi="lev"]::-webkit-scrollbar-thumb{background:#39ff88;border-radius:4px;min-height:24px}',
+      '.td-stats.top .td-stat[data-kpi="lev"] .k{padding-right:58px !important;box-sizing:border-box}',
+      '.td-stats.top .td-stat[data-kpi="promote"] .k{padding-right:58px !important;box-sizing:border-box}',
+      '.td-stats.top .td-stat[data-kpi="lev"] [data-restored-leverage-charts]{flex:0 0 auto !important;width:100%}',
+      'html,body{overflow-y:auto !important;touch-action:pan-y pinch-zoom}'
+      ,'.td-stats.top .td-stat[data-kpi="lev"]>:not(.lev-cmp),.td-stats.top .td-stat[data-kpi="promote"]>:not(.paper-chart){display:revert !important}',
+      '.td-stats.top .td-stat[data-kpi="lev"]>.lev-cmp,.td-stats.top .td-stat[data-kpi="promote"]>.paper-chart{display:none !important}',
+      '.td-stats.top .td-stat[data-kpi="lev"]>[data-restored-leverage-charts]{display:block !important;width:100% !important}'
+    ].join('\n');
+    document.head.appendChild(st);
+    function sync() {
+      var top = document.querySelector('.td-stats.top [data-kpi="equity"]');
+      if (!top) return;
+      var h = Math.round(top.getBoundingClientRect().height);
+      // getBoundingClientRect includes borders; the fixed height applies to the border box too.
+      if (h > 60) document.documentElement.style.setProperty('--bsp-top-tile-h', h + 'px');
+    }
+    sync();
+    setInterval(sync, 500);
+    window.addEventListener('resize', sync);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
