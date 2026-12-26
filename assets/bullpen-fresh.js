@@ -79,7 +79,7 @@
             '</div>';
         }
       }
-      if (L && kt === '1x Leverage Benchmark') {
+      if (b.getAttribute('data-kpi') !== 'lev' && L && kt === '1x Leverage Benchmark') {
         var t1 = levTier('1x'), t3 = levTier('3x');
         setText(k, '1x Leverage Benchmark (backtest)');
         if (t1 && v) setText(v, signed(t1.net));

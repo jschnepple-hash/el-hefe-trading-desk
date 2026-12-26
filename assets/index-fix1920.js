@@ -21913,25 +21913,14 @@ function o4() {
               }),
               i.jsxs("button", {
                 className: "td-stat" + (p === "lev" ? " on" : ""),
+                "data-kpi": "lev",
                 onClick: () => G("lev"),
                 children: [
-                  i.jsx("span", {
-                    className: "tap",
-                    children: p === "lev" ? "OPEN ▾" : "TAP ▸",
-                  }),
-                  i.jsx("div", {
-                    className: "k",
-                    children: "1x Leverage Benchmark",
-                  }),
-                  i.jsx("div", {
-                    className: "v",
-                    style: { color: f.cyan },
-                    children: "+$348.55",
-                  }),
-                  i.jsx("div", {
-                    className: "s",
-                    children: "4.35% DD PASS · 3x 14.95% DD FAIL",
-                  }),
+                  i.jsx("span", { className: "tap", children: p === "lev" ? "OPEN ▾" : "TAP ▸" }),
+                  i.jsx("div", { className: "k", children: "1x Leverage Benchmark · $25,000" }),
+                  i.jsx("div", { className: "v", style: { color: f.cyan }, children: "+$1,125.33" }),
+                  i.jsx("div", { className: "s", children: "1x 6.84% DD PASS · 3x 27.47% DD FAIL" }),
+                  i.jsx("div", { className: "s", children: "Paper backtest rerun Dec 26, 2:35 PM PT" }),
                 ],
               }),
             ],
