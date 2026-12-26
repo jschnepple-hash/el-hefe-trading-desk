@@ -16,15 +16,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
-    <link rel="manifest" href="./manifest.json?v=20261220-1920" />
+    <link rel="manifest" href="./manifest.json?v=20261226-contrast1" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="icon" type="image/png" href="./icon-192.png" />
-    <script type="module" crossorigin src="./assets/index-fix1920.js?v=20261226-upnl3"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-wL3CCRZb.css?v=20261220-1920">
+    <script type="module" crossorigin src="./assets/index-fix1920.js?v=20261226-contrast1"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-wL3CCRZb.css?v=20261226-contrast1">
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {
-          navigator.serviceWorker.register('./sw.js?v=20261226-upnl3', { updateViaCache: 'none' }).then(function (reg) { try { reg.update(); } catch (e) {} }).catch(function () {});
+          navigator.serviceWorker.register('./sw.js?v=20261226-contrast1', { updateViaCache: 'none' }).then(function (reg) { try { reg.update(); } catch (e) {} }).catch(function () {});
         });
       }
     </script>
@@ -34,7 +34,7 @@
   </head>
   <body>
     <div id="root"></div>
-    <script defer src="./assets/live-balance-graph.js?v=20261226-upnl3"></script>
+    <script defer src="./assets/live-balance-graph.js?v=20261226-contrast1"></script>
     <script>
       (function () {
         // Open at the top. The floor-radar auto-open calls scrollIntoView and was jumping the page down.
@@ -65,6 +65,142 @@
           toTop();
           if (userMoved || n > 80) clearInterval(t);
         }, 250);
+      })();
+    </script>
+
+    <style id="hefe-contrast">
+      /* Color-only contrast pass for the El Hefe Command Podium panel. No layout changes. */
+      [data-drop="hefe"] circle[data-desk="book"],
+      [data-drop="hefe"] rect[data-desk="book"] { stroke: #39ff14; }
+      [data-drop="hefe"] circle[data-desk="book"] { stroke: #39ff14 !important; }
+      [data-drop="hefe"] rect[data-desk="book"] { fill: #39ff14 !important; fill-opacity: 1 !important; }
+      [data-drop="hefe"] i[data-desk="book"] { background: #39ff14 !important; }
+      [data-drop="hefe"] circle.td-sleeve-dot[data-desk="book"] { fill: #39ff14 !important; }
+      [data-drop="hefe"] span[data-desk="book"],
+      [data-drop="hefe"] text[data-desk="book"] { color: #39ff14 !important; fill: #39ff14 !important; -webkit-text-fill-color: #39ff14 !important; }
+
+      [data-drop="hefe"] circle[data-desk="spot"] { stroke: #00e5ff !important; }
+      [data-drop="hefe"] rect[data-desk="spot"] { fill: #00e5ff !important; fill-opacity: 1 !important; }
+      [data-drop="hefe"] i[data-desk="spot"] { background: #00e5ff !important; }
+      [data-drop="hefe"] circle.td-sleeve-dot[data-desk="spot"] { fill: #00e5ff !important; }
+      [data-drop="hefe"] span[data-desk="spot"],
+      [data-drop="hefe"] text[data-desk="spot"] { color: #00e5ff !important; fill: #00e5ff !important; -webkit-text-fill-color: #00e5ff !important; }
+
+      [data-drop="hefe"] circle[data-desk="futures"] { stroke: #ffd84a !important; }
+      [data-drop="hefe"] rect[data-desk="futures"] { fill: #ffd84a !important; fill-opacity: 1 !important; }
+      [data-drop="hefe"] i[data-desk="futures"] { background: #ffd84a !important; }
+      [data-drop="hefe"] circle.td-sleeve-dot[data-desk="futures"] { fill: #ffd84a !important; }
+      [data-drop="hefe"] span[data-desk="futures"],
+      [data-drop="hefe"] text[data-desk="futures"] { color: #ffd84a !important; fill: #ffd84a !important; -webkit-text-fill-color: #ffd84a !important; }
+
+      [data-drop="hefe"] circle[data-desk="intel"] { stroke: #d28bff !important; }
+      [data-drop="hefe"] rect[data-desk="intel"] { fill: #d28bff !important; fill-opacity: 1 !important; }
+      [data-drop="hefe"] i[data-desk="intel"] { background: #d28bff !important; }
+      [data-drop="hefe"] circle.td-sleeve-dot[data-desk="intel"] { fill: #d28bff !important; }
+      [data-drop="hefe"] span[data-desk="intel"],
+      [data-drop="hefe"] text[data-desk="intel"] { color: #d28bff !important; fill: #d28bff !important; -webkit-text-fill-color: #d28bff !important; }
+
+      [data-drop="hefe"] .hv-tile-s:not([data-neg="1"]),
+      [data-drop="hefe"] [data-dim="1"] {
+        color: #f2f6ff !important;
+        -webkit-text-fill-color: #f2f6ff !important;
+        fill: #f2f6ff !important;
+      }
+      [data-drop="hefe"] [data-neg="1"] {
+        color: #ff8a9a !important;
+        -webkit-text-fill-color: #ff8a9a !important;
+        fill: #ff8a9a !important;
+      }
+    </style>
+    <script>
+      (function () {
+        var DESKS = [
+          ["26-bot book", "book"],
+          ["Spot desk", "spot"],
+          ["Futures desk", "futures"],
+          ["Market Intel", "intel"]
+        ];
+        var SLICE = { "#00ff41": "book", "#39ff14": "spot", "#7dff8f": "futures", "#1fbf4a": "intel" };
+        function deskOf(text) {
+          var t = (text || "").trim();
+          for (var i = 0; i < DESKS.length; i++) if (t === DESKS[i][0] || t.indexOf(DESKS[i][0]) === 0) return DESKS[i][1];
+          return null;
+        }
+        function mark(el, attr, val) {
+          if (el && el.getAttribute(attr) !== val) el.setAttribute(attr, val);
+        }
+        function paint() {
+          var root = document.querySelector('[data-drop="hefe"]');
+          if (!root) return;
+          var svg = root.querySelector('.hv-acct-donut svg');
+          if (svg) {
+            svg.querySelectorAll("circle").forEach(function (c) {
+              var st = (c.getAttribute("stroke") || "").toLowerCase();
+              if (SLICE[st]) mark(c, "data-desk", SLICE[st]);
+            });
+          }
+          root.querySelectorAll(".hv-acct-legend > div").forEach(function (row) {
+            var label = null;
+            row.querySelectorAll("span").forEach(function (sp) {
+              if (!label && deskOf(sp.textContent) && sp.children.length === 0) label = sp;
+            });
+            if (!label) return;
+            var d = deskOf(label.textContent);
+            mark(label, "data-desk", d);
+            var sw = row.querySelector("span i");
+            if (sw) mark(sw, "data-desk", d);
+            row.querySelectorAll(".td-sleeve-dot-h").forEach(function (dot) { mark(dot, "data-desk", d); });
+          });
+          root.querySelectorAll("svg.hv-svg g").forEach(function (g) {
+            var label = null;
+            g.querySelectorAll("text").forEach(function (tx) {
+              if (!label && deskOf(tx.textContent)) label = tx;
+            });
+            if (!label) return;
+            var d = deskOf(label.textContent);
+            mark(label, "data-desk", d);
+            var rects = g.querySelectorAll("rect");
+            var fill = null;
+            rects.forEach(function (rc) {
+              if (rc.classList.contains("td-sleeve-frame")) return;
+              var f = (rc.getAttribute("fill") || "").toLowerCase();
+              if (f === "#12183a") return;
+              fill = rc;
+            });
+            if (fill) mark(fill, "data-desk", d);
+            g.querySelectorAll(".td-sleeve-dot").forEach(function (dot) { mark(dot, "data-desk", d); });
+          });
+          root.querySelectorAll("*").forEach(function (el) {
+            var style = el.getAttribute("style") || "";
+            var txt = "";
+            for (var n = el.firstChild; n; n = n.nextSibling) if (n.nodeType === 3) txt += n.textContent;
+            txt = txt.trim();
+            var neg = /^-\$|^−\$|^-\d/.test(txt) || (el.children.length === 0 && /^-\$/.test((el.textContent || "").trim()));
+            if (neg) mark(el, "data-neg", "1");
+            var dim = /139,\s*149,\s*201/.test(style);
+            if (dim && !neg) mark(el, "data-dim", "1");
+            if (dim && neg) mark(el, "data-neg", "1");
+          });
+          // Combined header amount includes a negative change in the same text node.
+          root.querySelectorAll(".hv-head span").forEach(function (sp) {
+            if (sp.children.length === 0 && /139,\s*149,\s*201/.test(sp.getAttribute("style") || "")) {
+              if (sp.getAttribute("data-neg") === "1") sp.removeAttribute("data-neg");
+              mark(sp, "data-dim", "1");
+            }
+          });
+        }
+        var queued = false;
+        function schedule() {
+          if (queued) return;
+          queued = true;
+          requestAnimationFrame(function () { queued = false; paint(); });
+        }
+        function start() {
+          paint();
+          new MutationObserver(schedule).observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["style", "stroke", "fill"] });
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+        else start();
       })();
     </script>
   </body>
