@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "desk_id": "grok-bot-trader",
+  "desk_name": "grok-bot-trader desk",
+  "paper_only": true,
+  "starting_capital_usd": 100000,
+  "separate_from_usd": 50000,
+  "do_not_combine_with_main_desk": true,
+  "data_mode": "snapshot",
+  "continuously_live": false,
+  "snapshot_at_pt": "Dec 26, 2026, 11:19 AM PT",
+  "snapshot_at_iso": "2026-12-26T11:19:00-08:00",
+  "status_updated_at_pt": "Dec 26, 2026, 11:23 AM PT",
+  "status_updated_at_iso": "2026-12-26T11:23:00-08:00",
+  "process": {
+    "continuous_process": "RUNNING",
+    "restarted_at_pt": "11:17 AM PT",
+    "restarted_at_iso": "2026-12-26T11:17:00-08:00",
+    "watchdog": "A local watchdog restarts it if it stops.",
+    "paper_only": true,
+    "kill_switch": "off"
+  },
+  "equity_usd": 100000,
+  "pnl_usd": 0,
+  "pnl_pct": 0,
+  "realized_pnl_usd": 0,
+  "unrealized_pnl_usd": 0,
+  "fees_usd": 0,
+  "open_positions": [],
+  "fills": [],
+  "markets": ["SPY", "QQQ", "NVDA", "BTC-USD", "ETH-USD", "SOL-USD"],
+  "agents": {
+    "total": 7,
+    "chief_of_staff": "El Hefé Chief of Staff",
+    "specialists": [
+      { "name": "Market Scout", "latest_run": "OK" },
+      { "name": "Strategy Researcher", "latest_run": "OK" },
+      { "name": "Validator", "latest_run": "OK" },
+      { "name": "Portfolio Manager", "latest_run": "OK" },
+      { "name": "Risk Officer", "latest_run": "OK" },
+      { "name": "Execution Trader", "latest_run": "OK" }
+    ]
+  },
+  "group_chats": [
+    {
+      "name": "Trading Desk",
+      "members": [
+        "Chief of Staff",
+        "Market Scout",
+        "Strategy Researcher",
+        "Validator",
+        "Portfolio Manager",
+        "Risk Officer"
+      ]
+    },
+    {
+      "name": "Trading Desk Execution",
+      "members": [
+        "Chief of Staff",
+        "Execution Trader",
+        "Risk Officer",
+        "Portfolio Manager"
+      ]
+    }
+  ],
+  "scheduled_checkins": [
+    { "id": 1, "name": "Chief of Staff morning brief to Jason", "schedule": "daily 07:30 New York", "schedule_pt": "daily 4:30 AM PT", "enabled": true },
+    { "id": 2, "name": "Chief of Staff afternoon close report to Jason", "schedule": "daily 16:30 New York", "schedule_pt": "daily 1:30 PM PT", "enabled": true },
+    { "id": 3, "name": "Chief of Staff health check", "schedule": "hourly", "schedule_pt": "hourly", "enabled": true },
+    { "id": 4, "name": "Chief of Staff weekly review", "schedule": "Sunday 18:00 New York", "schedule_pt": "Sunday 3:00 PM PT", "enabled": true },
+    { "id": 5, "name": "Market Scout regime watch", "schedule": "hourly", "schedule_pt": "hourly", "enabled": true },
+    { "id": 6, "name": "Strategy Researcher hunt report", "schedule": "daily 02:30 UTC", "schedule_pt": "daily 6:30 PM PT", "enabled": true },
+    { "id": 7, "name": "Validator", "schedule": "daily 03:00 UTC", "schedule_pt": "daily 7:00 PM PT", "enabled": true },
+    { "id": 8, "name": "Portfolio Manager", "schedule": "daily 13:00 UTC", "schedule_pt": "daily 5:00 AM PT", "enabled": true },
+    { "id": 9, "name": "Risk Officer", "schedule": "every 30 minutes", "schedule_pt": "every 30 minutes", "enabled": true },
+    { "id": 10, "name": "Execution Trader", "schedule": "daily 16:15 New York", "schedule_pt": "daily 1:15 PM PT", "enabled": true }
+  ],
+  "research": {
+    "main_desk_latest_result": {
+      "strategies_tested": 639,
+      "passed": 0,
+      "candidates": 0,
+      "note": "Latest main research result remains 639 tested, 0 passed, 0 candidates."
+    },
+    "current_settings": {
+      "provider": "offline",
+      "generations": 6,
+      "generations_previous": 3,
+      "strategies_per_agent": 6,
+      "kept_per_symbol": 3,
+      "bars": "daily"
+    },
+    "wider_search": {
+      "status": "applied",
+      "applied_to_main_desk": true,
+      "summary": "The wider research search has been applied. research.generations changed from 3 to 6, and the continuous desk restarted with that setting.",
+      "isolated_trials": {
+        "seeds": 6,
+        "approved_candidate_with_6_generations": 5,
+        "approved_candidate_with_3_generations": 2,
+        "note": "In isolated trials, 5 of 6 seeds produced an approved candidate with 6 generations, versus 2 of 6 with 3 generations."
+      },
+      "risk_and_validation_limits_unchanged": true,
+      "next_main_research_hunt_pt": "Dec 26, 2026, 6:00 PM PT",
+      "next_main_research_hunt_iso": "2026-12-26T18:00:00-08:00"
+    }
+  },
+  "risk_limits": {
+    "max_gross_exposure": "1x equity",
+    "daily_loss_halt_pct": 2,
+    "max_drawdown_pct": 15,
+    "max_data_age_hours": 72,
+    "portfolio_volatility_target_pct": 12,
+    "max_per_strategy_pct": 30,
+    "max_per_market_pct": 35,
+    "shorting": "no shorting",
+    "risk_flags": 0,
+    "unchanged": true
+  }
+}
