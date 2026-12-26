@@ -467,7 +467,7 @@
 
       var sig = JSON.stringify(rows.map(function (t) { return [t.tier, t.net, t.start, t.end, t.dd]; })) + '|' + (L.rerun || '') + '|' + (L.range_label || '') + '|' + (L.capital || '');
       var box = b.querySelector('.lev-cmp');
-      if (box && box.getAttribute('data-sig') === sig && box.getAttribute('data-bars') === '1') {
+      if (box && box.getAttribute('data-sig') === sig.replace(/"/g, '') && box.getAttribute('data-bars') === '1') { // stored data-sig has quotes stripped
         [...b.children].forEach(function (ch) {
           if (!ch.classList.contains('lev-cmp') && ch.style.display !== 'none') ch.style.display = 'none';
         });
