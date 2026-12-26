@@ -457,24 +457,34 @@
       }
       b.style.boxSizing = 'border-box';
       b.style.setProperty('overflow-x', 'hidden', 'important');
-      b.style.setProperty('overflow-y', 'auto', 'important');
+      b.style.setProperty('overflow-y', 'hidden', 'important');
       b.style.setProperty('overscroll-behavior', 'contain', 'important');
-      b.style.webkitOverflowScrolling = 'touch';
-      if (!b.__levScrollBound) {
-        b.__levScrollBound = true;
-        b.addEventListener('scroll', function () { window.__levScroll = b.scrollTop; }, { passive: true });
+      if (b.scrollTop) b.scrollTop = 0;
+      var wrap = b.querySelector(':scope > .bsp-lev-scroll');
+      if (!wrap) {
+        wrap = document.createElement('div');
+        wrap.className = 'bsp-lev-scroll';
+        var existing = b.querySelector(':scope > .lev-cmp');
+        if (existing) b.insertBefore(wrap, existing);
+        else b.appendChild(wrap);
+      }
+      var nested = b.querySelector('.lev-cmp');
+      if (nested && nested.parentNode !== wrap) wrap.appendChild(nested);
+      wrap.style.display = '';
+      if (!wrap.__levScrollBound) {
+        wrap.__levScrollBound = true;
+        wrap.addEventListener('scroll', function () { window.__levScroll = wrap.scrollTop; }, { passive: true });
       }
 
       var sig = JSON.stringify(rows.map(function (t) { return [t.tier, t.net, t.start, t.end, t.dd]; })) + '|' + (L.rerun || '') + '|' + (L.range_label || '') + '|' + (L.capital || '');
       var box = b.querySelector('.lev-cmp');
       if (box && box.getAttribute('data-sig') === sig.replace(/"/g, '') && box.getAttribute('data-bars') === '1') { // stored data-sig has quotes stripped
         [...b.children].forEach(function (ch) {
-          if (!ch.classList.contains('lev-cmp') && ch.style.display !== 'none') ch.style.display = 'none';
+          if (!ch.classList.contains('lev-cmp') && !ch.classList.contains('bsp-lev-scroll') && ch.style.display !== 'none') ch.style.display = 'none';
         });
-        if (window.__levScroll != null && Math.abs(b.scrollTop - window.__levScroll) > 1) b.scrollTop = window.__levScroll;
-        return;
+        return; // do not rewrite scroll position on refresh
       }
-      var keep = b.scrollTop || window.__levScroll || 0;
+      var keep = wrap.scrollTop || 0;
 
       function dol(n) {
         var v = Number(n) || 0;
@@ -525,17 +535,19 @@
         '<div style="font-size:' + (narrow ? 8.5 : 9.5) + 'px;line-height:1.25;color:#8b95c9">Red bars are losses. BTC and SOL $9,375 each · other coins share $6,250.</div>' +
         '<div style="font-size:' + (narrow ? 8.5 : 9.5) + 'px;line-height:1.25;color:#8b95c9">Updated ' + (L.rerun || '') + ' · scroll inside this box</div>' +
         '</div>';
-      var host = b.querySelector(':scope > .lev-cmp');
+      var host = wrap.querySelector('.lev-cmp') || b.querySelector('.lev-cmp');
       if (!host) {
         host = document.createElement('div');
         host.className = 'lev-cmp';
-        b.appendChild(host);
+        wrap.appendChild(host);
+      } else if (host.parentNode !== wrap) {
+        wrap.appendChild(host);
       }
       host.outerHTML = html;
       [...b.children].forEach(function (ch) {
-        if (!ch.classList.contains('lev-cmp')) ch.style.display = 'none';
+        if (!ch.classList.contains('lev-cmp') && !ch.classList.contains('bsp-lev-scroll')) ch.style.display = 'none';
       });
-      b.scrollTop = keep;
+      wrap.scrollTop = keep;
       window.__levScroll = keep;
     });
   }
@@ -835,7 +847,14 @@
     if (!st) {
       st = document.createElement('style');
       st.id = 'bullpen-chart-visible';
-      st.textContent = '.td-stats.top .td-stat[data-kpi="lev"]>.lev-cmp,.td-stats.top .td-stat[data-kpi="promote"]>.paper-chart{display:block !important;width:100% !important;min-width:0 !important;overflow:hidden !important}.td-stats.top .td-stat[data-kpi="lev"]>:not(.lev-cmp),.td-stats.top .td-stat[data-kpi="promote"]>:not(.paper-chart){display:none !important}';
+      st.textContent = '.td-stats.top .td-stat[data-kpi="lev"]>.lev-cmp,.td-stats.top .td-stat[data-kpi="lev"]>.bsp-lev-scroll>.lev-cmp,.td-stats.top .td-stat[data-kpi="promote"]>.paper-chart{display:block !important;width:100% !important;min-width:0 !important;overflow:visible !important}' +
+        '.td-stats.top .td-stat[data-kpi="lev"]>:not(.lev-cmp):not(.bsp-lev-scroll),.td-stats.top .td-stat[data-kpi="promote"]>:not(.paper-chart){display:none !important}' +
+        '.td-stats.top .td-stat[data-kpi="lev"]{overflow:hidden !important}' +
+        '.td-stats.top .td-stat[data-kpi="lev"]::after{content:none !important;display:none !important;opacity:0 !important;animation:none !important;background:none !important;box-shadow:none !important}' +
+        '.td-stats.top .td-stat[data-kpi="lev"]>.bsp-lev-scroll{display:block !important;flex:1 1 auto !important;min-height:0 !important;height:auto !important;max-height:100% !important;width:100% !important;overflow-x:hidden !important;overflow-y:scroll !important;-webkit-overflow-scrolling:touch;touch-action:pan-y !important;overscroll-behavior-y:contain;scrollbar-width:thin;scrollbar-color:#39ff88 #0a1a10}' +
+        '.td-stats.top .td-stat[data-kpi="lev"]>.bsp-lev-scroll::-webkit-scrollbar{width:8px;-webkit-appearance:none;display:block}' +
+        '.td-stats.top .td-stat[data-kpi="lev"]>.bsp-lev-scroll::-webkit-scrollbar-track{background:#0a1a10;border-radius:4px}' +
+        '.td-stats.top .td-stat[data-kpi="lev"]>.bsp-lev-scroll::-webkit-scrollbar-thumb{background:#39ff88;border-radius:4px;min-height:24px}';
       document.head.appendChild(st);
     } else if (st.parentNode && st.parentNode.lastChild !== st) {
       document.head.appendChild(st);
