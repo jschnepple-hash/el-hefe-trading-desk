@@ -196,32 +196,35 @@
   function equityPanel() {
     var s = equitySplit();
     if (!s) return;
-    document.querySelectorAll('.td-stats.top .td-stat').forEach(function (cardEl) {
-      var k = cardEl.querySelector('.k');
-      if (!k || !/ACTIVE PAPER EQUITY/i.test(k.textContent)) return;
+    document.querySelectorAll('[data-kpi="equity"]').forEach(function (cardEl) {
       var v = cardEl.querySelector('.v');
       var total = v ? num(v.textContent) : null;
       var spot = s.spot, fut = s.fut;
-      if (total != null) { var diff = Math.round((total - (spot + fut)) * 100) / 100; fut += diff; }
-      spot = Math.round(spot * 100) / 100; fut = Math.round(fut * 100) / 100;
-      var el = cardEl.querySelector('.bsp-eq-split');
+      if (total == null || !Number.isFinite(total)) total = spot + fut;
+      fut = total - spot;
+      spot = Math.round(spot * 100) / 100;
+      fut = Math.round((total - spot) * 100) / 100;
+      var el = cardEl.querySelector('.bsp-eq-native');
+      cardEl.querySelectorAll('.bsp-eq-split').forEach(function (old) {
+        if (!el) el = old;
+        else old.remove();
+      });
       if (!el) {
         el = document.createElement('div');
         el.className = 'bsp-eq-split';
-        el.style.cssText = 'margin-top:4px;border-top:1px solid rgba(255,255,255,.12);padding-top:3px;font-size:10.5px;line-height:13px;text-align:left';
+        el.style.cssText = 'margin-top:4px;border-top:1px solid rgba(255,255,255,.12);padding-top:3px;font-size:12px;line-height:15px;text-align:left';
         cardEl.appendChild(el);
-        cardEl.style.height = 'auto';
-        cardEl.style.overflow = 'visible';
       }
-      var pctS = total ? (spot / total * 100).toFixed(1) : '';
-      var pctF = total ? (fut / total * 100).toFixed(1) : '';
+      cardEl.style.height = 'auto';
+      cardEl.style.overflow = 'visible';
+      var pctS = total ? (spot / total * 100).toFixed(1) : '0.0';
+      var pctF = total ? (fut / total * 100).toFixed(1) : '0.0';
       var html = '<div style="color:#7fdcff"><b>Spot side ' + money(spot) + '</b> · ' + pctS + '%</div>' +
-        '<div style="color:#c9b6ff"><b>Futures side ' + money(fut) + '</b> · ' + pctF + '%</div>' +
-        '<div style="color:#8b95c9;font-size:9px;line-height:11px">Spot = spot bots + spot desk + Market Intel · Futures = futures bots + futures desk</div>';
-      setHTML(el, html);
+        '<div style="color:#c9b6ff"><b>Futures side ' + money(fut) + '</b> · ' + pctF + '%</div>';
+      if (el.innerHTML !== html) el.innerHTML = html;
       el.setAttribute('data-spot', spot.toFixed(2));
       el.setAttribute('data-fut', fut.toFixed(2));
-      el.setAttribute('data-total', total == null ? '' : total.toFixed(2));
+      el.setAttribute('data-total', total.toFixed(2));
     });
   }
 

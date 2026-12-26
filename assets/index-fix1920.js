@@ -19906,8 +19906,10 @@ function bspEquitySplit() {
     }
     let spot = sp + (Number(eq.spot_equity) || 0) + (Number(eq.market_intel_equity) || 0);
     let fut = fp + (Number(eq.futures_equity) || 0);
-    const total = I7();
-    if (Number.isFinite(total)) fut += Math.round((total - (spot + fut)) * 100) / 100;
+    let total = Number(I7());
+    if (!Number.isFinite(total)) total = Number(eq.combined_paper_equity);
+    if (!Number.isFinite(total)) total = spot + fut;
+    fut += Math.round((total - (spot + fut)) * 100) / 100;
     spot = Math.round(spot * 100) / 100;
     fut = Math.round(fut * 100) / 100;
     return { spot: spot, fut: fut, total: total };
@@ -21778,7 +21780,7 @@ function o4() {
                     const pctS = sp.total ? ((sp.spot / sp.total) * 100).toFixed(1) : "";
                     const pctF = sp.total ? ((sp.fut / sp.total) * 100).toFixed(1) : "";
                     return i.jsxs("div", {
-                      className: "bsp-eq-split",
+                      className: "bsp-eq-native",
                       "data-spot": sp.spot.toFixed(2),
                       "data-fut": sp.fut.toFixed(2),
                       "data-total": Number.isFinite(sp.total) ? sp.total.toFixed(2) : "",
