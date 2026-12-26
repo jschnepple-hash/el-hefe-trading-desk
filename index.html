@@ -19,12 +19,12 @@
     <link rel="manifest" href="./manifest.json?v=20261220-1920" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="icon" type="image/png" href="./icon-192.png" />
-    <script type="module" crossorigin src="./assets/index-fix1920.js?v=20261220-1920"></script>
+    <script type="module" crossorigin src="./assets/index-fix1920.js?v=20261226-upnl2"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-wL3CCRZb.css?v=20261220-1920">
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {
-          navigator.serviceWorker.register('./sw.js?v=20261226-upnl', { updateViaCache: 'none' }).then(function (reg) { try { reg.update(); } catch (e) {} }).catch(function () {});
+          navigator.serviceWorker.register('./sw.js?v=20261226-upnl2', { updateViaCache: 'none' }).then(function (reg) { try { reg.update(); } catch (e) {} }).catch(function () {});
         });
       }
     </script>
@@ -34,18 +34,36 @@
   </head>
   <body>
     <div id="root"></div>
-    <script defer src="./assets/live-balance-graph.js?v=20261226-upnl"></script>
+    <script defer src="./assets/live-balance-graph.js?v=20261226-upnl2"></script>
     <script>
       (function () {
+        // Open at the top. The floor-radar auto-open calls scrollIntoView and was jumping the page down.
+        // Intentional Jump To happens after a user gesture, so those scrolls are left alone.
+        try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
         var userMoved = false;
         function mark() { userMoved = true; }
-        ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (ev) {
-          window.addEventListener(ev, mark, { passive: true, once: true });
+        ["wheel", "touchstart", "pointerdown", "keydown", "mousedown"].forEach(function (ev) {
+          window.addEventListener(ev, mark, { passive: true });
         });
-        var until = Date.now() + 8000;
+        var orig = Element.prototype.scrollIntoView;
+        Element.prototype.scrollIntoView = function () {
+          if (!userMoved || window.__lbAutoRadar) return;
+          return orig.apply(this, arguments);
+        };
+        function toTop() {
+          if (userMoved) return;
+          if (location.hash) return;
+          if (window.scrollY || window.pageYOffset) window.scrollTo(0, 0);
+        }
+        toTop();
+        window.addEventListener("load", toTop);
+        window.addEventListener("pageshow", function () { toTop(); });
+        document.addEventListener("DOMContentLoaded", toTop);
+        var n = 0;
         var t = setInterval(function () {
-          if (userMoved || Date.now() > until) { clearInterval(t); return; }
-          if (window.scrollY > 40) window.scrollTo(0, 0);
+          n++;
+          toTop();
+          if (userMoved || n > 80) clearInterval(t);
         }, 250);
       })();
     </script>

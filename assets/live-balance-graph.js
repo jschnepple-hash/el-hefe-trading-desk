@@ -85,10 +85,7 @@
     "#lb-open .s{font-size:13px;color:#7dff8f;margin-top:10px;line-height:1.5;}",
     "#lb-open .s b{color:#b9ffd0;}",
     "@media (max-width:420px){#lb-open .v{font-size:44px;} #lb-open{min-height:300px;}}",
-    "@media (max-width:420px){#lb-graph .lb-bal{font-size:34px;} #lb-graph .lb-chart{height:200px;} #lb-graph .lb-tfs button{font-size:12px;padding:8px 0;}}",
-    "#lb-graph.lb-upnl-only .lb-delta,#lb-graph.lb-upnl-only .lb-sub,#lb-graph.lb-upnl-only .lb-chart,#lb-graph.lb-upnl-only .lb-live,#lb-graph.lb-upnl-only .lb-clock,#lb-graph.lb-upnl-only .lb-tfs,#lb-graph.lb-upnl-only .lb-eye{display:none !important;}",
-    "#lb-graph.lb-upnl-only{padding-bottom:18px;}",
-    "#lb-graph.lb-upnl-only .lb-bal.lb-up{color:#00ff66;} #lb-graph.lb-upnl-only .lb-bal.lb-down{color:#ff3b5c;} #lb-graph.lb-upnl-only .lb-bal.lb-flat{color:#eafff1;}"
+    "@media (max-width:420px){#lb-graph .lb-bal{font-size:34px;} #lb-graph .lb-chart{height:200px;} #lb-graph .lb-tfs button{font-size:12px;padding:8px 0;}}"
   ].join("\n");
 
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
@@ -98,7 +95,7 @@
     if (v == null || !isFinite(v)) return "—";
     var a = Math.abs(v);
     var d = a >= 1 ? 2 : a >= 0.01 ? 4 : 6;
-    return "$" + v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+    return (v < 0 ? "-$" : "$") + a.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
   }
   function fmtSigned(v) {
     if (v == null || !isFinite(v)) return "—";
@@ -145,12 +142,12 @@
   }
 
   // ---- Paper Desk · Combined Equity (Jason, Dec 21): real recorded combined_paper_equity snapshots ----
-  var PAPER_HIST = "./assets/paper-desk-open-positions-history.json";
+  var PAPER_HIST = "./assets/paper-desk-unrealized-pnl-history.json";
   var GIST_ID = "4f9dc9ac03d3859eef9281fc57c7abb7";
   var paper = { pts: {}, bundled: false, startT: null, liveT: null, err: null, busy: false };
   function paperAdd(t, v) {
     t = Math.floor(Number(t)); v = Number(v);
-    if (isFinite(t) && isFinite(v) && v > 0) paper.pts[t] = v;
+    if (isFinite(t) && isFinite(v)) paper.pts[t] = v;
   }
   function paperSorted() {
     return Object.keys(paper.pts).map(Number).sort(function (a, b) { return a - b; }).map(function (t) { return { t: t, v: paper.pts[t] }; });
@@ -161,25 +158,57 @@
     try { return await fetch(url, { cache: "no-store", signal: ctl ? ctl.signal : undefined }); }
     finally { if (to) clearTimeout(to); }
   }
-  // Total open-positions value from a desk snapshot, same formula as Box #5 OPEN POS. VALUE.
-  function openPosValue(d, px) {
-    var total = 0, count = 0;
-    (d.bots || []).forEach(function (bt) {
-      [].concat(bt.positions || [], bt.open_positions || []).forEach(function (ps) {
-        if (!ps || typeof ps !== "object") return;
-        var n = Number(ps.size_usd || ps.notional_usd || ps.notional || 0);
-        var en = Number(ps.entry || ps.entry_price || 0);
-        var mk = Number(ps.mark || ps.mark_price || 0);
-        if (!(n > 0)) { var q = Number(ps.qty || 0); if (q > 0) n = q * (en || mk); }
-        if (!(n > 0)) return;
-        var sym = String(ps.pair || ps.symbol || "").split(/[\/-]/)[0].toUpperCase();
-        var lv = px ? px[sym] : 0;
-        var val;
-        if (lv > 0 && en > 0) val = n * lv / en; else if (mk > 0 && en > 0) val = n * mk / en; else val = n;
-        total += val; count++;
-      });
+  function deskPositions(d) {
+    var out = [];
+    (d && d.bots || []).forEach(function (bt) {
+      var primary = Array.isArray(bt.positions) ? bt.positions : [];
+      var secondary = Array.isArray(bt.open_positions) ? bt.open_positions : [];
+      var list = primary.length ? primary : secondary;
+      list.forEach(function (ps) { if (ps && typeof ps === "object") out.push(ps); });
     });
-    return { total: total, count: count };
+    return out;
+  }
+  function posNotional(ps) {
+    var n = Number(ps.size_usd || ps.notional_usd || ps.notional || 0);
+    if (n > 0) return n;
+    var q = Number(ps.qty || 0);
+    var en = Number(ps.entry || ps.entry_price || 0);
+    var mk = Number(ps.mark || ps.mark_price || 0);
+    if (q > 0 && (en || mk)) return q * (en || mk);
+    return 0;
+  }
+  // Recorded position pnl, moved only by the live price change since the recorded mark. Shorts invert the move.
+  function posPnl(ps, livePx) {
+    var recorded = Number(ps.pnl);
+    var n = posNotional(ps);
+    var en = Number(ps.entry || ps.entry_price || 0);
+    var mk = Number(ps.mark || ps.mark_price || 0);
+    var px = livePx > 0 ? livePx : mk;
+    var short = /short/i.test(String(ps.side || ""));
+    if (isFinite(recorded) && n > 0 && en > 0 && mk > 0 && px > 0) {
+      var adj = short ? (mk - px) / en * n : (px - mk) / en * n;
+      return recorded + adj;
+    }
+    if (isFinite(recorded)) return recorded;
+    if (n > 0 && en > 0 && px > 0) return short ? n * (en - px) / en : n * (px - en) / en;
+    return null;
+  }
+  function unrealizedPnl(d, px) {
+    var list = deskPositions(d);
+    var total = 0, count = 0;
+    for (var i = 0; i < list.length; i++) {
+      var ps = list[i];
+      var sym = String(ps.pair || ps.symbol || "").split(/[\\/-]/)[0].toUpperCase();
+      var live = px ? (px[sym] || 0) : 0;
+      var pnl = posPnl(ps, live);
+      if (pnl == null || !isFinite(pnl)) continue;
+      total += pnl; count++;
+    }
+    return { total: total, count: count, positions: list.length };
+  }
+  function signedUsd(v, digits) {
+    var d = digits == null ? 2 : digits;
+    return (v < 0 ? "-$" : v > 0 ? "+$" : "$") + Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
   }
   async function paperLoadBundled() {
     if (paper.bundled) return;
@@ -195,7 +224,7 @@
   // Pull any recorded snapshots published after the bundled history (gist revision history), cached locally.
   async function paperLoadRevisions() {
     try {
-      var cached = JSON.parse(localStorage.getItem("lb-paper-opv-hist-extra") || "[]");
+      var cached = JSON.parse(localStorage.getItem("lb-paper-upnl-hist-extra") || "[]");
       cached.forEach(function (p) { paperAdd(p[0], p[1]); });
     } catch (e) {}
     var all = paperSorted();
@@ -221,15 +250,15 @@
           if (!rr.ok) return;
           var d = await rr.json();
           if (d.updated_at_iso) {
-            var ov = openPosValue(d, null);
-            if (ov.count > 0) paperAdd(new Date(d.updated_at_iso).getTime() / 1000, Math.round(ov.total * 100) / 100);
+            var ov = unrealizedPnl(d, null);
+            if (ov.positions > 0) paperAdd(new Date(d.updated_at_iso).getTime() / 1000, Math.round(ov.total * 100) / 100);
           }
         } catch (e) {}
       }));
     }
     try {
       var extra = paperSorted().filter(function (p) { return true; }).map(function (p) { return [p.t, p.v]; });
-      localStorage.setItem("lb-paper-opv-hist-extra", JSON.stringify(extra.slice(-3000)));
+      localStorage.setItem("lb-paper-upnl-hist-extra", JSON.stringify(extra.slice(-3000)));
     } catch (e) {}
   }
   async function paperLoadLive() {
@@ -245,8 +274,8 @@
     await Promise.all(Object.keys(syms).map(async function (sy) {
       try { var rr = await timedFetch("https://api.coinbase.com/v2/prices/" + sy + "-USD/spot", 8000); if (rr.ok) { var j = await rr.json(); var v = Number(j.data.amount); if (v > 0) opState.px[sy] = v; } } catch (e) {}
     }));
-    var ovl = openPosValue(d, opState.px);
-    if (!(ovl.count > 0)) throw new Error("no open positions detail");
+    var ovl = unrealizedPnl(d, opState.px);
+    if (!(ovl.positions > 0) && !(d.bots && d.bots.length)) throw new Error("no open positions detail");
     paper.desk = d;
     var eq = Math.round(ovl.total * 100) / 100;
     paper.count = ovl.count;
@@ -351,8 +380,8 @@
       }));
       if (!got) return;
       Object.keys(px).forEach(function (k) { opState.px[k] = px[k]; });
-      var ov = openPosValue(d, opState.px);
-      if (!(ov.count > 0)) return;
+      var ov = unrealizedPnl(d, opState.px);
+      if (!(ov.positions > 0) && !(d.bots && d.bots.length)) return;
       var now = Math.floor(Date.now() / 1000);
       var v2 = Math.round(ov.total * 100) / 100;
       paper.ticks.push({ t: now, v: v2, live: true });
@@ -371,7 +400,6 @@
     root.id = "lb-graph";
     root.setAttribute("data-balance-graph", "paper-desk");
     root.setAttribute("aria-label", "Unrealized P&L");
-    root.classList.add("lb-upnl-only");
     var st = el("style"); st.textContent = css; root.appendChild(st);
     ui.pill = el("div", "lb-pill");
     ui.dot = el("span", "lb-live-dot");
@@ -466,87 +494,14 @@
     return d;
   }
 
-  function square3Positions(d) {
-    var out = [];
-    (d && d.bots || []).forEach(function (bt) {
-      var primary = Array.isArray(bt.positions) ? bt.positions : [];
-      var secondary = Array.isArray(bt.open_positions) ? bt.open_positions : [];
-      var list = primary.length ? primary : secondary;
-      list.forEach(function (ps) { if (ps && typeof ps === "object") out.push(ps); });
-    });
-    return out;
-  }
-  function square3Notional(ps) {
-    var n = Number(ps.size_usd || ps.notional_usd || ps.notional || 0);
-    if (n > 0) return n;
-    var q = Number(ps.qty || 0);
-    var en = Number(ps.entry || ps.entry_price || 0);
-    var mk = Number(ps.mark || ps.mark_price || 0);
-    if (q > 0 && (en || mk)) return q * (en || mk);
-    return 0;
-  }
-  function square3Pnl(ps, livePx) {
-    var recorded = Number(ps.pnl);
-    var n = square3Notional(ps);
-    var en = Number(ps.entry || ps.entry_price || 0);
-    var mk = Number(ps.mark || ps.mark_price || 0);
-    var px = livePx > 0 ? livePx : mk;
-    var short = /short/i.test(String(ps.side || ""));
-    if (isFinite(recorded) && n > 0 && en > 0 && mk > 0 && px > 0) {
-      var adj = short ? (mk - px) / en * n : (px - mk) / en * n;
-      return recorded + adj;
-    }
-    if (isFinite(recorded)) return recorded;
-    if (n > 0 && en > 0 && px > 0) return short ? n * (en - px) / en : n * (px - en) / en;
-    return null;
-  }
-  function square3Total() {
-    var d = paper.desk || opState.desk;
-    if (!d) return { state: "loading" };
-    var list = square3Positions(d);
-    if (!list.length) return { state: "ok", value: 0 };
-    var total = 0;
-    for (var i = 0; i < list.length; i++) {
-      var ps = list[i];
-      var sym = String(ps.pair || ps.symbol || "").split(/[\/-]/)[0].toUpperCase();
-      var live = (opState.px && opState.px[sym]) || 0;
-      var pnl = square3Pnl(ps, live);
-      if (pnl == null || !isFinite(pnl)) return { state: "unavailable" };
-      total += pnl;
-    }
-    return { state: "ok", value: Math.round(total * 100) / 100 };
-  }
-  function renderSquare3() {
-    if (!root || !ui.bal) return;
-    var r = square3Total();
-    ui.bal.classList.remove("lb-up", "lb-down", "lb-flat");
-    if (r.state === "loading") {
-      ui.bal.textContent = "—";
-      ui.bal.classList.add("lb-flat");
-      root.setAttribute("data-upnl", "");
-      return;
-    }
-    if (r.state !== "ok") {
-      ui.bal.textContent = "Unavailable";
-      ui.bal.classList.add("lb-flat");
-      root.setAttribute("data-upnl", "");
-      return;
-    }
-    var v = r.value;
-    ui.bal.textContent = (v < 0 ? "-$" : "$") + Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    ui.bal.classList.add(v > 0 ? "lb-up" : v < 0 ? "lb-down" : "lb-flat");
-    root.setAttribute("data-upnl", v.toFixed(2));
-  }
-
   function render() {
     if (!root) return;
-    if (root.classList.contains("lb-upnl-only")) { renderSquare3(); return; }
     var tf = state.tf, pts = state.series[tf];
     [].forEach.call(ui.tfs.children, function (b) { b.classList.toggle("on", b.getAttribute("data-tf") === tf); });
     ui.eye.innerHTML = state.hidden ? EYE_OFF : EYE_ON;
     var hold = ACCOUNT.holdings.map(function (h) { return h.qty + " " + h.sym; }).join(" + ");
     var st0 = paper.startT ? new Date(paper.startT * 1000).toLocaleString("en-US", { timeZone: "America/Los_Angeles", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " PT" : "";
-    ui.sub.textContent = "Recorded Paper Desk open positions value (all desks, marked to market)" + (paper.count ? " · " + paper.count + " open" : "") + (st0 ? " · desk history from " + st0 : "") + (paper.feedPt ? " · desk feed " + paper.feedPt : "");
+    ui.sub.textContent = "Recorded unrealized P&L of open positions (all desks)" + (paper.count ? " · " + paper.count + " open" : "") + (st0 ? " · desk history from " + st0 : "") + (paper.feedPt ? " · desk feed " + paper.feedPt : "");
 
     while (ui.svg.firstChild) ui.svg.removeChild(ui.svg.firstChild);
     if (!pts) {
@@ -610,7 +565,7 @@
       ui.bal.textContent = fmtUsd(cur);
     }
     var dv = cur - start;
-    var pct = start !== 0 ? (dv / start) * 100 : 0;
+    var pct = start !== 0 ? (dv / Math.abs(start)) * 100 : 0;
     var cls = dv >= 0 ? "lb-up" : "lb-down";
     ui.delta.innerHTML = "";
     var s1 = el("span", cls, state.hidden ? "••••" : fmtSigned(dv) + " (" + (pct >= 0 ? "+" : "-") + Math.abs(pct).toFixed(2) + "%)");
@@ -744,7 +699,7 @@
     opRow = el("div"); opRow.id = "lb-open-row";
     var st = el("style"); st.textContent = css; opRow.appendChild(st);
     var card = el("div"); card.id = "lb-open"; card.setAttribute("data-open-positions-total", "1");
-    opUi.k = el("div", "k", "TOTAL VALUE OF OPEN POSITIONS");
+    opUi.k = el("div", "k", "Unrealized P&L");
     opUi.v = el("div", "v", "Syncing live\u2026");
     opUi.s1 = el("div", "s"); opUi.s2 = el("div", "s"); opUi.s3 = el("div", "s");
     [opUi.k, opUi.v, opUi.s1, opUi.s2, opUi.s3].forEach(function (x) { card.appendChild(x); });
@@ -754,7 +709,9 @@
   function positionsOf(feed) {
     var out = [];
     (feed.bots || []).forEach(function (bt) {
-      var ps = [].concat(bt.positions || [], bt.open_positions || []);
+      var primary = Array.isArray(bt.positions) ? bt.positions : [];
+      var secondary = Array.isArray(bt.open_positions) ? bt.open_positions : [];
+      var ps = primary.length ? primary : secondary;
       ps.forEach(function (ps1) { if (ps1 && typeof ps1 === "object") out.push({ bot: bt, p: ps1 }); });
     });
     return out;
@@ -784,29 +741,23 @@
   function usd2(v) { return "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
   function renderOpen() {
     renderB5();
-    renderSquare3();
     if (!opRow) return;
     var d = opState.desk;
     if (!d) { opUi.v.textContent = opState.err ? "Unavailable" : "Syncing live\u2026"; opUi.s1.textContent = opState.err || ""; return; }
     var list = positionsOf(d);
-    var total = 0, entry = 0, paper = 0, liveN = 0, bots = {};
+    var total = 0, paper = 0, liveN = 0, bots = {};
     list.forEach(function (x) {
       var ps = x.p;
-      var n = Number(ps.size_usd || ps.notional_usd || ps.notional || 0);
-      var en = Number(ps.entry || ps.entry_price || 0);
-      var mk = Number(ps.mark || ps.mark_price || 0);
-      if (!(n > 0)) { var q = Number(ps.qty || 0); if (q > 0) n = q * (en || mk); }
-      if (!(n > 0)) return;
       var sym = String(ps.pair || ps.symbol || "").split(/[\/-]/)[0].toUpperCase();
-      var lv = opState.px[sym];
-      var val;
-      if (lv > 0 && en > 0) val = n * lv / en; else if (mk > 0 && en > 0) val = n * mk / en; else val = n;
-      total += val; entry += n; bots[x.bot.id || x.bot.name] = 1;
+      var pnl1 = posPnl(ps, opState.px[sym] || 0);
+      if (pnl1 == null || !isFinite(pnl1)) return;
+      total += pnl1; bots[x.bot.id || x.bot.name] = 1;
       var venue = String(x.bot.venue || "");
       if (/live/i.test(venue) && !/paper/i.test(venue)) liveN++; else paper++;
     });
-    var pnl = total - entry;
-    opUi.v.textContent = usd2(total);
+    var pnl = total;
+    opUi.v.textContent = signedUsd(total, 2);
+    opUi.v.style.color = total > 0 ? "#00ff66" : total < 0 ? "#ff3b5c" : "#eafff1";
     opUi.s1.innerHTML = "";
     opUi.s1.appendChild(document.createTextNode(list.length + " open positions \u00b7 " + Object.keys(bots).length + " bots holding \u00b7 MTM "));
     var pb = el("b", "", (pnl >= 0 ? "+$" : "-$") + Math.abs(pnl).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
@@ -825,7 +776,7 @@
     b5.id = "lb-b5-openval";
     b5.className = "hv-tile";
     b5.setAttribute("data-open-positions-value", "1");
-    b5Ui.k = el("div", "hv-tile-k", "Open pos. value");
+    b5Ui.k = el("div", "hv-tile-k", "Unrealized P&L");
     b5Ui.v = el("div", "hv-tile-v", "\u2026");
     b5Ui.s = el("div", "hv-tile-s", "");
     b5.appendChild(b5Ui.k); b5.appendChild(b5Ui.v); b5.appendChild(b5Ui.s);
@@ -867,21 +818,15 @@
     var total = 0, count = 0, L = 0, S = 0;
     list.forEach(function (x) {
       var ps = x.p;
-      var n = Number(ps.size_usd || ps.notional_usd || ps.notional || 0);
-      var en = Number(ps.entry || ps.entry_price || 0);
-      var mk = Number(ps.mark || ps.mark_price || 0);
-      if (!(n > 0)) { var q = Number(ps.qty || 0); if (q > 0) n = q * (en || mk); }
-      if (!(n > 0)) return;
       var sym = String(ps.pair || ps.symbol || "").split(/[\/-]/)[0].toUpperCase();
-      var lv = opState.px[sym];
-      var val;
-      if (lv > 0 && en > 0) val = n * lv / en; else if (mk > 0 && en > 0) val = n * mk / en; else val = n;
-      total += val; count++;
+      var pnl1 = posPnl(ps, opState.px[sym] || 0);
+      if (pnl1 == null || !isFinite(pnl1)) return;
+      total += pnl1; count++;
       if (/short/i.test(String(ps.side || ""))) S++; else L++;
     });
-    var vt = "$" + Math.round(total).toLocaleString("en-US");
+    var vt = signedUsd(total, 2);
     if (b5Ui.v.textContent !== vt) b5Ui.v.textContent = vt;
-    b5Ui.v.style.color = "#39ff14";
+    b5Ui.v.style.color = total > 0 ? "#00ff66" : total < 0 ? "#ff3b5c" : "#eafff1";
     var st = count + " OPEN \u00b7 " + L + "L / " + S + "S";
     if (b5Ui.s.textContent !== st) b5Ui.s.textContent = st;
     b5.setAttribute("data-total", total.toFixed(2));
@@ -1079,7 +1024,8 @@
         if (tg && !/COLLAPSE/i.test(tg.textContent || "")) tg.click();
         return;
       }
-      btn.click();
+      window.__lbAutoRadar = true;
+      try { btn.click(); } finally { setTimeout(function () { window.__lbAutoRadar = false; }, 500); }
     }
   }
 
@@ -1131,6 +1077,62 @@
     placeRadar();
     return true;
   }
+
+
+  var kpiCssDone = false;
+  function ensureKpiCss() {
+    if (kpiCssDone || document.getElementById("lb-upnl-kpi-css")) { kpiCssDone = true; return; }
+    var st = document.createElement("style");
+    st.id = "lb-upnl-kpi-css";
+    st.textContent = '.td-stats.top [data-kpi="btc"] .tap,.td-stats.top [data-kpi="btc"] .s{display:none !important;}';
+    document.head.appendChild(st);
+    kpiCssDone = true;
+  }
+  function currentUpnl() {
+    var d = paper.desk || opState.desk;
+    if (!d) return null;
+    var r = unrealizedPnl(d, opState.px || {});
+    if (!r.positions && !(d.bots && d.bots.length)) return null;
+    return Math.round(r.total * 100) / 100;
+  }
+  function paintKpi() {
+    ensureKpiCss();
+    var box = document.querySelector('.td-stats.top [data-kpi="btc"]');
+    if (!box) return;
+    var k = box.querySelector(".k");
+    if (k && k.textContent !== "Unrealized P&L") k.textContent = "Unrealized P&L";
+    var v = box.querySelector(".v");
+    var n = currentUpnl();
+    if (!v || n == null) return;
+    var txt = signedUsd(n, 2);
+    if (v.textContent !== txt) v.textContent = txt;
+    var col = n > 0 ? "#00ff66" : n < 0 ? "#ff3b5c" : "#eafff1";
+    if (v.style.color !== col) v.style.color = col;
+    box.setAttribute("data-upnl", n.toFixed(2));
+  }
+  function paintExpanded() {
+    var n = currentUpnl();
+    if (n == null) return;
+    var nodes = document.querySelectorAll(".td-wrap *");
+    for (var i = 0; i < nodes.length; i++) {
+      var e = nodes[i];
+      if (e.children.length) continue;
+      if (e.closest && (e.closest("#lb-graph") || e.closest("#lb-b5-openval") || e.closest('.td-stats.top [data-kpi="btc"]') || e.closest('[data-kpi="equity"]'))) continue;
+      var t = e.textContent || "";
+      if (/total value of open positions/i.test(t)) e.textContent = t.replace(/total value of open positions/ig, "Unrealized P&L");
+      else if (/\$11,\d{3}(?:\.\d+)?/.test(t)) e.textContent = t.replace(/\$11,\d{3}(?:\.\d+)?/g, signedUsd(n, 2));
+    }
+  }
+  setInterval(function () { paintKpi(); paintExpanded(); }, 500);
+  var kpiObs = null;
+  function watchKpi() {
+    var box = document.querySelector('.td-stats.top [data-kpi="btc"]');
+    if (!box || box.__lbUpnlWatch) return;
+    box.__lbUpnlWatch = true;
+    kpiObs = new MutationObserver(function () { paintKpi(); });
+    kpiObs.observe(box, { childList: true, characterData: true, subtree: true });
+  }
+  setInterval(watchKpi, 500);
 
   function start() {
     var tries = 0;
