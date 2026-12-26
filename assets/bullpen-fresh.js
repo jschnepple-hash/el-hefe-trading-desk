@@ -58,7 +58,7 @@
       var k = b.querySelector('.k'), v = b.querySelector('.v'), s = b.querySelector('.s');
       if (!k) return;
       var kt = k.textContent.trim();
-      if (lab && (kt === 'Wave 3 Promote / Profitable' || kt === 'Paper Strategies Ready / Profitable' || kt === 'Paper strategies' || b.querySelector('.paper-break'))) {
+      if (b.getAttribute('data-kpi') !== 'promote' && lab && (kt === 'Wave 3 Promote / Profitable' || kt === 'Paper Strategies Ready / Profitable' || kt === 'Paper strategies' || b.querySelector('.paper-break'))) {
         var passed = (lab.passed && lab.passed[0]) || null;
         var pname = passed ? ((passed.id === 'S31' ? 'Bitcoin 15-minute breakout' : (passed.name || passed.id)) + ' (' + passed.id + ')') : 'None yet';
         var pnet = passed ? signed(passed.net) : '';

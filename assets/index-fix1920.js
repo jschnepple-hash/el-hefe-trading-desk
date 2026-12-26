@@ -21889,41 +21889,26 @@ function o4() {
               }),
               i.jsxs("button", {
                 className: "td-stat" + (p === "promote" ? " on" : ""),
+                "data-kpi": "promote",
                 onClick: () => G("promote"),
                 children: [
-                  i.jsx("span", {
-                    className: "tap",
-                    children: p === "promote" ? "OPEN ▾" : "TAP ▸",
-                  }),
-                  i.jsx("div", {
-                    className: "k",
-                    children: "Wave 3 Promote / Profitable",
-                  }),
-                  i.jsx("div", {
-                    className: "v",
-                    style: { color: f.green },
-                    children: Te
-                      ? i.jsx("span", {
-                          className: "td-kpi-sync",
-                          children: "Syncing live…",
-                        })
-                      : ue
-                        ? ue.strategy_lab.label
-                        : A0.promote + " / " + A0.profitable,
-                  }),
-                  i.jsx("div", {
-                    className: "s",
-                    children: Te
-                      ? "Syncing live…"
-                      : ue
-                        ? ue.strategy_lab.total_strategies +
-                          " strats · Tick #" +
-                          ue.strategy_lab.tick_count +
-                          " · " +
-                          ue.open_positions_count +
-                          " open pos"
-                        : "S50 +$117 · S44 +$46 · S33 +$43 · S49 +$7",
-                  }),
+                  i.jsx("span", { className: "tap", children: p === "promote" ? "OPEN ▾" : "TAP ▸" }),
+                  i.jsx("div", { className: "k", children: "Paper Strategies Ready / Profitable" }),
+                  (() => {
+                    const lab = ue && ue.bullpen && ue.bullpen.lab;
+                    const sl = ue && ue.strategy_lab;
+                    if (!lab && !sl) return i.jsx("div", { className: "s", children: "Waiting for live strategy data…" });
+                    const ready = lab ? lab.ready : sl.paper_promote_candidates;
+                    const profitable = lab ? lab.profitable : sl.paper_profitable_count;
+                    return i.jsxs(i.Fragment, { children: [
+                      i.jsx("div", { className: "v", style: { color: f.green }, children: ready + " / " + profitable }),
+                      i.jsx("div", { className: "s", children: (lab ? lab.total : sl.total_strategies) + " strategies" +
+                        (lab ? " · " + lab.losing + " losing · " + lab.no_closed + " no closed trades" : "") }),
+                      i.jsx("div", { className: "s", children: "Tick #" + (lab ? lab.tick : sl.tick_count) +
+                        " · " + ue.open_positions_count + " desk open positions" }),
+                      i.jsx("div", { className: "s", children: "Updated " + ((lab && lab.updated) || ue.updated_at_pt || "") }),
+                    ] });
+                  })(),
                 ],
               }),
               i.jsxs("button", {
