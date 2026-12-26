@@ -1,21 +1,69 @@
 {
+ "kind": "crypto-income",
  "starting_capital": 25000.0,
- "equity": 25000.0,
- "pnl": 0.0,
- "pnl_pct": 0.0,
- "price_time_iso": "2026-12-24T10:00:00-08:00",
- "positions": {
-  "VOO": {
-   "last_price": 680.68,
-   "market_value": 12500.0,
-   "pnl": 0.0,
-   "pnl_pct": 0.0
+ "equity": 24902.72,
+ "pnl": -97.28,
+ "pnl_pct": -0.39,
+ "premium_collected": 673.15,
+ "funding_collected": 0.0,
+ "fees": 79.19,
+ "options": [
+  {
+   "coin": "BTC",
+   "type": "CC",
+   "instrument": "BTC-29JAN27-53000-C",
+   "amount": 0.1,
+   "strike": 53000.0,
+   "premium_usd": 197.41,
+   "status": "open"
   },
-  "VTI": {
-   "last_price": 364.72,
-   "market_value": 12500.0,
-   "pnl": 0.0,
-   "pnl_pct": 0.0
+  {
+   "coin": "ETH",
+   "type": "CC",
+   "instrument": "ETH-29JAN27-1700-C",
+   "amount": 2.0,
+   "strike": 1700.0,
+   "premium_usd": 138.62,
+   "status": "open"
+  },
+  {
+   "coin": "BTC",
+   "type": "CSP",
+   "instrument": "BTC-29JAN27-46000-P",
+   "amount": 0.1,
+   "strike": 46000.0,
+   "premium_usd": 204.81,
+   "status": "open"
+  },
+  {
+   "coin": "ETH",
+   "type": "CSP",
+   "instrument": "ETH-29JAN27-1450-P",
+   "amount": 2.0,
+   "strike": 1450.0,
+   "premium_usd": 132.32,
+   "status": "open"
   }
- }
+ ],
+ "basis": [
+  {
+   "coin": "BTC",
+   "status": "open",
+   "qty": 0.05033451799698536,
+   "funding_8h": 5.174e-05,
+   "funding_accrued": 0.0,
+   "reason": null
+  },
+  {
+   "coin": "ETH",
+   "status": "open",
+   "qty": 0.9461223261613287,
+   "funding_8h": 3.1e-05,
+   "funding_accrued": 0.0,
+   "reason": null
+  }
+ ],
+ "basis_open": 2,
+ "basis_held": 0,
+ "updated_iso": "2026-12-26T13:16:57-08:00"
 }
