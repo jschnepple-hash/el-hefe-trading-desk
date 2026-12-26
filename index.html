@@ -19,12 +19,12 @@
     <link rel="manifest" href="./manifest.json?v=20261220-1920" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="icon" type="image/png" href="./icon-192.png" />
-    <script type="module" crossorigin src="./assets/index-fix1920.js?v=20261226-upnl2"></script>
+    <script type="module" crossorigin src="./assets/index-fix1920.js?v=20261226-upnl3"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-wL3CCRZb.css?v=20261220-1920">
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {
-          navigator.serviceWorker.register('./sw.js?v=20261226-upnl2', { updateViaCache: 'none' }).then(function (reg) { try { reg.update(); } catch (e) {} }).catch(function () {});
+          navigator.serviceWorker.register('./sw.js?v=20261226-upnl3', { updateViaCache: 'none' }).then(function (reg) { try { reg.update(); } catch (e) {} }).catch(function () {});
         });
       }
     </script>
@@ -34,7 +34,7 @@
   </head>
   <body>
     <div id="root"></div>
-    <script defer src="./assets/live-balance-graph.js?v=20261226-upnl2"></script>
+    <script defer src="./assets/live-balance-graph.js?v=20261226-upnl3"></script>
     <script>
       (function () {
         // Open at the top. The floor-radar auto-open calls scrollIntoView and was jumping the page down.

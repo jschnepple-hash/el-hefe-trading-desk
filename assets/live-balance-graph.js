@@ -565,10 +565,9 @@
       ui.bal.textContent = fmtUsd(cur);
     }
     var dv = cur - start;
-    var pct = start !== 0 ? (dv / Math.abs(start)) * 100 : 0;
     var cls = dv >= 0 ? "lb-up" : "lb-down";
     ui.delta.innerHTML = "";
-    var s1 = el("span", cls, state.hidden ? "••••" : fmtSigned(dv) + " (" + (pct >= 0 ? "+" : "-") + Math.abs(pct).toFixed(2) + "%)");
+    var s1 = el("span", cls, state.hidden ? "••••" : fmtSigned(dv));
     ui.delta.appendChild(s1);
     ui.delta.appendChild(el("span", "lb-tf", "\u00b7\u00a0" + (tf === "All" ? "ALL" : tf) + "\u00a0"));
     if (idx != null) {
