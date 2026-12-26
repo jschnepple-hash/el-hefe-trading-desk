@@ -487,6 +487,65 @@
     });
   }
 
+
+  function money2(n) {
+    var a = Math.abs(n);
+    return (n < 0 ? '-$' : n > 0 ? '+$' : '$') + a.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function num(t) {
+    var m = String(t || '').replace(/,/g, '').match(/([\-\u2212+]?)\$(\d+(?:\.\d+)?)/);
+    if (!m) return null;
+    var v = parseFloat(m[2]);
+    return (m[1] === '-' || m[1] === '\u2212') ? -v : v;
+  }
+  function syncHefeDesks() {
+    var eq = feed && feed.equity;
+    var h = document.querySelector('[data-drop="hefe"]');
+    if (!eq || !h || eq.spot_desk_pnl == null || eq.futures_desk_pnl == null) return;
+    var svg = h.querySelector('svg[aria-label="Account balance allocation bars"]');
+    if (!svg) return;
+    var texts = [...svg.querySelectorAll('text')];
+    var rows = {};
+    for (var i = 0; i < texts.length; i++) {
+      var nm = texts[i].textContent.trim();
+      if (['26-bot book', 'Spot desk', 'Futures desk', 'Market Intel'].indexOf(nm) >= 0) {
+        rows[nm] = { eq: texts[i + 1], pnl: texts[i + 2] };
+      }
+    }
+    if (!rows['Spot desk'] || !rows['Futures desk'] || !rows['26-bot book'] || !rows['Market Intel']) return;
+    var head = null;
+    leaves(h).forEach(function (e) {
+      if (head) return;
+      var m = e.textContent.trim().match(/^\$[\d,]+\.\d\d\s*\u00b7\s*([\-\u2212+]?\$[\d,]+\.\d\d)$/);
+      if (m) head = num(m[1]);
+    });
+    function adj(name, basePnl, baseEq) {
+      var shown = num(rows[name].eq.textContent);
+      if (shown == null || baseEq == null) return basePnl;
+      return basePnl + (shown - baseEq);
+    }
+    var book = Number(eq.all26_book_pnl);
+    var spot = Number(eq.spot_desk_pnl);
+    var fut = Number(eq.futures_desk_pnl);
+    var mi = Number(eq.market_intel_pnl);
+    if (head != null && eq.combined_pnl != null) {
+      var live = head - Number(eq.combined_pnl);
+      var parts = [book, spot, fut, mi];
+      var mag = parts.reduce(function (a, v) { return a + Math.abs(v); }, 0) || 1;
+      book += live * Math.abs(book) / mag;
+      spot += live * Math.abs(spot) / mag;
+      fut += live * Math.abs(fut) / mag;
+      mi += live * Math.abs(mi) / mag;
+    }
+    var vals = { '26-bot book': book, 'Spot desk': spot, 'Futures desk': fut, 'Market Intel': mi };
+    Object.keys(vals).forEach(function (k) {
+      var el = rows[k].pnl;
+      if (!el) return;
+      var txt = money2(Math.round(vals[k] * 100) / 100);
+      if (el.textContent !== txt) el.textContent = txt;
+    });
+  }
+
   function syncHefeData() {
     var lab = data && data.lab;
     var h = document.querySelector('[data-drop="hefe"]');
@@ -500,7 +559,7 @@
 
   function apply() {
     if (!data) return;
-    [syncCoins, syncKpis, syncDetails, syncTicker, syncSpotDesk, syncLevSection, syncLab, syncTrades, syncSnapshot, syncPlanText, syncLevCell, syncRadar, syncComms, syncHefeData].forEach(function (fn) {
+    [syncCoins, syncKpis, syncDetails, syncTicker, syncSpotDesk, syncLevSection, syncLab, syncTrades, syncSnapshot, syncPlanText, syncLevCell, syncRadar, syncComms, syncHefeData, syncHefeDesks].forEach(function (fn) {
       try { fn(); } catch (e) { /* keep other sections updating */ }
     });
   }

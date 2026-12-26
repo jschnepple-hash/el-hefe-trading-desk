@@ -21424,8 +21424,8 @@ function HefeVisuals({ feedTick, part }) {
   const combEq = I7(), combPnl = _7();
   const accounts = eq ? [
     { label: "26-bot book", v: Number(eq.all26_book_equity) || 0, pnl: Number(eq.all26_book_pnl) || 0 },
-    { label: "Spot desk", v: Number(eq.spot_equity) || 0, pnl: (Number(eq.spot_equity) || 0) - 10000 },
-    { label: "Futures desk", v: Number(eq.futures_equity) || 0, pnl: (Number(eq.futures_equity) || 0) - 10000 },
+    { label: "Spot desk", v: Number(eq.spot_equity) || 0, pnl: eq.spot_desk_pnl != null ? Number(eq.spot_desk_pnl) : (Number(eq.spot_equity) || 0) - 8503.09 },
+    { label: "Futures desk", v: Number(eq.futures_equity) || 0, pnl: eq.futures_desk_pnl != null ? Number(eq.futures_desk_pnl) : (Number(eq.futures_equity) || 0) - 3277.21 },
     { label: "Market Intel", v: Number(eq.market_intel_equity) || 0, pnl: Number(eq.market_intel_pnl) || 0 },
   ] : [];
   const maxAcct = Math.max(1, ...accounts.map((a) => a.v));
