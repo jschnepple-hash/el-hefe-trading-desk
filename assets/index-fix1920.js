@@ -19887,6 +19887,34 @@ const va = (() => {
 function Oa() {
   return !ue || !W7 || !(Ee.last > 0) ? 0 : (Ee.last - W7) * Cn;
 }
+function bspEquitySplit() {
+  try {
+    if (!ue || !ue.bots || !ue.equity) return null;
+    let sp = 0, fp = 0;
+    ue.bots.forEach((b) => {
+      const e = Number(b.equity) || 0;
+      if (/spot/i.test(b.venue || "")) sp += e;
+      else fp += e;
+    });
+    const eq = ue.equity;
+    const book = Number(eq.all26_book_equity);
+    const pods = sp + fp;
+    if (Number.isFinite(book) && pods > 0 && Math.abs(book - pods) > 0.005) {
+      const k = book / pods;
+      sp *= k;
+      fp *= k;
+    }
+    let spot = sp + (Number(eq.spot_equity) || 0) + (Number(eq.market_intel_equity) || 0);
+    let fut = fp + (Number(eq.futures_equity) || 0);
+    const total = I7();
+    if (Number.isFinite(total)) fut += Math.round((total - (spot + fut)) * 100) / 100;
+    spot = Math.round(spot * 100) / 100;
+    fut = Math.round(fut * 100) / 100;
+    return { spot: spot, fut: fut, total: total };
+  } catch (e) {
+    return null;
+  }
+}
 function I7() {
   return ue ? ue.equity.combined_paper_equity + Oa() : Ce.activeEquity;
 }
@@ -21744,6 +21772,36 @@ function o4() {
                     },
                     "eq" + w.seq + "-" + L,
                   ),
+                  (() => {
+                    const sp = bspEquitySplit();
+                    if (!sp) return null;
+                    const pctS = sp.total ? ((sp.spot / sp.total) * 100).toFixed(1) : "";
+                    const pctF = sp.total ? ((sp.fut / sp.total) * 100).toFixed(1) : "";
+                    return i.jsxs("div", {
+                      className: "bsp-eq-split",
+                      "data-spot": sp.spot.toFixed(2),
+                      "data-fut": sp.fut.toFixed(2),
+                      "data-total": Number.isFinite(sp.total) ? sp.total.toFixed(2) : "",
+                      style: {
+                        marginTop: 4,
+                        borderTop: "1px solid rgba(255,255,255,.12)",
+                        paddingTop: 3,
+                        fontSize: 12,
+                        lineHeight: "15px",
+                        textAlign: "left",
+                      },
+                      children: [
+                        i.jsxs("div", {
+                          style: { color: "#7fdcff", fontWeight: 700 },
+                          children: ["Spot side ", D(sp.spot, 2), pctS ? " · " + pctS + "%" : ""],
+                        }),
+                        i.jsxs("div", {
+                          style: { color: "#c9b6ff", fontWeight: 700 },
+                          children: ["Futures side ", D(sp.fut, 2), pctF ? " · " + pctF + "%" : ""],
+                        }),
+                      ],
+                    });
+                  })(),
                   i.jsx("div", {
                     className: "s",
                     children: Te
