@@ -58,10 +58,26 @@
       var k = b.querySelector('.k'), v = b.querySelector('.v'), s = b.querySelector('.s');
       if (!k) return;
       var kt = k.textContent.trim();
-      if (lab && (kt === 'Wave 3 Promote / Profitable' || kt === 'Paper Strategies Ready / Profitable')) {
-        setText(k, 'Paper Strategies Ready / Profitable');
-        if (v && !/Syncing/.test(v.textContent)) setText(v, lab.ready + ' / ' + lab.profitable);
-        if (s && !/Syncing/.test(s.textContent)) setText(s, 'Paper trading \u00b7 ' + lab.total + ' strategies \u00b7 tick #' + lab.tick + ' \u00b7 ' + lab.updated);
+      if (lab && (kt === 'Wave 3 Promote / Profitable' || kt === 'Paper Strategies Ready / Profitable' || kt === 'Paper strategies' || b.querySelector('.paper-break'))) {
+        var passed = (lab.passed && lab.passed[0]) || null;
+        var pname = passed ? ((passed.id === 'S31' ? 'Bitcoin 15-minute breakout' : (passed.name || passed.id)) + ' (' + passed.id + ')') : 'None yet';
+        var pnet = passed ? signed(passed.net) : '';
+        var sigp = [lab.total, lab.profitable, lab.losing, lab.no_closed, lab.ready, pname, pnet, lab.updated].join('|');
+        if (b.getAttribute('data-paper-sig') !== sigp) {
+          b.setAttribute('data-paper-sig', sigp);
+          var tap = b.querySelector('.tap');
+          b.innerHTML = (tap ? '<span class="tap">' + tap.textContent + '</span>' : '') +
+            '<div class="paper-break" style="font-family:inherit;color:#fff">' +
+            '<div style="font-weight:700;font-size:11px;line-height:13px;margin-bottom:2px">Paper strategies</div>' +
+            '<div style="font-size:10px;line-height:13px">' + lab.total + ' total</div>' +
+            '<div style="font-size:10px;line-height:13px;color:#36d399">' + lab.profitable + ' profitable</div>' +
+            '<div style="font-size:10px;line-height:13px;color:#ff6b6b">' + (lab.losing == null ? '—' : lab.losing) + ' losing money</div>' +
+            '<div style="font-size:10px;line-height:13px;color:#c9d0f0">' + (lab.no_closed == null ? '—' : lab.no_closed) + ' no closed trades</div>' +
+            '<div style="font-size:10px;line-height:13px;margin-top:2px">' + lab.ready + ' passed all tests</div>' +
+            '<div style="font-size:9.5px;line-height:12px;color:#ffe08a">' + pname + (pnet ? ' ' + pnet : '') + '</div>' +
+            '<div style="font-size:9px;line-height:11px;color:#8b95c9">Updated ' + (lab.updated || '') + '</div>' +
+            '</div>';
+        }
       }
       if (L && kt === '1x Leverage Benchmark') {
         var t1 = levTier('1x'), t3 = levTier('3x');
@@ -416,42 +432,48 @@
 
   function syncLevCell() {
     var L = data && data.leverage;
-    if (!L) return;
+    if (!L || !L.tiers) return;
     document.querySelectorAll('.td-stats.top .td-stat').forEach(function (b) {
       var k = b.querySelector('.k');
-      if (!k && !b.querySelector('.lev-cmp')) return;
       var isLev = b.querySelector('.lev-cmp') || (k && /^1x Leverage Benchmark/.test(k.textContent.trim()));
       if (!isLev) return;
-      var t1 = levTier('1x'), t2 = levTier('2x'), t3 = levTier('3x');
-      if (!t1 || !t2 || !t3) return;
-      var rows = [t1, t2, t3];
-      var sig = JSON.stringify(rows.map(function (t) { return [t.net, t.dd]; })) + L.rerun;
+      var rows = ['1x', '2x', '3x', '5x'].map(function (name) { return levTier(name); }).filter(Boolean);
+      if (rows.length < 4) return;
+      var sig = JSON.stringify(rows) + (L.rerun || '') + (L.range_label || '');
       var box = b.querySelector('.lev-cmp');
       if (box && box.getAttribute('data-sig') === sig) return;
-      if (!b.style.height) {
-        var h = b.getBoundingClientRect().height;
-        if (h > 0) { b.style.height = h + 'px'; b.style.boxSizing = 'border-box'; b.style.overflow = 'hidden'; }
-      }
-      var maxP = Math.max.apply(null, rows.map(function (t) { return Math.abs(Number(t.net) || 0); }).concat([1]));
-      var maxD = Math.max.apply(null, rows.map(function (t) { return Number(t.dd) || 0; }).concat([16]));
+      b.style.height = 'auto';
+      b.style.minHeight = '';
+      b.style.overflow = 'visible';
+      b.style.boxSizing = 'border-box';
       var tap = b.querySelector('.tap');
+      function dol(n) {
+        var v = Number(n) || 0;
+        return (v < 0 ? '-$' : '+$') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+      function cash(n) {
+        return '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
       var html = (tap ? '<span class="tap">' + tap.textContent + '</span>' : '') +
         '<div class="lev-cmp" data-sig="' + sig + '" style="font-family:inherit">' +
-        '<div style="font-weight:700;font-size:11px;line-height:14px;color:#fff;margin-bottom:3px">LEVERAGE COMPARISON</div>' +
-        '<div style="font-size:9px;line-height:11px;color:#8b95c9;margin-bottom:3px">Backtest \u00b7 $4,000 start \u00b7 ' + L.rerun_day + ' ' + L.rerun + '</div>' +
-        '<div style="display:grid;grid-template-columns:22px 1fr 1fr;gap:4px;font-size:10px;line-height:12px;color:#ddd;margin-bottom:3px"><span></span><span>Profit</span><span>Max drop</span></div>' +
+        '<div style="font-weight:700;font-size:11px;line-height:13px;color:#fff">Simulation on past prices</div>' +
+        '<div style="font-size:9px;line-height:11px;color:#8b95c9;margin-bottom:3px">' + (L.range_label || 'Dec 19–Dec 26, 2026') + ' · start ' + cash(L.capital || 25000) + '</div>' +
         rows.map(function (t) {
           var net = Number(t.net) || 0, dd = Number(t.dd) || 0;
           var pc = net >= 0 ? '#36d399' : '#ff6b6b';
-          var dc = dd > 10 ? '#ff6b6b' : '#36d399';
-          return '<div style="display:grid;grid-template-columns:22px 1fr 1fr;gap:4px;align-items:center;margin-bottom:5px;font-size:11px;line-height:13px;color:#fff"><b>' + t.tier + '</b>' +
-            '<div><div>' + signed(net) + '</div><div style="height:7px;width:' + (Math.abs(net) / maxP * 100).toFixed(1) + '%;background:' + pc + ';border-radius:2px;margin-top:2px"></div></div>' +
-            '<div><div style="color:' + dc + '">' + dd.toFixed(2) + '%</div><div style="height:7px;width:' + (dd / maxD * 100).toFixed(1) + '%;background:' + dc + ';border-radius:2px;margin-top:2px"></div></div></div>';
-        }).join('') + '</div>';
+          var word = net >= 0 ? 'Profit' : 'Loss';
+          return '<div style="margin:0 0 4px;padding-top:2px;border-top:1px solid rgba(255,255,255,.08)">' +
+            '<div style="font-size:11px;line-height:13px;color:#fff"><b>' + t.tier + '</b> <span style="color:' + pc + '">' + word + ' ' + dol(net) + '</span></div>' +
+            '<div style="font-size:9.5px;line-height:12px;color:#e8ecff">Start ' + cash(t.start || L.capital || 25000) + '</div>' +
+            '<div style="font-size:9.5px;line-height:12px;color:#e8ecff">End ' + cash(t.end) + '</div>' +
+            '<div style="font-size:9.5px;line-height:12px;color:' + (dd > 10 ? '#ff6b6b' : '#36d399') + '">Worst drop ' + dd.toFixed(2) + '%</div>' +
+            '</div>';
+        }).join('') +
+        '<div style="font-size:8.5px;line-height:10px;color:#8b95c9">BTC/SOL $9,375 each · ETH/ADA/AVAX share $6,250</div>' +
+        '</div>';
       b.innerHTML = html;
     });
   }
-
 
   function syncRadar() {
     var R = window.__bullpenRadar, items = data && data.radar;
