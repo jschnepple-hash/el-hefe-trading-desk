@@ -435,18 +435,47 @@
     if (!L || !L.tiers) return;
     document.querySelectorAll('.td-stats.top .td-stat').forEach(function (b) {
       var k = b.querySelector('.k');
-      var isLev = b.querySelector('.lev-cmp') || (k && /^1x Leverage Benchmark/.test(k.textContent.trim()));
-      if (!isLev || b.getAttribute('data-kpi') === 'lev') return;
+      var kt = k ? k.textContent.trim() : '';
+      var isLev = b.getAttribute('data-kpi') === 'lev' || b.querySelector('.lev-cmp') || /^1x Leverage Benchmark/.test(kt);
+      if (!isLev) return;
       var rows = ['1x', '2x', '3x', '5x'].map(function (name) { return levTier(name); }).filter(Boolean);
       if (rows.length < 4) return;
-      var sig = JSON.stringify(rows) + (L.rerun || '') + (L.range_label || '');
-      var box = b.querySelector('.lev-cmp');
-      if (box && box.getAttribute('data-sig') === sig) return;
-      b.style.height = 'auto';
-      b.style.minHeight = '';
-      b.style.overflow = 'visible';
+
+      var vw = window.innerWidth;
+      if (window.__levLockVw !== vw) {
+        window.__levLockVw = vw;
+        window.__levLockH = null;
+      }
+      if (!window.__levLockH) {
+        var h0 = b.getBoundingClientRect().height;
+        if (h0 > 40) window.__levLockH = Math.round(h0 * 10) / 10;
+      }
+      if (window.__levLockH) {
+        b.style.height = window.__levLockH + 'px';
+        b.style.maxHeight = window.__levLockH + 'px';
+        b.style.minHeight = window.__levLockH + 'px';
+      }
       b.style.boxSizing = 'border-box';
-      var tap = b.querySelector('.tap');
+      b.style.setProperty('overflow-x', 'hidden', 'important');
+      b.style.setProperty('overflow-y', 'auto', 'important');
+      b.style.setProperty('overscroll-behavior', 'contain', 'important');
+      b.style.webkitOverflowScrolling = 'touch';
+      if (!b.__levScrollBound) {
+        b.__levScrollBound = true;
+        b.addEventListener('scroll', function () { window.__levScroll = b.scrollTop; }, { passive: true });
+      }
+
+      var sig = JSON.stringify(rows.map(function (t) { return [t.tier, t.net, t.start, t.end, t.dd]; })) + '|' + (L.rerun || '') + '|' + (L.range_label || '') + '|' + (L.capital || '');
+      var box = b.querySelector('.lev-cmp');
+      if (box && box.getAttribute('data-sig') === sig && box.getAttribute('data-bars') === '1') {
+        [...b.children].forEach(function (ch) {
+          if (!ch.classList.contains('lev-cmp') && ch.style.display !== 'none') ch.style.display = 'none';
+        });
+        if (window.__levScroll != null && Math.abs(b.scrollTop - window.__levScroll) > 1) b.scrollTop = window.__levScroll;
+        return;
+      }
+      var keep = b.scrollTop || window.__levScroll || 0;
+
       function dol(n) {
         var v = Number(n) || 0;
         return (v < 0 ? '-$' : '+$') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -454,24 +483,99 @@
       function cash(n) {
         return '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       }
-      var html = (tap ? '<span class="tap">' + tap.textContent + '</span>' : '') +
-        '<div class="lev-cmp" data-sig="' + sig + '" style="font-family:inherit">' +
-        '<div style="font-weight:700;font-size:11px;line-height:13px;color:#fff">Simulation on past prices</div>' +
-        '<div style="font-size:9px;line-height:11px;color:#8b95c9;margin-bottom:3px">' + (L.range_label || 'Dec 19–Dec 26, 2026') + ' · start ' + cash(L.capital || 25000) + '</div>' +
+      var maxP = Math.max.apply(null, rows.map(function (t) { return Math.abs(Number(t.net) || 0); }).concat([1]));
+      var maxD = Math.max.apply(null, rows.map(function (t) { return Number(t.dd) || 0; }).concat([1]));
+      var narrow = b.getBoundingClientRect().width < 240;
+      var fs = narrow ? 10 : 12;
+      var html = '<div class="lev-cmp" data-bars="1" data-sig="' + sig.replace(/"/g, '') + '" style="font-family:inherit;text-align:left;color:#fff">' +
+        '<div style="font-weight:800;font-size:' + (narrow ? 12 : 15) + 'px;line-height:1.15;color:#fff">Leverage comparison</div>' +
+        '<div style="font-size:' + (narrow ? 9 : 10) + 'px;line-height:1.25;color:#c9d0f0;margin:2px 0 6px">' + (narrow ? 'Past prices · $25,000 start' : ('Simulation on past prices · ' + (L.range_label || '') + ' · start ' + cash(L.capital || 25000))) + '</div>' +
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-weight:800;font-size:' + (narrow ? 9 : 11) + 'px;line-height:1.2;color:#fff;margin-bottom:4px"><span>' + (narrow ? 'Profit' : 'Profit after costs') + '</span><span>Worst drop</span></div>' +
         rows.map(function (t) {
           var net = Number(t.net) || 0, dd = Number(t.dd) || 0;
-          var pc = net >= 0 ? '#36d399' : '#ff6b6b';
-          var word = net >= 0 ? 'Profit' : 'Loss';
-          return '<div style="margin:0 0 4px;padding-top:2px;border-top:1px solid rgba(255,255,255,.08)">' +
-            '<div style="font-size:11px;line-height:13px;color:#fff"><b>' + t.tier + '</b> <span style="color:' + pc + '">' + word + ' ' + dol(net) + '</span></div>' +
-            '<div style="font-size:9.5px;line-height:12px;color:#e8ecff">Start ' + cash(t.start || L.capital || 25000) + '</div>' +
-            '<div style="font-size:9.5px;line-height:12px;color:#e8ecff">End ' + cash(t.end) + '</div>' +
-            '<div style="font-size:9.5px;line-height:12px;color:' + (dd > 10 ? '#ff6b6b' : '#36d399') + '">Worst drop ' + dd.toFixed(2) + '%</div>' +
+          var pc = net < 0 ? '#ff6b6b' : '#36d399';
+          var dc = dd > 10 ? '#ff6b6b' : '#36d399';
+          var pw = Math.max(6, Math.abs(net) / maxP * 100);
+          var dw = Math.max(6, dd / maxD * 100);
+          var note = dd > 10 ? 'Over 10% drop' : 'Within 10% drop';
+          return '<div style="margin:0 0 6px">' +
+            '<div style="font-weight:800;font-size:' + fs + 'px;line-height:1.2;margin-bottom:2px">' + t.tier + '</div>' +
+            '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start">' +
+              '<div style="min-width:0"><div style="height:14px;background:rgba(255,255,255,.08);border-radius:4px"><div style="height:14px;width:' + pw.toFixed(1) + '%;background:' + pc + ';border-radius:4px"></div></div>' +
+              '<div style="font-weight:800;font-size:' + (narrow ? 9 : fs) + 'px;line-height:1.2;color:' + pc + ';margin-top:2px;white-space:nowrap">' + dol(net) + '</div>' +
+              '<div style="font-size:' + (narrow ? 8 : 9.5) + 'px;line-height:1.2;color:#c9d0f0;white-space:nowrap">Start ' + cash(t.start || L.capital || 25000) + '</div>' +
+              '<div style="font-size:' + (narrow ? 8 : 9.5) + 'px;line-height:1.2;color:#c9d0f0;white-space:nowrap">End ' + cash(t.end) + '</div></div>' +
+              '<div style="min-width:0"><div style="height:14px;background:rgba(255,255,255,.08);border-radius:4px"><div style="height:14px;width:' + dw.toFixed(1) + '%;background:' + dc + ';border-radius:4px"></div></div>' +
+              '<div style="font-weight:800;font-size:' + fs + 'px;line-height:1.2;color:' + dc + ';margin-top:2px">' + dd.toFixed(2) + '%</div>' +
+              '<div style="font-size:' + (narrow ? 8.5 : 9.5) + 'px;line-height:1.2;color:' + dc + '">' + note + '</div></div>' +
+            '</div></div>';
+        }).join('') +
+        '<div style="font-size:' + (narrow ? 8.5 : 9.5) + 'px;line-height:1.25;color:#8b95c9">Red bars are losses. BTC and SOL $9,375 each · other coins share $6,250.</div>' +
+        '<div style="font-size:' + (narrow ? 8.5 : 9.5) + 'px;line-height:1.25;color:#8b95c9">Updated ' + (L.rerun || '') + ' · scroll inside this box</div>' +
+        '</div>';
+      var host = b.querySelector(':scope > .lev-cmp');
+      if (!host) {
+        host = document.createElement('div');
+        host.className = 'lev-cmp';
+        b.appendChild(host);
+      }
+      host.outerHTML = html;
+      [...b.children].forEach(function (ch) {
+        if (!ch.classList.contains('lev-cmp')) ch.style.display = 'none';
+      });
+      b.scrollTop = keep;
+      window.__levScroll = keep;
+    });
+  }
+
+  function syncPaperChart() {
+    var lab = data && data.lab;
+    if (!lab) return;
+    document.querySelectorAll('.td-stats.top .td-stat').forEach(function (b) {
+      if (b.getAttribute('data-kpi') !== 'promote' && !b.querySelector('.paper-break') && !/paper strateg|wave 3 promote/i.test((b.querySelector('.k') || {}).textContent || '')) return;
+      if (b.closest && b.closest('[data-drop="hefe"]')) return;
+      var passed = (lab.passed && lab.passed[0]) || null;
+      var pname = passed ? ((passed.id === 'S31' ? 'Bitcoin 15-minute breakout' : (passed.name || passed.id)) + ' (' + passed.id + ')') : 'None yet';
+      var pnet = passed ? signed(passed.net) : '';
+      var sig = [lab.total, lab.profitable, lab.losing, lab.no_closed, lab.ready, pname, pnet, lab.updated].join('|');
+      var box = b.querySelector('.paper-chart');
+      if (box && box.getAttribute('data-sig') === sig) {
+        [...b.children].forEach(function (ch) {
+          if (!ch.classList.contains('paper-chart') && ch.style.display !== 'none') ch.style.display = 'none';
+        });
+        return;
+      }
+      var items = [
+        { label: 'Profitable', n: Number(lab.profitable) || 0, color: '#36d399' },
+        { label: 'Losing money', n: Number(lab.losing) || 0, color: '#ff6b6b' },
+        { label: 'No closed trades', n: Number(lab.no_closed) || 0, color: '#8b95c9' },
+        { label: 'Passed all tests', n: Number(lab.ready) || 0, color: '#ffe08a' }
+      ];
+      var maxN = Math.max.apply(null, items.map(function (x) { return x.n; }).concat([1]));
+      var narrow = b.getBoundingClientRect().width < 240;
+      var html = '<div class="paper-chart" data-sig="' + sig + '" style="font-family:inherit;text-align:left;color:#fff">' +
+        '<div style="font-weight:800;font-size:' + (narrow ? 12 : 14) + 'px;line-height:1.15">Paper strategies</div>' +
+        '<div style="font-size:' + (narrow ? 9 : 10) + 'px;line-height:1.25;color:#c9d0f0;margin:2px 0 6px">' + lab.total + ' strategies tested on paper</div>' +
+        items.map(function (it) {
+          var w = Math.max(it.n ? 6 : 0, it.n / maxN * 100);
+          return '<div style="margin:0 0 7px">' +
+            '<div style="display:flex;justify-content:space-between;gap:6px;font-size:' + (narrow ? 10 : 11) + 'px;line-height:1.2"><span>' + it.label + '</span><b style="color:' + it.color + '">' + it.n + '</b></div>' +
+            '<div style="height:12px;background:rgba(255,255,255,.08);border-radius:4px;margin-top:2px"><div style="height:12px;width:' + w.toFixed(1) + '%;background:' + it.color + ';border-radius:4px"></div></div>' +
             '</div>';
         }).join('') +
-        '<div style="font-size:8.5px;line-height:10px;color:#8b95c9">BTC/SOL $9,375 each · ETH/ADA/AVAX share $6,250</div>' +
+        '<div style="font-size:' + (narrow ? 9 : 10) + 'px;line-height:1.25;color:#ffe08a">' + pname + (pnet ? ' ' + pnet : '') + '</div>' +
+        '<div style="font-size:' + (narrow ? 8.5 : 9.5) + 'px;line-height:1.25;color:#8b95c9">Updated ' + (lab.updated || '') + '</div>' +
         '</div>';
-      b.innerHTML = html;
+      var hostp = b.querySelector(':scope > .paper-chart');
+      if (!hostp) {
+        hostp = document.createElement('div');
+        hostp.className = 'paper-chart';
+        b.appendChild(hostp);
+      }
+      hostp.outerHTML = html;
+      [...b.children].forEach(function (ch) {
+        if (!ch.classList.contains('paper-chart')) ch.style.display = 'none';
+      });
     });
   }
 
@@ -699,7 +803,7 @@
 
   function apply() {
     if (!data) return;
-    [syncCoins, syncKpis, syncDetails, syncTicker, syncSpotDesk, syncLevSection, syncLab, syncTrades, syncSnapshot, syncPlanText, syncLevCell, syncRadar, syncComms, syncHefeData, syncHefeDesks, syncActivePaperEquity].forEach(function (fn) {
+    [syncCoins, syncKpis, syncDetails, syncTicker, syncSpotDesk, syncLevSection, syncLab, syncTrades, syncSnapshot, syncPlanText, syncLevCell, syncPaperChart, syncRadar, syncComms, syncHefeData, syncHefeDesks, syncActivePaperEquity].forEach(function (fn) {
       try { fn(); } catch (e) { /* keep other sections updating */ }
     });
   }
