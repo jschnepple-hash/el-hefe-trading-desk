@@ -23360,11 +23360,7 @@ _9.createRoot(document.getElementById("root")).render(
       if (r.kind === 'legend') { var pm2 = r.el.textContent.match(/\u00b7\s*([\d.]+%)/); pctTxt = pm2 ? ' \u00b7 ' + pm2[1] : ''; }
       var want = fmt0(nv) + pctTxt;
       if (r.el.textContent !== want) r.el.textContent = want;
-      if (r.pnl && base.vals[key + ':pnl'] !== undefined) {
-        var np = base.vals[key + ':pnl'] + delta;
-        var pw = (np < 0 ? '-' : '+') + '$' + Math.abs(np).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
-        if (r.pnl.textContent !== pw) { r.pnl.textContent = pw; r.pnl.style.color = np < 0 ? '#ff3b5c' : '#39ff14'; }
-      }
+      /* P&L text stays on the desk accounting values; price-sleeve marks must not rewrite it. */
       if (lastShown[key] !== undefined && Math.abs(nv - lastShown[key]) >= 0.005) { var sd = nv > lastShown[key] ? 1 : -1; flashRow(r.row, sd); flashText(r.el, sd); if (r.pnl) flashText(r.pnl, sd); }
       lastShown[key] = nv;
     });

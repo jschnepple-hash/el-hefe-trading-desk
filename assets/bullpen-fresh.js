@@ -524,25 +524,34 @@
       if (shown == null || baseEq == null) return basePnl;
       return basePnl + (shown - baseEq);
     }
-    var book = Number(eq.all26_book_pnl);
-    var spot = Number(eq.spot_desk_pnl);
-    var fut = Number(eq.futures_desk_pnl);
-    var mi = Number(eq.market_intel_pnl);
-    if (head != null && eq.combined_pnl != null) {
-      var live = head - Number(eq.combined_pnl);
-      var parts = [book, spot, fut, mi];
-      var mag = parts.reduce(function (a, v) { return a + Math.abs(v); }, 0) || 1;
-      book += live * Math.abs(book) / mag;
-      spot += live * Math.abs(spot) / mag;
-      fut += live * Math.abs(fut) / mag;
-      mi += live * Math.abs(mi) / mag;
-    }
+    var book = Math.round(Number(eq.all26_book_pnl) * 100) / 100;
+    var spot = Math.round(Number(eq.spot_desk_pnl) * 100) / 100;
+    var fut = Math.round(Number(eq.futures_desk_pnl) * 100) / 100;
+    var mi = Math.round(Number(eq.market_intel_pnl) * 100) / 100;
     var vals = { '26-bot book': book, 'Spot desk': spot, 'Futures desk': fut, 'Market Intel': mi };
     Object.keys(vals).forEach(function (k) {
       var el = rows[k].pnl;
       if (!el) return;
-      var txt = money2(Math.round(vals[k] * 100) / 100);
+      var txt = money2(vals[k]);
       if (el.textContent !== txt) el.textContent = txt;
+      if (el.style) el.style.color = vals[k] < 0 ? '#ff3b5c' : '#39ff14';
+    });
+    var sum = Math.round((book + spot + fut + mi) * 100) / 100;
+    var sumTxt = money2(sum);
+    h.querySelectorAll('.hv-tile').forEach(function (tile) {
+      var k = tile.querySelector('.hv-tile-k');
+      var s = tile.querySelector('.hv-tile-s');
+      if (k && s && /^combined paper$/i.test(k.textContent.trim()) && s.textContent !== sumTxt) s.textContent = sumTxt;
+    });
+    h.querySelectorAll('.hv-acct-donut text').forEach(function (tx) {
+      if (/^[\-\u2212+]?\$[\d,]+\.\d\d$/.test(tx.textContent.trim()) && tx.textContent !== sumTxt) tx.textContent = sumTxt;
+    });
+    leaves(h).forEach(function (e) {
+      var t = e.textContent.trim();
+      var m = t.match(/^(\$[\d,]+\.\d\d)\s*\u00b7\s*[\-\u2212+]?\$[\d,]+\.\d\d$/);
+      if (!m) return;
+      var nt = m[1] + ' \u00b7 ' + sumTxt;
+      if (e.textContent !== nt) e.textContent = nt;
     });
   }
 
@@ -576,7 +585,7 @@
   function start() {
     pull();
     setInterval(pull, 60000);
-    setInterval(apply, 1000);
+    setInterval(apply, 250);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
