@@ -490,7 +490,7 @@
       var html = '<div class="lev-cmp" data-bars="1" data-sig="' + sig.replace(/"/g, '') + '" style="font-family:inherit;text-align:left;color:#fff">' +
         '<div style="font-weight:800;font-size:' + (narrow ? 12 : 15) + 'px;line-height:1.15;color:#fff">Leverage comparison</div>' +
         '<div style="font-size:' + (narrow ? 9 : 10) + 'px;line-height:1.25;color:#c9d0f0;margin:2px 0 6px">' + (narrow ? 'Past prices · $25,000 start' : ('Simulation on past prices · ' + (L.range_label || '') + ' · start ' + cash(L.capital || 25000))) + '</div>' +
-        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-weight:800;font-size:' + (narrow ? 9 : 11) + 'px;line-height:1.2;color:#fff;margin-bottom:4px"><span>' + (narrow ? 'Profit' : 'Profit after costs') + '</span><span>Worst drop</span></div>' +
+        (narrow ? '' : '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-weight:800;font-size:11px;line-height:1.2;color:#fff;margin-bottom:4px"><span>Profit after costs</span><span>Worst drop</span></div>') +
         rows.map(function (t) {
           var net = Number(t.net) || 0, dd = Number(t.dd) || 0;
           var pc = net < 0 ? '#ff6b6b' : '#36d399';
@@ -498,16 +498,28 @@
           var pw = Math.max(6, Math.abs(net) / maxP * 100);
           var dw = Math.max(6, dd / maxD * 100);
           var note = dd > 10 ? 'Over 10% drop' : 'Within 10% drop';
+          if (narrow) {
+            return '<div style="margin:0 0 8px;min-width:0">' +
+              '<div style="font-weight:800;font-size:11px;line-height:1.2;margin-bottom:2px">' + t.tier + ' <span style="color:' + pc + '">' + dol(net) + '</span></div>' +
+              '<div style="font-size:9px;line-height:1.2;color:#c9d0f0">Profit</div>' +
+              '<div style="height:12px;background:rgba(255,255,255,.08);border-radius:4px;margin:2px 0"><div style="height:12px;width:' + pw.toFixed(1) + '%;background:' + pc + ';border-radius:4px"></div></div>' +
+              '<div style="font-size:9px;line-height:1.25;color:#c9d0f0">Start ' + cash(t.start || L.capital || 25000) + '</div>' +
+              '<div style="font-size:9px;line-height:1.25;color:#c9d0f0">End ' + cash(t.end) + '</div>' +
+              '<div style="font-size:9px;line-height:1.2;color:#c9d0f0;margin-top:3px">Worst drop</div>' +
+              '<div style="height:12px;background:rgba(255,255,255,.08);border-radius:4px;margin:2px 0"><div style="height:12px;width:' + dw.toFixed(1) + '%;background:' + dc + ';border-radius:4px"></div></div>' +
+              '<div style="font-size:9px;line-height:1.25;color:' + dc + '">' + dd.toFixed(2) + '% · ' + note + '</div>' +
+              '</div>';
+          }
           return '<div style="margin:0 0 6px">' +
             '<div style="font-weight:800;font-size:' + fs + 'px;line-height:1.2;margin-bottom:2px">' + t.tier + '</div>' +
             '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start">' +
-              '<div style="min-width:0"><div style="height:14px;background:rgba(255,255,255,.08);border-radius:4px"><div style="height:14px;width:' + pw.toFixed(1) + '%;background:' + pc + ';border-radius:4px"></div></div>' +
-              '<div style="font-weight:800;font-size:' + (narrow ? 9 : fs) + 'px;line-height:1.2;color:' + pc + ';margin-top:2px;white-space:nowrap">' + dol(net) + '</div>' +
-              '<div style="font-size:' + (narrow ? 8 : 9.5) + 'px;line-height:1.2;color:#c9d0f0;white-space:nowrap">Start ' + cash(t.start || L.capital || 25000) + '</div>' +
-              '<div style="font-size:' + (narrow ? 8 : 9.5) + 'px;line-height:1.2;color:#c9d0f0;white-space:nowrap">End ' + cash(t.end) + '</div></div>' +
-              '<div style="min-width:0"><div style="height:14px;background:rgba(255,255,255,.08);border-radius:4px"><div style="height:14px;width:' + dw.toFixed(1) + '%;background:' + dc + ';border-radius:4px"></div></div>' +
+              '<div style="min-width:0;overflow:hidden"><div style="height:14px;background:rgba(255,255,255,.08);border-radius:4px"><div style="height:14px;width:' + pw.toFixed(1) + '%;background:' + pc + ';border-radius:4px"></div></div>' +
+              '<div style="font-weight:800;font-size:' + fs + 'px;line-height:1.2;color:' + pc + ';margin-top:2px">' + dol(net) + '</div>' +
+              '<div style="font-size:9.5px;line-height:1.2;color:#c9d0f0">Start ' + cash(t.start || L.capital || 25000) + '</div>' +
+              '<div style="font-size:9.5px;line-height:1.2;color:#c9d0f0">End ' + cash(t.end) + '</div></div>' +
+              '<div style="min-width:0;overflow:hidden"><div style="height:14px;background:rgba(255,255,255,.08);border-radius:4px"><div style="height:14px;width:' + dw.toFixed(1) + '%;background:' + dc + ';border-radius:4px"></div></div>' +
               '<div style="font-weight:800;font-size:' + fs + 'px;line-height:1.2;color:' + dc + ';margin-top:2px">' + dd.toFixed(2) + '%</div>' +
-              '<div style="font-size:' + (narrow ? 8.5 : 9.5) + 'px;line-height:1.2;color:' + dc + '">' + note + '</div></div>' +
+              '<div style="font-size:9.5px;line-height:1.2;color:' + dc + '">' + note + '</div></div>' +
             '</div></div>';
         }).join('') +
         '<div style="font-size:' + (narrow ? 8.5 : 9.5) + 'px;line-height:1.25;color:#8b95c9">Red bars are losses. BTC and SOL $9,375 each · other coins share $6,250.</div>' +
@@ -802,6 +814,7 @@
   }
 
   function apply() {
+    try { keepChartsVisible(); } catch (e) {}
     if (!data) return;
     [syncCoins, syncKpis, syncDetails, syncTicker, syncSpotDesk, syncLevSection, syncLab, syncTrades, syncSnapshot, syncPlanText, syncLevCell, syncPaperChart, syncRadar, syncComms, syncHefeData, syncHefeDesks, syncActivePaperEquity].forEach(function (fn) {
       try { fn(); } catch (e) { /* keep other sections updating */ }
@@ -815,6 +828,18 @@
       feed = JSON.parse(f.content);
       if (feed && feed.bullpen) { data = feed.bullpen; apply(); }
     }).catch(function () {});
+  }
+
+  function keepChartsVisible() {
+    var st = document.getElementById('bullpen-chart-visible');
+    if (!st) {
+      st = document.createElement('style');
+      st.id = 'bullpen-chart-visible';
+      st.textContent = '.td-stats.top .td-stat[data-kpi="lev"]>.lev-cmp,.td-stats.top .td-stat[data-kpi="promote"]>.paper-chart{display:block !important;width:100% !important;min-width:0 !important;overflow:hidden !important}.td-stats.top .td-stat[data-kpi="lev"]>:not(.lev-cmp),.td-stats.top .td-stat[data-kpi="promote"]>:not(.paper-chart){display:none !important}';
+      document.head.appendChild(st);
+    } else if (st.parentNode && st.parentNode.lastChild !== st) {
+      document.head.appendChild(st);
+    }
   }
 
   function start() {
