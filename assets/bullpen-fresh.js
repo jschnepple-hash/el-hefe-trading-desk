@@ -519,6 +519,47 @@
       var m = e.textContent.trim().match(/^\$[\d,]+\.\d\d\s*\u00b7\s*([\-\u2212+]?\$[\d,]+\.\d\d)$/);
       if (m) head = num(m[1]);
     });
+    function balTxt(n) {
+      return '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function restoreCents(name, baseEq) {
+      var el = rows[name].eq;
+      if (!el || baseEq == null) return;
+      var shown = num(el.textContent);
+      if (shown == null) return;
+      if (Math.abs(shown - Math.round(baseEq)) < 0.001 && Math.abs(baseEq - Math.round(baseEq)) >= 0.001) {
+        var txt = balTxt(baseEq);
+        if (el.textContent !== txt) el.textContent = txt;
+      }
+    }
+    var feedEq = {
+      '26-bot book': Number(eq.all26_book_equity),
+      'Spot desk': Number(eq.spot_equity),
+      'Futures desk': Number(eq.futures_equity),
+      'Market Intel': Number(eq.market_intel_equity)
+    };
+    Object.keys(feedEq).forEach(function (k) { restoreCents(k, feedEq[k]); });
+    h.querySelectorAll('.hv-acct-legend > div').forEach(function (row) {
+      var label = null;
+      row.querySelectorAll('span').forEach(function (sp) {
+        var t = sp.textContent.trim();
+        if (!label && feedEq[t] != null) label = t;
+      });
+      if (!label) return;
+      var val = null;
+      row.querySelectorAll('span').forEach(function (sp) {
+        if (sp.children.length === 0 && /^\$[\d,]+\.\d\d\s*\u00b7/.test(sp.textContent.trim())) val = sp;
+      });
+      if (!val) return;
+      var shown = num(val.textContent);
+      var baseEq = feedEq[label];
+      if (shown == null || baseEq == null) return;
+      if (Math.abs(shown - Math.round(baseEq)) < 0.001 && Math.abs(baseEq - Math.round(baseEq)) >= 0.001) {
+        var pct = val.textContent.match(/\u00b7\s*[\d.]+%/);
+        var txt = balTxt(baseEq) + (pct ? ' ' + pct[0] : '');
+        if (val.textContent !== txt) val.textContent = txt;
+      }
+    });
     function adj(name, basePnl, baseEq) {
       var shown = num(rows[name].eq.textContent);
       if (shown == null || baseEq == null) return basePnl;
@@ -538,6 +579,26 @@
     });
     var sum = Math.round((book + spot + fut + mi) * 100) / 100;
     var sumTxt = money2(sum);
+    var startCap = 50000;
+    var liveEq = Math.round((startCap + sum) * 100) / 100;
+    var liveEqTxt = balTxt(liveEq);
+    var liveEqWhole = '$' + Math.round(liveEq).toLocaleString('en-US');
+    h.querySelectorAll('.hv-tile').forEach(function (tile) {
+      var k = tile.querySelector('.hv-tile-k');
+      var v = tile.querySelector('.hv-tile-v');
+      if (k && v && /^combined paper$/i.test(k.textContent.trim()) && v.textContent !== liveEqWhole) v.textContent = liveEqWhole;
+    });
+    h.querySelectorAll('.hv-acct-donut text').forEach(function (tx) {
+      var t = tx.textContent.trim();
+      if (/^\$[\d,]+$/.test(t) && t !== liveEqWhole) tx.textContent = liveEqWhole;
+    });
+    leaves(h).forEach(function (e) {
+      var t = e.textContent.trim();
+      var m = t.match(/^\$[\d,]+\.\d\d\s*\u00b7\s*[\-\u2212+]?\$[\d,]+\.\d\d$/);
+      if (!m) return;
+      var nt = liveEqTxt + ' \u00b7 ' + sumTxt;
+      if (e.textContent !== nt) e.textContent = nt;
+    });
     h.querySelectorAll('.hv-tile').forEach(function (tile) {
       var k = tile.querySelector('.hv-tile-k');
       var s = tile.querySelector('.hv-tile-s');
@@ -545,13 +606,6 @@
     });
     h.querySelectorAll('.hv-acct-donut text').forEach(function (tx) {
       if (/^[\-\u2212+]?\$[\d,]+\.\d\d$/.test(tx.textContent.trim()) && tx.textContent !== sumTxt) tx.textContent = sumTxt;
-    });
-    leaves(h).forEach(function (e) {
-      var t = e.textContent.trim();
-      var m = t.match(/^(\$[\d,]+\.\d\d)\s*\u00b7\s*[\-\u2212+]?\$[\d,]+\.\d\d$/);
-      if (!m) return;
-      var nt = m[1] + ' \u00b7 ' + sumTxt;
-      if (e.textContent !== nt) e.textContent = nt;
     });
   }
 
@@ -587,7 +641,27 @@
         nt = nt.replace(/Desk tick #\d+ \([^)]*\)/, 'Desk tick #' + feed.desk_tick + ' (' + feed.updated_at_pt + ')');
       }
       if (nt !== t) sub.textContent = nt;
+      var v = card.querySelector('.v');
+      if (v && eq.combined_paper_equity != null && eq.combined_pnl != null) {
+        var startCap = 50000;
+        var liveEqTxt = '$' + (Math.round((startCap + sum) * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        if (v.textContent !== liveEqTxt) v.textContent = liveEqTxt;
+      }
     });
+    var topUn = null;
+    document.querySelectorAll('.td-stats.top .td-stat').forEach(function (card) {
+      var k = card.querySelector('.k');
+      var v = card.querySelector('.v');
+      if (k && v && /^unrealized p&l$/i.test(k.textContent.trim()) && /\$/.test(v.textContent)) topUn = v.textContent.trim();
+    });
+    var panel = document.querySelector('[data-drop="hefe"]');
+    if (topUn && panel) {
+      panel.querySelectorAll('.hv-tile').forEach(function (tile) {
+        var k = tile.querySelector('.hv-tile-k');
+        var v = tile.querySelector('.hv-tile-v');
+        if (k && v && /^unrealized p&l$/i.test(k.textContent.trim()) && /^n\/a$/i.test(v.textContent.trim())) v.textContent = topUn;
+      });
+    }
   }
 
   function syncHefeData() {
