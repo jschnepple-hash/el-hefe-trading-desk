@@ -24,7 +24,7 @@
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {
-          navigator.serviceWorker.register('./sw.js?v=20261220-1920', { updateViaCache: 'none' }).then(function (reg) { try { reg.update(); } catch (e) {} }).catch(function () {});
+          navigator.serviceWorker.register('./sw.js?v=20261226-upnl', { updateViaCache: 'none' }).then(function (reg) { try { reg.update(); } catch (e) {} }).catch(function () {});
         });
       }
     </script>
@@ -34,6 +34,20 @@
   </head>
   <body>
     <div id="root"></div>
-    <script defer src="./assets/live-balance-graph.js?v=20261223-0155"></script>
+    <script defer src="./assets/live-balance-graph.js?v=20261226-upnl"></script>
+    <script>
+      (function () {
+        var userMoved = false;
+        function mark() { userMoved = true; }
+        ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (ev) {
+          window.addEventListener(ev, mark, { passive: true, once: true });
+        });
+        var until = Date.now() + 8000;
+        var t = setInterval(function () {
+          if (userMoved || Date.now() > until) { clearInterval(t); return; }
+          if (window.scrollY > 40) window.scrollTo(0, 0);
+        }, 250);
+      })();
+    </script>
   </body>
 </html>
