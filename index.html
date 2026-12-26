@@ -16,15 +16,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
-    <link rel="manifest" href="./manifest.json?v=20261226-contrast1" />
+    <link rel="manifest" href="./manifest.json?v=20261226-index1" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="icon" type="image/png" href="./icon-192.png" />
-    <script type="module" crossorigin src="./assets/index-fix1920.js?v=20261226-contrast1"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-wL3CCRZb.css?v=20261226-contrast1">
+    <script type="module" crossorigin src="./assets/index-fix1920.js?v=20261226-index1"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-wL3CCRZb.css?v=20261226-index1">
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {
-          navigator.serviceWorker.register('./sw.js?v=20261226-contrast1', { updateViaCache: 'none' }).then(function (reg) { try { reg.update(); } catch (e) {} }).catch(function () {});
+          navigator.serviceWorker.register('./sw.js?v=20261226-index1', { updateViaCache: 'none' }).then(function (reg) { try { reg.update(); } catch (e) {} }).catch(function () {});
         });
       }
     </script>
@@ -34,7 +34,7 @@
   </head>
   <body>
     <div id="root"></div>
-    <script defer src="./assets/live-balance-graph.js?v=20261226-contrast1"></script>
+    <script defer src="./assets/live-balance-graph.js?v=20261226-index1"></script>
     <script>
       (function () {
         // Open at the top. The floor-radar auto-open calls scrollIntoView and was jumping the page down.
@@ -201,6 +201,64 @@
         }
         if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
         else start();
+      })();
+    </script>
+    <style id="idx-portfolio-style">
+      /* Compact paper index portfolio box, appended after the last existing box. */
+      #idx-portfolio { box-sizing: border-box; margin: 10px 0 0; padding: 8px 12px; border: 1px solid rgba(0,255,65,0.55); border-radius: 9px; background: #071109; color: #eafff1; font: 700 13px/1.45 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+      #idx-portfolio .ip-row { display: flex; justify-content: space-between; gap: 10px; white-space: nowrap; }
+      #idx-portfolio .ip-title { color: #00ff41; letter-spacing: 0.1em; text-transform: uppercase; font-size: 12px; }
+      #idx-portfolio .ip-total { font-size: 15px; font-weight: 800; color: #ffffff; }
+      #idx-portfolio .ip-sym { color: #7fdcff; }
+      #idx-portfolio .ip-up { color: #39ff14; }
+      #idx-portfolio .ip-down { color: #ff8a9a; }
+      #idx-portfolio .ip-flat { color: #eafff1; }
+    </style>
+    <script id="idx-portfolio-script">
+      (function () {
+        var FALLBACK = { equity: 25000, pnl: 0, pnl_pct: 0, positions: { VOO: { market_value: 12500, pnl: 0 }, VTI: { market_value: 12500, pnl: 0 } } };
+        var data = FALLBACK;
+        function money(n) { return "$" + Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+        function signed(n) { return (n > 0 ? "+" : n < 0 ? "-" : "") + money(n); }
+        function cls(n) { return n > 0 ? "ip-up" : n < 0 ? "ip-down" : "ip-flat"; }
+        function pct(n) { return (n > 0 ? "+" : n < 0 ? "-" : "") + Math.abs(n).toFixed(2) + "%"; }
+        function row(label, labelCls, value, right, rightCls) {
+          return '<div class="ip-row"><span class="' + labelCls + '">' + label + '</span><span>' + value + (right !== null ? ' <span class="' + rightCls + '">' + right + '</span>' : '') + '</span></div>';
+        }
+        function render(box) {
+          var d = data, pos = d.positions || {};
+          var html = row("Index Buy &amp; Hold · Paper", "ip-title", "", null, "");
+          html += row("Total", "ip-total", '<span class="ip-total">' + money(d.equity) + '</span>', signed(d.pnl) + " · " + pct(d.pnl_pct), cls(d.pnl));
+          ["VOO", "VTI"].forEach(function (s) {
+            var p = pos[s] || { market_value: 0, pnl: 0 };
+            html += row(s, "ip-sym", money(p.market_value), signed(p.pnl), cls(p.pnl));
+          });
+          if (box.innerHTML !== html) box.innerHTML = html;
+        }
+        function place() {
+          var snap = document.querySelector('.td-wrap > [data-drop="snapshot"]');
+          if (!snap) return;
+          var box = document.getElementById("idx-portfolio");
+          if (!box) {
+            box = document.createElement("div");
+            box.id = "idx-portfolio";
+            render(box);
+          }
+          if (snap.nextElementSibling !== box) snap.insertAdjacentElement("afterend", box);
+        }
+        function load() {
+          fetch("./assets/index-portfolio.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+            if (j && typeof j.equity === "number") { data = j; var b = document.getElementById("idx-portfolio"); if (b) render(b); }
+          }).catch(function () {});
+        }
+        var queued = false;
+        function schedule() { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; place(); }); }
+        function start() {
+          place(); load();
+          new MutationObserver(schedule).observe(document.getElementById("root") || document.body, { childList: true, subtree: true });
+          setInterval(load, 60000);
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
       })();
     </script>
   </body>
