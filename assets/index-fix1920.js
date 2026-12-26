@@ -12519,7 +12519,7 @@ function J9(l, a, d, m) {
     l.moveTo(N, P - R),
     l.lineTo(N, P + R),
     l.stroke());
-  const U = a * 1.8;
+  const U = typeof globalThis.__radarSweepAngle === "number" ? globalThis.__radarSweepAngle : -Math.PI / 2;
   (l.save(), l.beginPath(), l.arc(N, P, R, 0, Math.PI * 2), l.clip());
   for (let z = 0; z < 14; z++) {
     const ae = U - z * 0.045;
@@ -12555,8 +12555,8 @@ function J9(l, a, d, m) {
       (l.font = "bold 8px " + V),
       (l.textBaseline = "middle"));
     const me = l.measureText(z.tag).width,
-      Ne = Math.max(2, Math.min(ze - me - 4, ae.x - me / 2)),
-      Me = Math.sin(z.angle) < -0.2 ? ae.y - 10 : ae.y + 10;
+      Ne = z._lx != null ? z._lx : Math.max(2, Math.min(ze - me - 4, ae.x - me / 2)),
+      Me = z._ly != null ? z._ly : Math.sin(z.angle) < -0.2 ? ae.y - 10 : ae.y + 10;
     (A(l, Ne - 2, Me - 5, me + 4, 10, "rgba(3,6,26,0.85)"),
       (l.textAlign = "left"),
       (l.fillStyle = he ? "#ffffff" : z.color),
@@ -18755,7 +18755,7 @@ function j5({ sel: l, onSel: a, onClose: d }) {
           c.moveTo(F, le - z),
           c.lineTo(F, le + z),
           c.stroke());
-        const ae = ((N - b) / 1e3) * 1.8;
+        const ae = typeof globalThis.__radarSweepAngle === "number" ? globalThis.__radarSweepAngle : -Math.PI / 2;
         (c.save(), c.beginPath(), c.arc(F, le, z, 0, Math.PI * 2), c.clip());
         for (let M = 0; M < 18; M++) {
           const pe = ae - M * 0.04;
@@ -18836,6 +18836,7 @@ function j5({ sel: l, onSel: a, onClose: d }) {
                     type: "button",
                     className: "td-radar-blip" + (l === h.id ? " on" : ""),
                     style: { left: S + "%", top: b + "%", color: h.color },
+                    title: h.liveTip || h.title,
                     onClick: () => a(l === h.id ? null : h.id),
                     children: h.tag,
                   },
@@ -24057,4 +24058,273 @@ _9.createRoot(document.getElementById("root")).render(
     setInterval(render, 1500);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+
+/* Floor Radar live telemetry (BSP radar fix). Reads the live desk feed directly in the main bundle.
+   Paper only. Shows only values present in the feed; no invented data. */
+(function () {
+  if (typeof window === "undefined" || window.__floorRadarLive) return;
+  window.__floorRadarLive = true;
+  var FEED = "https://api.github.com/gists/4f9dc9ac03d3859eef9281fc57c7abb7";
+  var STALE_MS = 10 * 60 * 1000;
+  var feed = null, fetchedAt = 0, fetchFailed = false;
+  var GREEN = "#39ff88", RED = "#ff3b6b", AMBER = "#ffb020", CYAN = "#22f0ff", DIM = "#8b95c9";
+
+  function num(x) { var n = Number(x); return isFinite(n) ? n : null; }
+  function usd(x) {
+    var n = num(x); if (n === null) return "n/a";
+    var a = Math.abs(n);
+    var s = a >= 1000 ? a.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : a.toFixed(2);
+    return (n < 0 ? "-$" : n > 0 ? "+$" : "$") + s;
+  }
+  function px(x) {
+    var n = num(x); if (n === null) return "n/a";
+    if (n >= 1000) return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    if (n >= 1) return "$" + n.toFixed(2);
+    return "$" + Number(n.toPrecision(4)).toString();
+  }
+  function sym(pair) { return String(pair || "").split(/[-\/]/)[0].toUpperCase(); }
+  function botState(b) {
+    var d = String(b.doing || "");
+    if (/^HALTED/i.test(d)) return "idle (halted)";
+    if ((b.open_positions_count || 0) > 0 || /RESTING|HOLDING/i.test(d)) return "active";
+    if (/^SUPPORT/i.test(d)) return "active (support)";
+    return "idle";
+  }
+  function updatedMs() {
+    if (!feed) return null;
+    var t = Date.parse(feed.updated_at_iso || "");
+    return isFinite(t) ? t : null;
+  }
+  function isStale() {
+    var t = updatedMs();
+    if (fetchFailed && !feed) return true;
+    if (t === null) return true;
+    return Date.now() - t > STALE_MS || (fetchFailed && Date.now() - fetchedAt > STALE_MS);
+  }
+  function updateLabel() {
+    if (!feed) return fetchFailed ? "Feed unavailable" : "Loading feed";
+    return "Updated " + (feed.updated_at_pt || feed.desk_tick_at_pt || "n/a") + " · tick #" + (feed.desk_tick != null ? feed.desk_tick : "n/a") + (isStale() ? " · STALE" : " · live");
+  }
+
+  function deskPositions() {
+    var out = [];
+    (feed.bots || []).forEach(function (b) {
+      (b.positions || []).forEach(function (p) {
+        out.push({ bot: b.name, botObj: b, pair: p.pair, side: p.side, size: p.notional != null ? "$" + Number(p.notional).toLocaleString("en-US") : null, entry: p.entry, mark: p.mark, stop: p.stop, tp: p.tp, pnl: p.pnl });
+      });
+    });
+    var sp = (((feed.bullpen || {}).spot_desk) || {}).positions || [];
+    sp.forEach(function (p) {
+      out.push({ bot: "Spot desk", botObj: null, pair: p.pair, side: "LONG", size: p.qty != null ? Number(p.qty).toPrecision(4) + " " + sym(p.pair) : null, entry: p.entry, mark: p.mark, stop: p.stop, tp: p.tp, pnl: p.unreal });
+    });
+    return out;
+  }
+
+  function buildMarkers() {
+    var markers = [];
+    var opens = deskPositions();
+    var radar = ((feed.bullpen || {}).radar) || [];
+    var bots = feed.bots || [];
+    var coins = ((feed.bullpen || {}).coins) || [];
+    var bySym = {};
+    opens.forEach(function (o) { var s = sym(o.pair); (bySym[s] = bySym[s] || []).push(o); });
+    function signalFor(s) {
+      for (var i = 0; i < radar.length; i++) if (radar[i].tag === s && radar[i].by === "Market Intel & Signals") return radar[i];
+      return null;
+    }
+    function botsFor(s) {
+      var c = coins.filter(function (x) { return x.sym === s; })[0];
+      var names = c ? String(c.agents || "").split(",").map(function (x) { return x.trim(); }) : [];
+      var list = bots.filter(function (b) { return names.indexOf(b.name) >= 0 || (b.assigned_pairs || []).some(function (p) { return sym(p) === s; }); });
+      (bySym[s] || []).forEach(function (o) { if (o.botObj && list.indexOf(o.botObj) < 0) list.push(o.botObj); });
+      return list;
+    }
+    function statusRows(s, pos) {
+      var rel = botsFor(s);
+      var st;
+      if (pos.length) st = "active · " + pos.length + " open position" + (pos.length === 1 ? "" : "s");
+      else if (!rel.length) st = "no assigned bot in feed";
+      else st = rel.map(function (b) { return b.name + ": " + botState(b); }).join("; ");
+      return st;
+    }
+    // 1) Coins with actual open desk positions
+    Object.keys(bySym).forEach(function (s) {
+      var pos = bySym[s];
+      var pnl = pos.reduce(function (a, o) { return a + (num(o.pnl) || 0); }, 0);
+      var sig = signalFor(s);
+      var rows = [
+        ["Status", "active"],
+        ["Open positions", String(pos.length) + " (desk total " + opens.length + " open)"],
+        ["P&L", usd(pnl) + " unrealized"]
+      ];
+      pos.forEach(function (o, i) {
+        rows.push(["Position " + (i + 1), o.bot + " · " + String(o.side || "").toUpperCase() + " " + (o.size || "") + " @ " + px(o.entry) + " · mark " + px(o.mark) + " · " + usd(o.pnl) + " · stop " + px(o.stop) + " · TP " + px(o.tp)]);
+      });
+      rows.push(["Last signal", sig ? sig.title + (sig.at ? " (" + sig.at + ")" : "") : (pos[0].botObj && pos[0].botObj.doing) || "n/a"]);
+      rows.push(["Feed", updateLabel()]);
+      markers.push({ id: "live-pos-" + s, tag: s, title: s + ": " + pos.length + " open paper position" + (pos.length === 1 ? "" : "s") + " · " + usd(pnl), cat: "Open Position", color: pnl < 0 ? RED : GREEN, ring: 0, by: pos.map(function (o) { return o.bot; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).join(", "), at: feed.updated_at_pt || "", rows: rows, liveTip: s + " · active · " + pos.length + " open · P&L " + usd(pnl) });
+    });
+    // 2) Risk status
+    var risk = feed.risk || {};
+    var rb = bots.filter(function (b) { return b.id === "risk-liquidation-manager"; })[0];
+    markers.push({ id: "live-risk", tag: "RISK", title: "Risk: " + (risk.status || "n/a") + " · peak drawdown " + (num(risk.peak_dd_pct) !== null ? Number(risk.peak_dd_pct).toFixed(2) + "%" : "n/a"), cat: "Desk Status", color: String(risk.status).toUpperCase() === "GREEN" && !risk.circuit_breaker_triggered ? GREEN : AMBER, ring: 0, by: "Risk & Liquidation Manager", at: feed.updated_at_pt || "",
+      rows: [["Status", rb ? botState(rb) : "n/a"], ["Risk", String(risk.status || "n/a") + " · audit " + String(risk.audit_status || "n/a")], ["Circuit breaker", risk.circuit_breaker_triggered ? "triggered" : "not triggered"], ["Daily drawdown", num(risk.daily_dd_pct) !== null ? Number(risk.daily_dd_pct).toFixed(2) + "%" : "n/a"], ["Peak drawdown", num(risk.peak_dd_pct) !== null ? Number(risk.peak_dd_pct).toFixed(2) + "%" : "n/a"], ["Open positions", String(opens.length) + " on desk"], ["Last signal", rb ? rb.doing : "n/a"], ["Feed", updateLabel()]] });
+    markers[markers.length - 1].liveTip = "RISK · " + (rb ? botState(rb) : "") + " · " + (risk.status || "");
+    // 3) Signal coins from Market Intel, skipping coins already shown as open positions
+    radar.forEach(function (r) {
+      if (r.by !== "Market Intel & Signals") return;
+      var s = r.tag;
+      if (bySym[s] || markers.some(function (m) { return m.tag === s; })) return;
+      var rel = botsFor(s);
+      var pnl = rel.reduce(function (a, b) { return a + (num(b.pnl) || 0); }, 0);
+      var openN = rel.reduce(function (a, b) { return a + (b.open_positions_count || 0); }, 0);
+      var st = statusRows(s, []);
+      var active = rel.some(function (b) { return botState(b).indexOf("active") === 0; });
+      var rows = [["Status", st], ["Open positions", String(openN)], ["P&L", rel.length ? usd(pnl) + " (" + rel.map(function (b) { return b.name; }).join(", ") + ")" : "n/a"], ["Last signal", r.title + (r.at ? " (" + r.at + ")" : "")]];
+      rel.forEach(function (b) { rows.push([b.name, b.doing || "n/a"]); });
+      (r.rows || []).forEach(function (x) { rows.push(x); });
+      rows.push(["Feed", updateLabel()]);
+      markers.push({ id: "live-sig-" + s, tag: s, title: r.title, cat: r.cat || "Watch", color: r.cat === "Setup" ? GREEN : r.cat === "Risk Flag" ? RED : CYAN, ring: active ? 1 : 2, by: r.by, at: r.at || "", rows: rows, liveTip: s + " · " + (rel.length ? (active ? "active" : "idle") : "no bot") + " · " + openN + " open · " + r.title });
+    });
+    return markers;
+  }
+
+  function placeLabels(list) {
+    var cx = 156, cy = 362, R = 92;
+    var placed = [];
+    list.forEach(function (m) {
+      var a = m.ring === 0 ? 0.24 : m.ring === 1 ? 0.56 : 0.86;
+      var bx = cx + Math.cos(m.angle) * R * a, by = cy + Math.sin(m.angle) * R * a;
+      var w = String(m.tag).length * 5.2 + 4;
+      var cands = [];
+      [-11, 11, -21, 21, -31, 31].forEach(function (dy) { [0, -10, 10, -20, 20].forEach(function (dx) { cands.push([dx, dy]); }); });
+      var best = null;
+      for (var i = 0; i < cands.length && !best; i++) {
+        var lx = bx + cands[i][0] - w / 2, ly = by + cands[i][1];
+        lx = Math.max(cx - R - 22, Math.min(cx + R + 22 - w, lx));
+        var rect = { x1: lx - 2, y1: ly - 5, x2: lx + w + 2, y2: ly + 5 };
+        var hit = placed.some(function (p) { return !(rect.x2 < p.x1 || rect.x1 > p.x2 || rect.y2 < p.y1 || rect.y1 > p.y2); });
+        // avoid covering other blips
+        if (!hit) hit = list.some(function (o) { if (o === m) return false; var oa = o.ring === 0 ? 0.24 : o.ring === 1 ? 0.56 : 0.86; var ox = cx + Math.cos(o.angle) * R * oa, oy = cy + Math.sin(o.angle) * R * oa; return ox > rect.x1 - 4 && ox < rect.x2 + 4 && oy > rect.y1 - 4 && oy < rect.y2 + 4; });
+        if (!hit) best = { lx: lx, ly: ly, rect: rect };
+      }
+      if (!best) { var lx2 = Math.max(cx - R - 22, Math.min(cx + R + 22 - w, bx - w / 2)); best = { lx: lx2, ly: by + 11, rect: { x1: lx2 - 2, y1: by + 6, x2: lx2 + w + 2, y2: by + 16 } }; }
+      m._lx = best.lx; m._ly = best.ly; placed.push(best.rect);
+    });
+  }
+
+  function spread(list) {
+    // Evenly space markers on each ring, starting offset per ring, from telemetry ordering.
+    var rings = { 0: [], 1: [], 2: [] };
+    list.forEach(function (m) { (rings[m.ring] || rings[2]).push(m); });
+    [0, 1, 2].forEach(function (r) {
+      var arr = rings[r], n = arr.length;
+      arr.forEach(function (m, i) { m.angle = -Math.PI / 2 + r * 0.7 + (i * 2 * Math.PI) / Math.max(1, n) + (n === 1 ? 0 : 0); });
+    });
+    placeLabels(list);
+  }
+
+  function apply() {
+    var S0 = window.__bullpenRadar;
+    if (!feed || !S0 || !Array.isArray(S0)) return;
+    var markers = buildMarkers();
+    if (!markers.length) return;
+    spread(markers);
+    S0.length = 0;
+    markers.forEach(function (m) { S0.push(m); });
+    window.__bullpenRadarRows = markers[0].rows;
+    var tick = num(feed.desk_tick) || 0;
+    window.__radarSweepAngle = ((tick % 60) / 60) * Math.PI * 2 - Math.PI / 2;
+    window.__radarLiveStatus = updateLabel();
+    syncDom(markers);
+  }
+
+  function clampPct(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function syncDom(markers) {
+    var blips = document.querySelectorAll(".td-radar-blip");
+    if (blips.length) {
+      var scope = blips[0].parentElement;
+      var rects = [];
+      var W = scope.clientWidth || 186, H = scope.clientHeight || 186;
+      var rings = [22, 34, 44];
+      blips.forEach(function (el, i) {
+        var m = markers[i];
+        if (!m) { el.style.display = "none"; return; }
+        el.style.display = "";
+        if (el.textContent !== m.tag) el.textContent = m.tag;
+        el.style.color = m.color;
+        el.title = m.liveTip || m.title;
+        el.setAttribute("data-live-id", m.id);
+        var c = rings[m.ring] != null ? rings[m.ring] : 44;
+        var x = 50 + Math.cos(m.angle) * c, y = 50 + Math.sin(m.angle) * c;
+        var bw = el.offsetWidth || 30, bh = el.offsetHeight || 16;
+        var pxX = (x / 100) * W, pxY = (y / 100) * H;
+        // push overlapping labels apart vertically
+        for (var k = 0; k < 12; k++) {
+          var r = { x1: pxX - bw / 2, y1: pxY - bh / 2, x2: pxX + bw / 2, y2: pxY + bh / 2 };
+          var hit = rects.filter(function (p) { return !(r.x2 + 2 < p.x1 || r.x1 - 2 > p.x2 || r.y2 + 2 < p.y1 || r.y1 - 2 > p.y2); })[0];
+          if (!hit) break;
+          pxY = pxY <= hit.y1 + (hit.y2 - hit.y1) / 2 ? hit.y1 - bh / 2 - 3 : hit.y2 + bh / 2 + 3;
+        }
+        pxX = clampPct(pxX, bw / 2 + 2, W - bw / 2 - 2);
+        pxY = clampPct(pxY, bh / 2 + 2, H - bh / 2 - 2);
+        rects.push({ x1: pxX - bw / 2, y1: pxY - bh / 2, x2: pxX + bw / 2, y2: pxY + bh / 2 });
+        el.style.left = ((pxX / W) * 100).toFixed(2) + "%";
+        el.style.top = ((pxY / H) * 100).toFixed(2) + "%";
+      });
+      // status line under scope
+      var stage = scope.parentElement;
+      if (stage) {
+        var line = stage.parentElement && stage.parentElement.querySelector(".td-radar-live-status");
+        if (!line && stage.parentElement) {
+          line = document.createElement("div");
+          line.className = "td-radar-live-status";
+          line.style.cssText = "font:700 11px 'JetBrains Mono',monospace;margin-top:6px;letter-spacing:.4px;";
+          stage.parentElement.insertBefore(line, stage.nextSibling);
+        }
+        if (line) {
+          var txt = "Floor Radar · " + markers.length + " live markers · " + updateLabel();
+          if (line.textContent !== txt) line.textContent = txt;
+          line.style.color = isStale() ? AMBER : GREEN;
+        }
+      }
+    }
+  }
+
+  function pull() {
+    fetch(FEED + "?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (g) {
+      var f = g && g.files && g.files["live-desk-state.json"];
+      if (!f) { fetchFailed = true; return; }
+      if (f.content && !f.truncated) { feed = JSON.parse(f.content); fetchedAt = Date.now(); fetchFailed = false; apply(); return; }
+      return fetch(f.raw_url, { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) { feed = j; fetchedAt = Date.now(); fetchFailed = false; apply(); });
+    }).catch(function () { fetchFailed = true; });
+  }
+
+  // Canvas caption: show last update + stale state instead of static caption.
+  try {
+    var proto = CanvasRenderingContext2D.prototype;
+    var origFill = proto.fillText;
+    proto.fillText = function (text) {
+      if (typeof text === "string" && window.__radarLiveStatus) {
+        if (/^FLOOR RADAR · \d+ REAL SIGNALS$/.test(text)) { arguments[0] = "FLOOR RADAR · LIVE BOT TELEMETRY"; }
+        else if (text === "TAP RADAR OR A BLIP") { arguments[0] = window.__radarLiveStatus; }
+      }
+      return origFill.apply(this, arguments);
+    };
+  } catch (e) {}
+
+  var css = document.createElement("style");
+  css.id = "floor-radar-live-css";
+  css.textContent = ".td-radar-scope .td-radar-blip{font-size:10px;padding:2px 5px;} .td-radar-blip{max-width:46%;overflow:hidden;text-overflow:ellipsis;} .td-bullwolf-header img{min-height:0 !important;object-fit:contain !important;height:auto !important;} html,body{overflow-x:hidden;max-width:100%;}";
+  document.head.appendChild(css);
+
+  function keepLeft() {
+    if (window.scrollX > 0 && !window.__userScrolledX) window.scrollTo(0, window.scrollY);
+  }
+  window.addEventListener("scroll", function () { if (window.scrollX > 0) keepLeft(); }, { passive: true });
+
+  pull();
+  setInterval(pull, 60000);
+  setInterval(function () { try { apply(); keepLeft(); } catch (e) {} }, 300);
 })();

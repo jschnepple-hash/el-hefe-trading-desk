@@ -606,6 +606,7 @@
   function syncRadar() {
     var R = window.__bullpenRadar, items = data && data.radar;
     if (!R || !items || !items.length) return;
+    if (window.__floorRadarLive) return; // main bundle owns the Floor Radar (live bot telemetry)
     items.forEach(function (it, i) {
       var s = R[i];
       if (!s) return;
