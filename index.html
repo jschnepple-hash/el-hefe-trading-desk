@@ -16,15 +16,16 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
-    <link rel="manifest" href="./manifest.json?v=20261220-1920" />
+    <link rel="manifest" href="./manifest.json?v=20261226-profit" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="icon" type="image/png" href="./icon-192.png" />
     <script type="module" crossorigin src="./assets/index-fix1920.js?v=20261220-1920"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-wL3CCRZb.css?v=20261220-1920">
+    <link rel="stylesheet" href="./assets/command-center.css?v=20261226-profit">
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {
-          navigator.serviceWorker.register('./sw.js?v=20261220-1920', { updateViaCache: 'none' }).then(function (reg) { try { reg.update(); } catch (e) {} }).catch(function () {});
+          navigator.serviceWorker.register('./sw.js?v=20261226-profit', { updateViaCache: 'none' }).then(function (reg) { try { reg.update(); } catch (e) {} }).catch(function () {});
         });
       }
     </script>
@@ -33,7 +34,75 @@
     </style>
   </head>
   <body>
+    <section id="cc-profit" aria-label="Paper desk net profit and loss">
+      <div class="cc-card">
+        <div class="cc-kicker">$50,000 paper desk · net profit / loss</div>
+        <h1 class="cc-title">How much are we making?</h1>
+        <div id="cc-profit-total" class="cc-hero">Loading live P&amp;L…</div>
+        <div id="cc-profit-pct" class="cc-hero-pct"></div>
+        <div id="cc-profit-when" class="cc-when">Waiting for the live desk feed. Times in Pacific Time.</div>
+        <div class="cc-grid">
+          <div class="cc-tile" id="cc-tile-equity"><div class="k">Paper equity</div><div class="v">…</div><div class="s">$50,000 desk only</div></div>
+          <div class="cc-tile" id="cc-tile-realized"><div class="k">Realized P&amp;L</div><div class="v">…</div><div class="s">From live bot records</div></div>
+          <div class="cc-tile" id="cc-tile-unreal"><div class="k">Unrealized P&amp;L</div><div class="v">…</div><div class="s">From live bot records</div></div>
+          <div class="cc-tile" id="cc-tile-fees"><div class="k">Fees</div><div class="v">…</div><div class="s">From live bot records</div></div>
+        </div>
+        <div class="cc-grid cc-grid-2">
+          <div class="cc-tile" id="cc-tile-spot"><div class="k">Spot bot P&amp;L</div><div class="v">…</div><div class="s">Spot venues on the live feed</div></div>
+          <div class="cc-tile" id="cc-tile-fut"><div class="k">Futures bot P&amp;L</div><div class="v">…</div><div class="s">Perp / futures venues on the live feed</div></div>
+        </div>
+        <div id="cc-profit-recon" class="cc-note"></div>
+        <div class="cc-chart" id="cc-pnl-chart" aria-label="Profit history chart">
+          <svg id="cc-pnl-svg" viewBox="0 0 640 180" preserveAspectRatio="none"></svg>
+          <div class="cc-msg" id="cc-pnl-msg">Loading profit history from recorded desk snapshots…</div>
+        </div>
+        <div id="cc-pnl-chart-cap" class="cc-sub">Profit history uses recorded combined_pnl. This is profit and loss, not open-position value.</div>
+        <div class="cc-kicker" style="margin-top:14px;">P&amp;L by bot · $50,000 desk</div>
+        <div id="cc-bot-pnl" class="cc-list"></div>
+      </div>
+    </section>
+
+    <section id="cc-positions" aria-label="Open positions live profit and loss">
+      <div class="cc-card">
+        <div class="cc-kicker">Open positions · live profit or loss</div>
+        <h2 class="cc-title">What each open position is making</h2>
+        <div id="cc-pos-total" class="cc-hero">…</div>
+        <div id="cc-pos-total-pct" class="cc-hero-pct"></div>
+        <div class="cc-note">Total unrealized profit or loss across all open positions. Green is profit. Red is loss.</div>
+        <div id="cc-pos-when" class="cc-when"></div>
+        <div id="cc-pos-list" class="cc-list"></div>
+      </div>
+    </section>
+
+    <section id="cc-opv-slot" aria-label="Open positions market value chart">
+      <div class="cc-label-banner">OPEN POSITIONS VALUE CHART — market value of open positions, not profit. Net profit / loss is at the top of this page.</div>
+    </section>
+
+    <section id="cc-center" aria-label="Desk command center">
+      <div class="cc-card">
+        <div class="cc-kicker">Command center · $50,000 paper desk</div>
+        <h2 class="cc-title">Status, agents, signals, and risk</h2>
+        <div class="cc-grid">
+          <div class="cc-tile" id="cc-st-mode"><div class="k">Mode</div><div class="v">…</div><div class="s">Paper only</div></div>
+          <div class="cc-tile" id="cc-st-bots"><div class="k">Agent health</div><div class="v">…</div><div class="s">Active bots</div></div>
+          <div class="cc-tile" id="cc-st-risk"><div class="k">Risk</div><div class="v">…</div><div class="s">Desk risk block</div></div>
+          <div class="cc-tile" id="cc-st-feed"><div class="k">Feed time PT</div><div class="v">…</div><div class="s">Live desk tick</div></div>
+        </div>
+        <div class="cc-kicker" style="margin-top:14px;">Agent health</div>
+        <div id="cc-agent-health" class="cc-list"></div>
+        <div class="cc-kicker" style="margin-top:14px;">Recent signals</div>
+        <div id="cc-signals" class="cc-list"></div>
+        <div class="cc-kicker" style="margin-top:14px;">Risk alerts</div>
+        <div id="cc-risk" class="cc-list"></div>
+      </div>
+    </section>
+
+    <section id="cc-gbt" aria-label="grok-bot-trader 100000 dollar desk">
+      <div id="cc-gbt-body"></div>
+    </section>
+
     <div id="root"></div>
     <script defer src="./assets/live-balance-graph.js?v=20261223-0155"></script>
+    <script defer src="./assets/command-center.js?v=20261226-profit"></script>
   </body>
 </html>
