@@ -16,15 +16,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
-    <link rel="manifest" href="./manifest.json?v=20261226-index1" />
+    <link rel="manifest" href="./manifest.json?v=20261226-crypto1" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="icon" type="image/png" href="./icon-192.png" />
-    <script type="module" crossorigin src="./assets/index-fix1920.js?v=20261226-index1"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-wL3CCRZb.css?v=20261226-index1">
+    <script type="module" crossorigin src="./assets/index-fix1920.js?v=20261226-crypto1"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-wL3CCRZb.css?v=20261226-crypto1">
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {
-          navigator.serviceWorker.register('./sw.js?v=20261226-index1', { updateViaCache: 'none' }).then(function (reg) { try { reg.update(); } catch (e) {} }).catch(function () {});
+          navigator.serviceWorker.register('./sw.js?v=20261226-crypto1', { updateViaCache: 'none' }).then(function (reg) { try { reg.update(); } catch (e) {} }).catch(function () {});
         });
       }
     </script>
@@ -34,7 +34,7 @@
   </head>
   <body>
     <div id="root"></div>
-    <script defer src="./assets/live-balance-graph.js?v=20261226-index1"></script>
+    <script defer src="./assets/live-balance-graph.js?v=20261226-crypto1"></script>
     <script>
       (function () {
         // Open at the top. The floor-radar auto-open calls scrollIntoView and was jumping the page down.
@@ -216,24 +216,29 @@
     </style>
     <script id="idx-portfolio-script">
       (function () {
-        var FALLBACK = { equity: 25000, pnl: 0, pnl_pct: 0, positions: { VOO: { market_value: 12500, pnl: 0 }, VTI: { market_value: 12500, pnl: 0 } } };
-        var data = FALLBACK;
+        var data = null;
         function money(n) { return "$" + Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
         function signed(n) { return (n > 0 ? "+" : n < 0 ? "-" : "") + money(n); }
         function cls(n) { return n > 0 ? "ip-up" : n < 0 ? "ip-down" : "ip-flat"; }
         function pct(n) { return (n > 0 ? "+" : n < 0 ? "-" : "") + Math.abs(n).toFixed(2) + "%"; }
-        function row(label, labelCls, value, right, rightCls) {
-          return '<div class="ip-row"><span class="' + labelCls + '">' + label + '</span><span>' + value + (right !== null ? ' <span class="' + rightCls + '">' + right + '</span>' : '') + '</span></div>';
-        }
+        function row(left, right) { return '<div class="ip-row"><span>' + left + '</span><span>' + right + '</span></div>'; }
         function render(box) {
-          var d = data, pos = d.positions || {};
-          var html = row("Index Buy &amp; Hold · Paper", "ip-title", "", null, "");
-          html += row("Total", "ip-total", '<span class="ip-total">' + money(d.equity) + '</span>', signed(d.pnl) + " · " + pct(d.pnl_pct), cls(d.pnl));
-          ["VOO", "VTI"].forEach(function (s) {
-            var p = pos[s] || { market_value: 0, pnl: 0 };
-            html += row(s, "ip-sym", money(p.market_value), signed(p.pnl), cls(p.pnl));
-          });
-          if (box.innerHTML !== html) box.innerHTML = html;
+          var d = data;
+          var html;
+          if (!d || d.kind !== "crypto-income") {
+            html = row('<span class="ip-title">Crypto Income · Paper</span>', '');
+          } else {
+            var opts = d.options || [], basis = d.basis || [];
+            var cc = opts.filter(function (o) { return o.type === "CC"; }).length;
+            var csp = opts.filter(function (o) { return o.type === "CSP"; }).length;
+            var open = basis.filter(function (b) { return b.status === "open"; }).length;
+            var held = basis.length - open;
+            html = row('<span class="ip-title">Crypto Income · Paper</span>', '<span class="ip-title">Start ' + money(d.starting_capital) + '</span>');
+            html += row('<span class="ip-pnl ' + cls(d.pnl) + '" style="font-size:18px;font-weight:800">P/L ' + signed(d.pnl) + ' · ' + pct(d.pnl_pct) + '</span>', '<span class="ip-total">' + money(d.equity) + '</span>');
+            html += row('<span class="ip-sym">Options ' + cc + ' CC · ' + csp + ' CSP</span>', 'Premium ' + money(d.premium_collected));
+            html += row('<span class="ip-sym">Basis ' + open + ' open' + (held ? ' · ' + held + ' cash' : '') + '</span>', 'Funding ' + signed(d.funding_collected || 0));
+          }
+          if (box.getAttribute("data-html") !== html) { var keep = box.querySelector(".td-secnum"); box.innerHTML = html; if (keep) box.insertBefore(keep, box.firstChild); box.setAttribute("data-html", html); }
         }
         function place() {
           var snap = document.querySelector('.td-wrap > [data-drop="snapshot"]');
@@ -242,6 +247,12 @@
           if (!box) {
             box = document.createElement("div");
             box.id = "idx-portfolio";
+            box.style.position = "relative";
+            var badge = document.createElement("span");
+            badge.className = "td-secnum";
+            badge.setAttribute("aria-hidden", "true");
+            badge.textContent = "#20";
+            box.appendChild(badge);
             render(box);
           }
           if (snap.nextElementSibling !== box) snap.insertAdjacentElement("afterend", box);
