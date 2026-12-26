@@ -677,7 +677,21 @@
     renderAll();
   }
 
+  function keepProfitInViewOnLoad() {
+    var userMoved = false;
+    function mark() { userMoved = true; }
+    ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (ev) {
+      window.addEventListener(ev, mark, { passive: true, once: true });
+    });
+    var until = Date.now() + 8000;
+    var t = setInterval(function () {
+      if (userMoved || Date.now() > until) { clearInterval(t); return; }
+      if (window.scrollY > 40) window.scrollTo(0, 0);
+    }, 250);
+  }
+
   function start() {
+    keepProfitInViewOnLoad();
     renderAll();
     refresh();
     loadPnlHistory().then(renderProfit).catch(function () { renderProfit(); });
