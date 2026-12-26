@@ -524,10 +524,10 @@
       if (shown == null || baseEq == null) return basePnl;
       return basePnl + (shown - baseEq);
     }
-    var book = Math.round(Number(eq.all26_book_pnl) * 100) / 100;
-    var spot = Math.round(Number(eq.spot_desk_pnl) * 100) / 100;
-    var fut = Math.round(Number(eq.futures_desk_pnl) * 100) / 100;
-    var mi = Math.round(Number(eq.market_intel_pnl) * 100) / 100;
+    var book = Math.round(adj('26-bot book', Number(eq.all26_book_pnl), Number(eq.all26_book_equity)) * 100) / 100;
+    var spot = Math.round(adj('Spot desk', Number(eq.spot_desk_pnl), Number(eq.spot_equity)) * 100) / 100;
+    var fut = Math.round(adj('Futures desk', Number(eq.futures_desk_pnl), Number(eq.futures_equity)) * 100) / 100;
+    var mi = Math.round(adj('Market Intel', Number(eq.market_intel_pnl), Number(eq.market_intel_equity)) * 100) / 100;
     var vals = { '26-bot book': book, 'Spot desk': spot, 'Futures desk': fut, 'Market Intel': mi };
     Object.keys(vals).forEach(function (k) {
       var el = rows[k].pnl;
@@ -555,6 +555,41 @@
     });
   }
 
+  function syncActivePaperEquity() {
+    var eq = feed && feed.equity;
+    if (!eq || eq.spot_desk_pnl == null) return;
+    var h = document.querySelector('[data-drop="hefe"]');
+    var sum = null;
+    if (h) {
+      var svg = h.querySelector('svg[aria-label="Account balance allocation bars"]');
+      if (svg) {
+        var texts = [...svg.querySelectorAll('text')];
+        var pnls = [];
+        for (var i = 0; i < texts.length; i++) {
+          var nm = texts[i].textContent.trim();
+          if (['26-bot book', 'Spot desk', 'Futures desk', 'Market Intel'].indexOf(nm) >= 0 && texts[i + 2]) {
+            var v = num(texts[i + 2].textContent);
+            if (v != null) pnls.push(v);
+          }
+        }
+        if (pnls.length === 4) sum = Math.round(pnls.reduce(function (a, b) { return a + b; }, 0) * 100) / 100;
+      }
+    }
+    if (sum == null) return;
+    var sumTxt = money2(sum);
+    document.querySelectorAll('.td-stats.top .td-stat').forEach(function (card) {
+      var k = card.querySelector('.k');
+      var sub = card.querySelector('.s');
+      if (!k || !sub || !/ACTIVE PAPER EQUITY/i.test(k.textContent)) return;
+      var t = sub.textContent;
+      var nt = t.replace(/^[\-\u2212+]?\$[\d,]+\.\d\d/, sumTxt);
+      if (feed.desk_tick != null && feed.updated_at_pt) {
+        nt = nt.replace(/Desk tick #\d+ \([^)]*\)/, 'Desk tick #' + feed.desk_tick + ' (' + feed.updated_at_pt + ')');
+      }
+      if (nt !== t) sub.textContent = nt;
+    });
+  }
+
   function syncHefeData() {
     var lab = data && data.lab;
     var h = document.querySelector('[data-drop="hefe"]');
@@ -568,7 +603,7 @@
 
   function apply() {
     if (!data) return;
-    [syncCoins, syncKpis, syncDetails, syncTicker, syncSpotDesk, syncLevSection, syncLab, syncTrades, syncSnapshot, syncPlanText, syncLevCell, syncRadar, syncComms, syncHefeData, syncHefeDesks].forEach(function (fn) {
+    [syncCoins, syncKpis, syncDetails, syncTicker, syncSpotDesk, syncLevSection, syncLab, syncTrades, syncSnapshot, syncPlanText, syncLevCell, syncRadar, syncComms, syncHefeData, syncHefeDesks, syncActivePaperEquity].forEach(function (fn) {
       try { fn(); } catch (e) { /* keep other sections updating */ }
     });
   }
