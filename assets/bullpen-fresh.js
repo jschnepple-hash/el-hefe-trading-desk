@@ -621,6 +621,17 @@
     pull();
     setInterval(pull, 60000);
     setInterval(apply, 250);
+    var queued = false;
+    var obs = new MutationObserver(function () {
+      if (queued || !data) return;
+      queued = true;
+      queueMicrotask(function () {
+        queued = false;
+        try { syncHefeDesks(); } catch (e) {}
+        try { syncActivePaperEquity(); } catch (e) {}
+      });
+    });
+    obs.observe(document.documentElement, { subtree: true, childList: true, characterData: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
