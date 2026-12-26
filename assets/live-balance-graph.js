@@ -85,7 +85,10 @@
     "#lb-open .s{font-size:13px;color:#7dff8f;margin-top:10px;line-height:1.5;}",
     "#lb-open .s b{color:#b9ffd0;}",
     "@media (max-width:420px){#lb-open .v{font-size:44px;} #lb-open{min-height:300px;}}",
-    "@media (max-width:420px){#lb-graph .lb-bal{font-size:34px;} #lb-graph .lb-chart{height:200px;} #lb-graph .lb-tfs button{font-size:12px;padding:8px 0;}}"
+    "@media (max-width:420px){#lb-graph .lb-bal{font-size:34px;} #lb-graph .lb-chart{height:200px;} #lb-graph .lb-tfs button{font-size:12px;padding:8px 0;}}",
+    "#lb-graph.lb-upnl-only .lb-delta,#lb-graph.lb-upnl-only .lb-sub,#lb-graph.lb-upnl-only .lb-chart,#lb-graph.lb-upnl-only .lb-live,#lb-graph.lb-upnl-only .lb-clock,#lb-graph.lb-upnl-only .lb-tfs,#lb-graph.lb-upnl-only .lb-eye{display:none !important;}",
+    "#lb-graph.lb-upnl-only{padding-bottom:18px;}",
+    "#lb-graph.lb-upnl-only .lb-bal.lb-up{color:#00ff66;} #lb-graph.lb-upnl-only .lb-bal.lb-down{color:#ff3b5c;} #lb-graph.lb-upnl-only .lb-bal.lb-flat{color:#eafff1;}"
   ].join("\n");
 
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
@@ -367,12 +370,13 @@
     root = el("div");
     root.id = "lb-graph";
     root.setAttribute("data-balance-graph", "paper-desk");
-    root.setAttribute("aria-label", "Paper Desk open positions value graph");
+    root.setAttribute("aria-label", "Unrealized P&L");
+    root.classList.add("lb-upnl-only");
     var st = el("style"); st.textContent = css; root.appendChild(st);
     ui.pill = el("div", "lb-pill");
     ui.dot = el("span", "lb-live-dot");
     ui.pill.appendChild(ui.dot);
-    ui.pill.appendChild(document.createTextNode("Paper Desk · Open Positions Value"));
+    ui.pill.appendChild(document.createTextNode("Unrealized P&L"));
     root.appendChild(ui.pill);
     var row = el("div", "lb-balrow");
     ui.bal = el("div", "lb-bal", "—");
@@ -462,8 +466,81 @@
     return d;
   }
 
+  function square3Positions(d) {
+    var out = [];
+    (d && d.bots || []).forEach(function (bt) {
+      var primary = Array.isArray(bt.positions) ? bt.positions : [];
+      var secondary = Array.isArray(bt.open_positions) ? bt.open_positions : [];
+      var list = primary.length ? primary : secondary;
+      list.forEach(function (ps) { if (ps && typeof ps === "object") out.push(ps); });
+    });
+    return out;
+  }
+  function square3Notional(ps) {
+    var n = Number(ps.size_usd || ps.notional_usd || ps.notional || 0);
+    if (n > 0) return n;
+    var q = Number(ps.qty || 0);
+    var en = Number(ps.entry || ps.entry_price || 0);
+    var mk = Number(ps.mark || ps.mark_price || 0);
+    if (q > 0 && (en || mk)) return q * (en || mk);
+    return 0;
+  }
+  function square3Pnl(ps, livePx) {
+    var recorded = Number(ps.pnl);
+    var n = square3Notional(ps);
+    var en = Number(ps.entry || ps.entry_price || 0);
+    var mk = Number(ps.mark || ps.mark_price || 0);
+    var px = livePx > 0 ? livePx : mk;
+    var short = /short/i.test(String(ps.side || ""));
+    if (isFinite(recorded) && n > 0 && en > 0 && mk > 0 && px > 0) {
+      var adj = short ? (mk - px) / en * n : (px - mk) / en * n;
+      return recorded + adj;
+    }
+    if (isFinite(recorded)) return recorded;
+    if (n > 0 && en > 0 && px > 0) return short ? n * (en - px) / en : n * (px - en) / en;
+    return null;
+  }
+  function square3Total() {
+    var d = paper.desk || opState.desk;
+    if (!d) return { state: "loading" };
+    var list = square3Positions(d);
+    if (!list.length) return { state: "ok", value: 0 };
+    var total = 0;
+    for (var i = 0; i < list.length; i++) {
+      var ps = list[i];
+      var sym = String(ps.pair || ps.symbol || "").split(/[\/-]/)[0].toUpperCase();
+      var live = (opState.px && opState.px[sym]) || 0;
+      var pnl = square3Pnl(ps, live);
+      if (pnl == null || !isFinite(pnl)) return { state: "unavailable" };
+      total += pnl;
+    }
+    return { state: "ok", value: Math.round(total * 100) / 100 };
+  }
+  function renderSquare3() {
+    if (!root || !ui.bal) return;
+    var r = square3Total();
+    ui.bal.classList.remove("lb-up", "lb-down", "lb-flat");
+    if (r.state === "loading") {
+      ui.bal.textContent = "—";
+      ui.bal.classList.add("lb-flat");
+      root.setAttribute("data-upnl", "");
+      return;
+    }
+    if (r.state !== "ok") {
+      ui.bal.textContent = "Unavailable";
+      ui.bal.classList.add("lb-flat");
+      root.setAttribute("data-upnl", "");
+      return;
+    }
+    var v = r.value;
+    ui.bal.textContent = (v < 0 ? "-$" : "$") + Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    ui.bal.classList.add(v > 0 ? "lb-up" : v < 0 ? "lb-down" : "lb-flat");
+    root.setAttribute("data-upnl", v.toFixed(2));
+  }
+
   function render() {
     if (!root) return;
+    if (root.classList.contains("lb-upnl-only")) { renderSquare3(); return; }
     var tf = state.tf, pts = state.series[tf];
     [].forEach.call(ui.tfs.children, function (b) { b.classList.toggle("on", b.getAttribute("data-tf") === tf); });
     ui.eye.innerHTML = state.hidden ? EYE_OFF : EYE_ON;
@@ -707,6 +784,7 @@
   function usd2(v) { return "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
   function renderOpen() {
     renderB5();
+    renderSquare3();
     if (!opRow) return;
     var d = opState.desk;
     if (!d) { opUi.v.textContent = opState.err ? "Unavailable" : "Syncing live\u2026"; opUi.s1.textContent = opState.err || ""; return; }
