@@ -24328,3 +24328,55 @@ _9.createRoot(document.getElementById("root")).render(
   setInterval(pull, 60000);
   setInterval(function () { try { apply(); keepLeft(); } catch (e) {} }, 300);
 })();
+
+
+/* Compact paper trade journal and stop-protection summary. Paper only. */
+;(function () {
+  if (window.__bspJournalSummary) return;
+  window.__bspJournalSummary = true;
+  var summary = null;
+  function money(n) {
+    var v = Number(n);
+    if (!isFinite(v)) return 'n/a';
+    return (v < 0 ? '-$' : '+$') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function px(n) {
+    var v = Number(n);
+    if (!isFinite(v)) return 'n/a';
+    return '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function render() {
+    var anchor = document.querySelector('[data-drop="trades"]');
+    if (!anchor || !summary) return;
+    var box = document.getElementById('bsp-journal-summary');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'bsp-journal-summary';
+      box.setAttribute('data-bsp', 'journal-stop-summary');
+      box.style.cssText = 'margin:12px 0;padding:10px 12px;border:1px solid rgba(57,255,136,0.45);border-radius:9px;background:#071109;color:#eafff1;font-size:12px;line-height:1.45;';
+      anchor.insertAdjacentElement('beforebegin', box);
+    }
+    var opens = summary.open_positions || [];
+    var lines = opens.map(function (o) {
+      return (o.pair || '') + ' ' + (o.side || '') + ' · stop ' + px(o.stop_price) + (o.stop_pct != null ? ' (' + Number(o.stop_pct).toFixed(1) + '%)' : '');
+    });
+    var kc = summary.kill_controls || {};
+    var html = '<div style="font-weight:800;color:#39ff88;letter-spacing:.03em">PAPER TRADE JOURNAL · STOP PROTECTION</div>' +
+      '<div>Closed ' + summary.closed_trades + ' · wins ' + summary.wins + ' · losses ' + summary.losses + ' · net ' + money(summary.net_pnl_closed_usd) + ' · journal rows ' + summary.journal_rows + '</div>' +
+      '<div>Open in journal ' + summary.open_count + ' · missing stops ' + summary.missing_stop_count + ' · stops moved further away ' + summary.stops_moved_further_away + ' · halt ' + (kc.halted ? 'on' : 'off') + '</div>' +
+      (lines.length ? '<div>' + lines.join('<br>') + '</div>' : '') +
+      '<div style="color:#8b95c9">Journal snapshot ' + (summary.generated_at_pt || '') + ' · paper only. Stops are not moved further away.</div>';
+    if (box.getAttribute('data-sig') !== html) {
+      box.innerHTML = html;
+      box.setAttribute('data-sig', html);
+    }
+  }
+  function pull() {
+    fetch('./assets/paper-trade-journal-summary.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (j) { summary = j; render(); }
+    }).catch(function () {});
+  }
+  pull();
+  setInterval(pull, 60000);
+  setInterval(render, 1000);
+})();

@@ -253,19 +253,26 @@
     var tables = sec.querySelectorAll('table');
     if (tables[0]) {
       var rows = [...tables[0].tBodies[0].rows];
-      var names = ['Base', '1x', '2x', '3x'];
-      rows.forEach(function (r, i) {
-        var t = levTier(names[i]);
-        if (!t || r.cells.length < 7) return;
-        if (i === 0) setText(r.cells[0], 'Base sizing');
-        setText(r.cells[1], money(L.capital, 0));
+      rows.forEach(function (r) {
+        if (r.cells.length < 7) return;
+        var label = r.cells[0].textContent.trim();
+        if (/^Wave 3 Base$/i.test(label) || /^Base sizing$/i.test(label)) {
+          r.remove();
+          return;
+        }
+        var t = levTier(label);
+        if (!t) return;
+        setText(r.cells[1], money(t.start || L.capital, 0));
         setText(r.cells[2], signed(t.net));
-        setText(r.cells[3], (t.ret > 0 ? '+' : '') + Number(t.ret).toFixed(2) + '%');
+        var ret = Number(t.ret);
+        if (!isFinite(ret)) {
+          var start = Number(t.start || L.capital);
+          ret = start ? (Number(t.net) / start) * 100 : NaN;
+        }
+        setText(r.cells[3], isFinite(ret) ? ((ret > 0 ? '+' : '') + ret.toFixed(2) + '%') : '—');
         setText(r.cells[4], Number(t.dd).toFixed(2) + '%');
         var verdict;
-        if (i === 0) verdict = (t.pass ? 'PASS' : 'FAIL') + ' (' + ((t.sleeves_passing || []).length) + '/4 sleeves pass all)';
-        else if (i === 1) verdict = t.pass ? 'SAFE · PASS' : 'FAIL · DD >10%';
-        else if (i === 2) verdict = t.pass ? 'PASS' : 'FAIL · DD >10%';
+        if (label === '1x') verdict = t.pass ? 'SAFE · PASS' : 'FAIL · DD >10%';
         else verdict = t.pass ? 'PASS' : 'FAIL · DD >10%';
         setText(r.cells[6], verdict);
         colorNum(r.cells[2], t.net);
