@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Hedge Fund Department · Paper</title>
+  <meta name="theme-color" content="#03140a" />
+  <link rel="icon" type="image/png" href="../icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: #03140a; color: #d7ffe4; font-family: "JetBrains Mono", ui-monospace, monospace; }
+    body { padding: 10px 10px 28px; }
+    a { color: #7dff9a; }
+    .nav { display: flex; gap: 8px; margin-bottom: 8px; }
+    .nav a { flex: 1; text-align: center; text-decoration: none; border: 1px solid #1f8a3a; border-radius: 10px; padding: 8px 6px; background: #06210f; font-size: 12px; }
+    .nav a.on { background: #0d3a1c; color: #eaffef; box-shadow: 0 0 0 1px #39ff14 inset; }
+    header.hero { border: 1px solid #c9a227; border-radius: 14px; padding: 14px 12px; text-align: center; background: radial-gradient(circle at 50% 0%, #1a3a18, #07160c 70%); }
+    header.hero h1 { margin: 6px 0 2px; font-size: 22px; letter-spacing: 0.5px; color: #f0c14b; }
+    header.hero p { margin: 0; color: #9dffb0; font-size: 12px; }
+    .pill { display: inline-block; border: 1px solid #39ff14; color: #39ff14; border-radius: 999px; padding: 2px 8px; font-size: 11px; }
+    .meta { margin: 8px 0; font-size: 11px; color: #9dccaa; text-align: center; }
+    .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .tile { height: 280px; border: 1px solid #1f8a3a; border-radius: 12px; background: #062012; padding: 8px; display: flex; flex-direction: column; min-width: 0; }
+    .tile h2 { margin: 0 0 4px; font-size: 12px; color: #7dff9a; font-weight: 700; }
+    .big { font-size: 22px; font-weight: 700; }
+    .pos { color: #39ff14; }
+    .neg { color: #ff5d6c; }
+    .scroll { overflow: auto; -webkit-overflow-scrolling: touch; flex: 1; min-height: 0; font-size: 11px; }
+    .panel { margin-top: 8px; border: 1px solid #1f8a3a; border-radius: 12px; background: #062012; padding: 8px; }
+    .panel h2 { margin: 0 0 6px; font-size: 13px; color: #f0c14b; }
+    .flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 11px; }
+    .flow span { border: 1px solid #2f9a4a; border-radius: 8px; padding: 4px 6px; background: #0a2a14; }
+    table { width: 100%; border-collapse: collapse; font-size: 11px; }
+    th, td { text-align: left; padding: 4px 3px; border-bottom: 1px solid #123820; white-space: nowrap; }
+    th { color: #9dffb0; font-weight: 700; }
+    .wide { overflow: auto; -webkit-overflow-scrolling: touch; max-height: 320px; }
+    canvas { width: 100%; height: 92px; display: block; }
+    .muted { color: #8fb89a; }
+    .grid2 { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    @media (min-width: 760px) {
+      .grid2 { grid-template-columns: 1fr 1fr; }
+      header.hero h1 { font-size: 30px; }
+      .tile { height: 320px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a href="../">Crypto Bullpen</a>
+    <a class="on" href="./">Hedge Fund</a>
+  </nav>
+  <header class="hero">
+    <div class="pill">PAPER ONLY · 24/7</div>
+    <h1>HEDGE FUND DEPARTMENT</h1>
+    <p>BOSS coordinates and never trades · Hyperliquid public data</p>
+  </header>
+  <div class="meta" id="meta">Loading paper fund…</div>
+
+  <section class="tiles" id="tiles">
+    <article class="tile">
+      <h2>Paper Equity</h2>
+      <div class="big" id="eq">—</div>
+      <div class="muted" id="eqsub">Starting paper capital $25,000</div>
+      <canvas id="eqchart" width="320" height="92"></canvas>
+      <div class="scroll" id="eqdetail"></div>
+    </article>
+    <article class="tile">
+      <h2>Unrealized P&amp;L</h2>
+      <div class="big" id="upnl">—</div>
+      <div class="muted" id="upnlsub"></div>
+      <canvas id="upnlchart" width="320" height="92"></canvas>
+      <div class="scroll" id="upnldetail"></div>
+    </article>
+    <article class="tile">
+      <h2>Open Positions</h2>
+      <div class="scroll" id="positions"></div>
+    </article>
+    <article class="tile">
+      <h2>Journal</h2>
+      <div class="scroll" id="journaltile"></div>
+    </article>
+  </section>
+
+  <section class="panel">
+    <h2>Team workflow</h2>
+    <div class="flow" id="flow"></div>
+    <p class="muted" id="bossnote">BOSS coordinates and never trades. One “no” anywhere and the idea is dead.</p>
+  </section>
+
+  <div class="grid2">
+    <section class="panel">
+      <h2>Agent checks</h2>
+      <div class="wide" id="checks"></div>
+    </section>
+    <section class="panel">
+      <h2>Funding rates</h2>
+      <div class="wide" id="funding"></div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>Market scores</h2>
+    <div class="wide" id="scores"></div>
+    <p class="muted" id="scoremethod"></p>
+  </section>
+
+  <div class="grid2">
+    <section class="panel">
+      <h2>Time &amp; sales</h2>
+      <div class="wide" id="tape"></div>
+    </section>
+    <section class="panel">
+      <h2>Six rules</h2>
+      <div id="rules"></div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>Desk log</h2>
+    <div class="wide" id="desklog"></div>
+  </section>
+
+  <script>
+  (function () {
+    var state = null;
+    function money(n) {
+      if (n === null || n === undefined || isNaN(n)) return "—";
+      var v = Number(n);
+      var sign = v < 0 ? "-" : "";
+      return sign + "$" + Math.abs(v).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function cls(n) { return Number(n) < 0 ? "neg" : "pos"; }
+    function esc(s) {
+      return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+      });
+    }
+    function draw(id, points, key) {
+      var c = document.getElementById(id);
+      if (!c) return;
+      var ctx = c.getContext("2d");
+      var w = c.width, h = c.height;
+      ctx.clearRect(0, 0, w, h);
+      ctx.strokeStyle = "#123820";
+      ctx.beginPath(); ctx.moveTo(0, h - 1); ctx.lineTo(w, h - 1); ctx.stroke();
+      if (!points || points.length < 2) {
+        ctx.fillStyle = "#8fb89a";
+        ctx.font = "12px monospace";
+        ctx.fillText("Watching — not enough history yet", 8, h / 2);
+        return;
+      }
+      var vals = points.map(function (p) { return Number(p[key]); });
+      var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+      if (min === max) { min -= 1; max += 1; }
+      ctx.strokeStyle = vals[vals.length - 1] < vals[0] ? "#ff5d6c" : "#39ff14";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      vals.forEach(function (v, i) {
+        var x = (i / (vals.length - 1)) * (w - 4) + 2;
+        var y = h - 4 - ((v - min) / (max - min)) * (h - 10);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+    }
+    function render(d) {
+      state = d;
+      document.getElementById("meta").textContent =
+        "Updated " + (d.updated_at || "—") + " · collector " + (d.collector_updated_at || "—") +
+        " · watched " + (d.watch_minutes == null ? "—" : d.watch_minutes) + " min" +
+        (d.watch_ready ? " · 60-minute watch complete" : " · waiting for 60-minute watch");
+      var eq = document.getElementById("eq");
+      eq.textContent = money(d.equity);
+      eq.className = "big " + cls((d.equity || 0) - (d.starting_capital || 0));
+      document.getElementById("eqsub").textContent = "Start " + money(d.starting_capital) + " paper · " + (d.sizing || "");
+      document.getElementById("eqdetail").innerHTML =
+        "<div>Realized " + money(d.realized) + "</div>" +
+        "<div>Fees " + money(d.fees_paid) + "</div>" +
+        "<div>Funding " + money(d.funding_paid) + "</div>" +
+        "<div>Leverage " + esc(d.leverage) + "x paper</div>" +
+        "<div>" + esc(d.stop || "") + "</div>" +
+        "<div>" + esc(d.take_profit || "") + "</div>" +
+        "<div class='muted'>" + esc(d.fee_assumption || "") + "</div>";
+      var up = document.getElementById("upnl");
+      up.textContent = money(d.unrealized);
+      up.className = "big " + cls(d.unrealized);
+      document.getElementById("upnlsub").textContent = (d.positions && d.positions.length) ? (d.positions.length + " open paper position") : "No open paper position";
+      var pos = document.getElementById("positions");
+      if (!d.positions || !d.positions.length) {
+        pos.innerHTML = "<p class='muted'>No open paper position. The fund is watching.</p>";
+      } else {
+        pos.innerHTML = d.positions.map(function (p) {
+          return "<div><b>" + esc(p.market) + " " + esc(p.side) + "</b> " + esc(p.leverage) + "x</div>" +
+            "<div>Entry " + esc(p.entry) + " · mid " + esc(p.mid) + "</div>" +
+            "<div>Stop " + esc(p.stop) + "</div>" +
+            "<div>Notional " + money(p.notional) + "</div>" +
+            "<div class='" + cls(p.unrealized) + "'>Unrealized " + money(p.unrealized) + "</div>";
+        }).join("");
+      }
+      var j = d.journal || [];
+      var jt = document.getElementById("journaltile");
+      if (!j.length) jt.innerHTML = "<p class='muted'>No journal entries yet.</p>";
+      else jt.innerHTML = j.slice().reverse().map(function (e) {
+        return "<div><b>" + esc(e.agent) + "</b> " + esc(e.market) + " · " + esc(e.result) + "<br><span class='muted'>" + esc(e.time) + " · " + esc(e.reason) + "</span></div>";
+      }).join("");
+      draw("eqchart", d.equity_history, "equity");
+      draw("upnlchart", d.equity_history, "unrealized");
+
+      document.getElementById("flow").innerHTML = ["HUNTER", "ORACLE", "MINER", "GUARD", "JUDGE", "BANKER", "SNIPER", "SCRIBE"].map(function (n, i) {
+        return "<span>" + n + "</span>" + (i < 7 ? "<span class='muted'>→</span>" : "");
+      }).join("");
+
+      var checks = (d.markets || []).map(function (m) {
+        var stage = m.decision || "wait";
+        (d.pipeline || []).forEach(function (p) { if (p.market === m.market && p.stage) stage = p.stage; });
+        return "<tr><td>" + esc(m.desk) + "</td><td>" + esc(m.market) + "</td><td>" + esc(m.side || "—") + "</td><td>" + esc(m.score == null ? "—" : m.score) + "</td><td>" + esc(stage) + "</td></tr>";
+      }).join("");
+      var judge = d.judge || {};
+      document.getElementById("checks").innerHTML =
+        "<table><thead><tr><th>Agent</th><th>Market</th><th>Side</th><th>S</th><th>Check</th></tr></thead><tbody>" + checks + "</tbody></table>" +
+        "<p class='muted'>JUDGE: " + esc(judge.verdict || "—") + " · " + esc(judge.why || "") + (judge.ran ? "" : " Debate not run.") + "</p>";
+
+      document.getElementById("funding").innerHTML = "<table><thead><tr><th>Market</th><th>Funding</th><th>Mid</th><th>OI $</th></tr></thead><tbody>" +
+        (d.markets || []).map(function (m) {
+          var f = m.funding;
+          var fs = f == null ? "—" : (Number(f) * 100).toFixed(4) + "%";
+          return "<tr><td>" + esc(m.market) + "</td><td>" + fs + "</td><td>" + esc(m.mid == null ? "—" : m.mid) + "</td><td>" + (m.open_interest_usd == null ? "—" : money(m.open_interest_usd)) + "</td></tr>";
+        }).join("") + "</tbody></table>";
+
+      document.getElementById("scores").innerHTML = "<table><thead><tr><th>Desk</th><th>Market</th><th>Vol z</th><th>Buyer</th><th>Trend</th><th>S long</th><th>S short</th><th>Decision</th></tr></thead><tbody>" +
+        (d.markets || []).map(function (m) {
+          return "<tr><td>" + esc(m.desk) + "</td><td>" + esc(m.market) + "</td><td>" + esc(m.volume_norm == null ? "—" : m.volume_norm) + "</td><td>" + esc(m.buyer_share == null ? "—" : m.buyer_share) + "</td><td>" + esc(m.trend_long == null ? "—" : m.trend_long) + "</td><td>" + esc(m.score_long == null ? "—" : m.score_long) + "</td><td>" + esc(m.score_short == null ? "—" : m.score_short) + "</td><td>" + esc(m.decision || "—") + "</td></tr>";
+        }).join("") + "</tbody></table>";
+      document.getElementById("scoremethod").textContent = d.score_method || "";
+
+      var tape = d.tape || [];
+      document.getElementById("tape").innerHTML = tape.length ? "<table><thead><tr><th>Coin</th><th>Side</th><th>Price</th><th>Size</th></tr></thead><tbody>" +
+        tape.slice().reverse().map(function (t) {
+          return "<tr><td>" + esc(t.coin) + "</td><td class='" + (t.side === "buy" ? "pos" : "neg") + "'>" + esc(t.side) + "</td><td>" + esc(t.px) + "</td><td>" + esc(t.sz) + "</td></tr>";
+        }).join("") + "</tbody></table>" : "<p class='muted'>No public trades recorded yet.</p>";
+
+      document.getElementById("rules").innerHTML = "<ol>" + (d.rules || []).map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ol>";
+
+      document.getElementById("desklog").innerHTML = j.length ? "<table><thead><tr><th>Time</th><th>Agent</th><th>Market</th><th>Result</th><th>Reason</th></tr></thead><tbody>" +
+        j.slice().reverse().map(function (e) {
+          return "<tr><td>" + esc(e.time) + "</td><td>" + esc(e.agent) + "</td><td>" + esc(e.market) + "</td><td>" + esc(e.result) + "</td><td>" + esc(e.reason) + "</td></tr>";
+        }).join("") + "</tbody></table>" : "<p class='muted'>Desk log is empty until the first recorded idea.</p>";
+    }
+    function load() {
+      fetch("./state.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) {
+        if (!r.ok) throw new Error("state " + r.status);
+        return r.json();
+      }).then(render).catch(function (e) {
+        document.getElementById("meta").textContent = "Paper data not loaded yet (" + e.message + ").";
+      });
+    }
+    load();
+    setInterval(load, 30000);
+  })();
+  </script>
+</body>
+</html>
