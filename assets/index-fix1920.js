@@ -24111,14 +24111,65 @@ _9.createRoot(document.getElementById("root")).render(
     var out = [];
     (feed.bots || []).forEach(function (b) {
       (b.positions || []).forEach(function (p) {
-        out.push({ bot: b.name, botObj: b, desk: "26-bot desk", pair: p.pair, side: p.side, size: p.notional != null ? "$" + Number(p.notional).toLocaleString("en-US") : null, entry: p.entry, mark: p.mark, stop: p.stop, tp: p.tp, pnl: p.pnl });
+        out.push({ bot: b.name, botObj: b, desk: "26-bot desk", pair: p.pair, side: p.side, size: p.notional != null ? "$" + Number(p.notional).toLocaleString("en-US") : null, notional: p.notional, qty: p.qty, entry: p.entry, mark: p.mark, stop: p.stop, tp: p.tp, pnl: p.pnl });
       });
     });
     var sp = (((feed.bullpen || {}).spot_desk) || {}).positions || [];
     sp.forEach(function (p) {
-      out.push({ bot: "separate spot desk", botObj: null, desk: "separate spot desk", pair: p.pair, side: "LONG", size: p.qty != null ? Number(p.qty).toPrecision(4) + " " + sym(p.pair) : null, entry: p.entry, mark: p.mark, stop: p.stop, tp: p.tp, pnl: p.unreal });
+      out.push({ bot: "separate spot desk", botObj: null, desk: "separate spot desk", pair: p.pair, side: "LONG", size: p.qty != null ? Number(p.qty).toPrecision(4) + " " + sym(p.pair) : null, notional: null, qty: p.qty, entry: p.entry, mark: p.mark, stop: p.stop, tp: p.tp, pnl: p.unreal });
     });
     return out;
+  }
+
+  // Live exchange prices (same Coinbase ticker feed as the LIVE price line, Kraken fallback).
+  var livePx = {}, liveOpen = {}, liveAt = 0, liveSrc = "", pxWsOk = false;
+  var PX_COINS = ["BTC", "ETH", "SOL", "XRP", "LINK", "AVAX", "SUI", "ADA", "DOGE", "BONK", "HBAR", "PEPE"];
+  function coinbaseId(s) { return s + "-USD"; }
+  function krakenId(s) { return (s === "BTC" ? "XBT" : s) + "USD"; }
+  function pxText(n) {
+    n = num(n); if (n === null) return "n/a";
+    if (n >= 1000) return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    if (n >= 1) return "$" + n.toFixed(2);
+    if (n >= 0.01) return "$" + n.toFixed(4);
+    return "$" + Number(n.toPrecision(3)).toString();
+  }
+  function pctText(n) {
+    n = num(n); if (n === null) return "n/a";
+    return (n > 0 ? "+" : n < 0 ? "-" : "") + Math.abs(n).toFixed(2) + "%";
+  }
+  function pnlShort(n) {
+    n = num(n); if (n === null) return "n/a";
+    var a = Math.abs(n);
+    var t = a >= 100 ? a.toFixed(0) : a.toFixed(2);
+    return (n < 0 ? "-$" : n > 0 ? "+$" : "$") + t;
+  }
+  function posQty(o) {
+    var q = num(o.qty);
+    if (q !== null && q > 0) return q;
+    var n = num(o.notional), e = num(o.entry);
+    if (n !== null && e) return n / e;
+    return null;
+  }
+  function livePosPnl(o, live) {
+    var snap = num(o.pnl);
+    var mark = num(o.mark);
+    var q = posQty(o);
+    if (live === null || mark === null || q === null || snap === null) return snap;
+    var side = String(o.side || "").toUpperCase() === "SHORT" ? -1 : 1;
+    return snap + q * (live - mark) * side;
+  }
+  function priceFresh() { return liveAt && Date.now() - liveAt < 45000; }
+  function clockPT(ms) {
+    try { return new Date(ms).toLocaleTimeString("en-US", { timeZone: "America/Los_Angeles", hour: "numeric", minute: "2-digit", second: "2-digit" }) + " PT"; }
+    catch (e) { return ""; }
+  }
+  function priceLabel() {
+    if (!liveAt) return "Live prices loading";
+    return (priceFresh() ? "Live prices " : "Prices delayed ") + (liveSrc || "Coinbase") + " " + clockPT(liveAt);
+  }
+  function deskLabel() {
+    if (!feed) return fetchFailed ? "desk snapshot unavailable" : "desk snapshot loading";
+    return "desk snapshot " + (feed.updated_at_pt || feed.desk_tick_at_pt || "n/a") + (isStale() ? " STALE" : "");
   }
 
   function buildMarkers() {
@@ -24168,7 +24219,7 @@ _9.createRoot(document.getElementById("root")).render(
       });
       rows.push(["Last signal", sig ? sig.title + (sig.at ? " (" + sig.at + ")" : "") : (pos[0].botObj && pos[0].botObj.doing) || "n/a"]);
       rows.push(["Feed", updateLabel()]);
-      markers.push({ id: "live-pos-" + s, tag: s, title: s + ": " + where + " · " + usd(pnl), cat: spotHere && !botHere ? "Separate spot desk" : "Open Position", color: pnl < 0 ? RED : GREEN, ring: 0, by: pos.map(function (o) { return o.bot; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).join(", "), at: feed.updated_at_pt || "", rows: rows, liveTip: s + " · active · " + where + " · P&L " + usd(pnl) });
+      markers.push({ id: "live-pos-" + s, tag: s, sym: s, kind: "pos", pos: pos, title: s + ": " + where + " · " + usd(pnl), cat: spotHere && !botHere ? "Separate spot desk" : "Open Position", color: pnl < 0 ? RED : GREEN, ring: 0, by: pos.map(function (o) { return o.bot; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).join(", "), at: feed.updated_at_pt || "", rows: rows, liveTip: s + " · active · " + where + " · P&L " + usd(pnl) });
     });
     // 2) Risk status
     var risk = feed.risk || {};
@@ -24190,7 +24241,7 @@ _9.createRoot(document.getElementById("root")).render(
       rel.forEach(function (b) { rows.push([b.name, b.doing || "n/a"]); });
       (r.rows || []).forEach(function (x) { rows.push(x); });
       rows.push(["Feed", updateLabel()]);
-      markers.push({ id: "live-sig-" + s, tag: s, title: r.title, cat: r.cat || "Watch", color: r.cat === "Setup" ? GREEN : r.cat === "Risk Flag" ? RED : CYAN, ring: active ? 1 : 2, by: r.by, at: r.at || "", rows: rows, liveTip: s + " · " + (rel.length ? (active ? "active" : "idle") : "no bot") + " · " + openN + " open · " + r.title });
+      markers.push({ id: "live-sig-" + s, tag: s, sym: s, kind: "sig", title: r.title, cat: r.cat || "Watch", color: r.cat === "Setup" ? GREEN : r.cat === "Risk Flag" ? RED : CYAN, ring: active ? 1 : 2, by: r.by, at: r.at || "", rows: rows, liveTip: s + " · " + (rel.length ? (active ? "active" : "idle") : "no bot") + " · " + openN + " open · " + r.title });
     });
     return markers;
   }
@@ -24241,8 +24292,48 @@ _9.createRoot(document.getElementById("root")).render(
     window.__bullpenRadarRows = markers[0].rows;
     var tick = num(feed.desk_tick) || 0;
     window.__radarSweepAngle = ((tick % 60) / 60) * Math.PI * 2 - Math.PI / 2;
-    window.__radarLiveStatus = updateLabel();
+    window.__radarLiveStatus = priceLabel() + " · " + deskLabel();
     syncDom(markers);
+  }
+
+  function blipModel(m) {
+    var sym = m.sym || m.tag;
+    if (m.kind !== "pos" && m.kind !== "sig") return { key: "risk|" + m.tag, html: null, tag: m.tag };
+    var live = num(livePx[sym]);
+    var lines = [sym];
+    var sub = "";
+    var tone = "";
+    if (live === null) {
+      lines.push("price n/a");
+    } else {
+      lines.push(pxText(live));
+    }
+    if (m.kind === "pos") {
+      var pnl = 0, ok = false;
+      (m.pos || []).forEach(function (o) {
+        var v = livePosPnl(o, live);
+        if (v !== null) { pnl += v; ok = true; }
+      });
+      sub = ok ? "P&L " + pnlShort(pnl) : "P&L n/a";
+      tone = ok ? (pnl < 0 ? "down" : pnl > 0 ? "up" : "") : "";
+    } else {
+      var op = num(liveOpen[sym]);
+      if (live !== null && op) {
+        var ch = (live - op) / op * 100;
+        sub = "24h " + pctText(ch);
+        tone = ch < 0 ? "down" : ch > 0 ? "up" : "";
+      } else sub = "24h n/a";
+    }
+    var html = '<span class="fr-sym">' + sym + '</span><span class="fr-px">' + lines[1] + '</span><span class="fr-sub' + (tone ? " " + tone : "") + '">' + sub + '</span>';
+    return { key: html, html: html, tag: sym };
+  }
+  function paintBlip(el, m) {
+    var model = blipModel(m);
+    if (model.html === null) {
+      if (el.textContent !== model.tag) el.textContent = model.tag;
+      return;
+    }
+    if (el.innerHTML !== model.html) el.innerHTML = model.html;
   }
 
   function clampPct(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
@@ -24257,7 +24348,7 @@ _9.createRoot(document.getElementById("root")).render(
         var m = markers[i];
         if (!m) { el.style.display = "none"; return; }
         el.style.display = "";
-        if (el.textContent !== m.tag) el.textContent = m.tag;
+        paintBlip(el, m);
         el.style.color = m.color;
         el.title = m.liveTip || m.title;
         el.setAttribute("data-live-id", m.id);
@@ -24289,9 +24380,9 @@ _9.createRoot(document.getElementById("root")).render(
           stage.parentElement.insertBefore(line, stage.nextSibling);
         }
         if (line) {
-          var txt = "Floor Radar · " + markers.length + " live markers · " + updateLabel();
+          var txt = "Floor Radar · " + markers.length + " markers · " + priceLabel() + " · " + deskLabel();
           if (line.textContent !== txt) line.textContent = txt;
-          line.style.color = isStale() ? AMBER : GREEN;
+          line.style.color = (!priceFresh() || isStale()) ? AMBER : GREEN;
         }
       }
     }
@@ -24321,7 +24412,18 @@ _9.createRoot(document.getElementById("root")).render(
 
   var css = document.createElement("style");
   css.id = "floor-radar-live-css";
-  css.textContent = ".td-radar-scope .td-radar-blip{font-size:10px;padding:2px 5px;} .td-radar-blip{max-width:46%;overflow:hidden;text-overflow:ellipsis;} .td-bullwolf-header img{min-height:0 !important;object-fit:contain !important;height:auto !important;} html,body{overflow-x:hidden;max-width:100%;}";
+  css.textContent = [
+    "#lb-radar-slot .td-radar-blip{display:flex !important;flex-direction:column;align-items:center;justify-content:center;white-space:nowrap;max-width:none !important;overflow:visible !important;border-radius:8px !important;line-height:1.05 !important;padding:2px 4px !important;font-variant-numeric:tabular-nums;}",
+    "#lb-radar-slot .td-radar-blip .fr-sym{font-size:11px;font-weight:800;letter-spacing:.3px;}",
+    "#lb-radar-slot .td-radar-blip .fr-px{font-size:10px;font-weight:700;color:#eafff1;}",
+    "#lb-radar-slot .td-radar-blip .fr-sub{font-size:9px;font-weight:800;}",
+    "#lb-radar-slot .td-radar-blip .fr-sub.up{color:#39ff88;}",
+    "#lb-radar-slot .td-radar-blip .fr-sub.down{color:#ff6b8a;}",
+    "#lb-radar-slot .td-radar-live-status{font-size:10px !important;line-height:1.3;white-space:normal;}",
+    "@media (max-width:639px){#lb-radar-row{--lb-radar-size:min(92vw, 360px) !important;} #lb-radar-slot{width:min(92vw, 360px) !important;min-width:min(92vw, 360px) !important;height:auto !important;min-height:min(92vw, 360px) !important;} #lb-radar-slot > .td-panel{height:auto !important;min-height:min(92vw, 360px) !important;} #lb-radar-slot .td-radar-scope{height:min(92vw, 360px) !important;min-height:min(92vw, 360px) !important;}}",
+    "@media (min-width:640px){#lb-radar-row{--lb-radar-size:320px !important;} #lb-radar-slot{width:320px !important;min-width:320px !important;height:auto !important;} #lb-radar-slot > .td-panel{height:auto !important;} #lb-radar-slot .td-radar-scope{height:320px !important;min-height:320px !important;}}",
+    ".td-bullwolf-header img{min-height:0 !important;object-fit:contain !important;height:auto !important;} html,body{overflow-x:hidden;max-width:100%;}"
+  ].join("\n");
   document.head.appendChild(css);
 
   function keepLeft() {
@@ -24329,9 +24431,55 @@ _9.createRoot(document.getElementById("root")).render(
   }
   window.addEventListener("scroll", function () { if (window.scrollX > 0) keepLeft(); }, { passive: true });
 
+  function notePrice(sym, price, open) {
+    if (price > 0) livePx[sym] = price;
+    if (open > 0) liveOpen[sym] = open;
+    liveAt = Date.now();
+  }
+  function pullPrices() {
+    var ids = PX_COINS.map(coinbaseId);
+    var jobs = ids.map(function (id, i) {
+      return fetch("https://api.exchange.coinbase.com/products/" + id + "/stats", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+        if (!j) return;
+        var last = parseFloat(j.last), open = parseFloat(j.open);
+        if (last > 0) notePrice(PX_COINS[i], pxWsOk ? null : last, open);
+        else if (open > 0) liveOpen[PX_COINS[i]] = open;
+      }).catch(function () {});
+    });
+    return Promise.all(jobs).then(function () {
+      if (!pxWsOk) liveSrc = "Coinbase";
+      try { apply(); } catch (e) {}
+    });
+  }
+  function connectPx() {
+    try {
+      var ws = new WebSocket("wss://ws-feed.exchange.coinbase.com");
+      ws.onopen = function () {
+        ws.send(JSON.stringify({ type: "subscribe", product_ids: PX_COINS.map(coinbaseId), channels: ["ticker"] }));
+      };
+      ws.onmessage = function (ev) {
+        try {
+          var m = JSON.parse(ev.data);
+          if (m.type !== "ticker" || !m.price) return;
+          var sym = String(m.product_id || "").split("-")[0];
+          var price = parseFloat(m.price), open = parseFloat(m.open_24h);
+          if (!(price > 0)) return;
+          pxWsOk = true;
+          liveSrc = "Coinbase";
+          notePrice(sym, price, open > 0 ? open : null);
+        } catch (e) {}
+      };
+      ws.onclose = function () { pxWsOk = false; setTimeout(connectPx, 5000); };
+      ws.onerror = function () { try { ws.close(); } catch (e) {} };
+    } catch (e) { setTimeout(connectPx, 10000); }
+  }
+
   pull();
   setInterval(pull, 60000);
-  setInterval(function () { try { apply(); keepLeft(); } catch (e) {} }, 300);
+  pullPrices();
+  setInterval(pullPrices, 60000);
+  connectPx();
+  setInterval(function () { try { apply(); keepLeft(); } catch (e) {} }, 1000);
 })();
 
 
