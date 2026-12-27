@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="hf-dashboard" content="v20261226-live2s" />
+<meta name="hf-dashboard" content="v20261226-moon1" />
 <title>Grok Bot · Hedge Fund · Paper</title>
 <meta name="theme-color" content="#e9eae7" />
 <link rel="icon" type="image/png" href="../icon-192.png" />
@@ -206,6 +206,65 @@
   .grabbed.gred{background-color:rgba(201,69,95,.2)!important;box-shadow:0 0 0 1.5px rgba(201,69,95,.85),0 0 10px rgba(201,69,95,.45)!important}
   .stages span.grabbed{border-radius:6px}
   @media (prefers-reduced-motion:reduce){.live i,.track i:after,.fb i:after,.bar i:after{animation:none}}
+
+  /* ---------- upgrade: market cards, candles, depth, pressure, pipeline, full screen ---------- */
+  .xp{margin-left:auto;border:1px solid var(--line);background:#f7f8f5;color:#6b706c;border-radius:5px;font-size:10px;line-height:1;padding:2px 5px;cursor:pointer;font-family:var(--mono)}
+  .xp:hover{color:var(--ink);border-color:#bfc3be}
+  .panel.fs,.wallet.fs,.log.fs{position:fixed!important;inset:8px!important;z-index:60!important;height:auto!important;max-height:none!important;overflow:auto!important;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+  .panel.fs canvas,.wallet.fs canvas{height:60vh!important}
+  .panel.fs .logwrap,.log.fs .logwrap{max-height:none}
+  body.fsopen{overflow:hidden}
+  #fsback{position:fixed;inset:0;background:rgba(20,24,22,.35);z-index:55;display:none}
+  body.fsopen #fsback{display:block}
+  .upgrade{margin-top:8px}
+  .upgrade .panel{margin-top:8px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .mc{border:1px solid var(--line);border-radius:9px;background:#f7f8f5;padding:6px 7px;cursor:pointer;min-width:0;transition:box-shadow .2s,border-color .2s}
+  .mc.on{border-color:var(--green);box-shadow:0 0 0 1.5px var(--green) inset;background:#f3faf5}
+  .mc .r1{display:flex;justify-content:space-between;align-items:baseline;gap:4px;font-family:var(--mono)}
+  .mc .r1 b{font-size:12px}
+  .mc .r1 span{font-size:8.5px;color:var(--muted);letter-spacing:.08em}
+  .mc .px{font-family:var(--mono);font-size:14px;font-weight:700;margin-top:1px}
+  .mc .sub{display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:4px;font-family:var(--mono);font-size:9px;color:var(--muted);margin-top:1px}
+  .mc canvas{width:100%;height:34px;display:block;margin-top:2px}
+  .mc .sc{height:4px;background:#e2e4e0;border-radius:2px;position:relative;margin-top:3px;overflow:hidden}
+  .mc .sc i{position:absolute;left:0;top:0;bottom:0;border-radius:2px}
+  .mc .sc u{position:absolute;top:0;bottom:0;width:1px;background:#23262a66;text-decoration:none}
+  .two{display:grid;grid-template-columns:1fr;gap:8px}
+  #cdcv{width:100%;height:260px;display:block}
+  #dpcv{width:100%;height:230px;display:block}
+  .ivs{display:flex;gap:3px}
+  .ivs button{border:1px solid var(--line);background:#f7f8f5;border-radius:5px;font-family:var(--mono);font-size:9px;padding:2px 6px;cursor:pointer;color:#5d625f}
+  .ivs button.on{background:#23262a;color:#fff;border-color:#23262a}
+  .stat{display:flex;flex-wrap:wrap;gap:4px 12px;font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:4px}
+  .stat b{color:var(--ink)}
+  .dpgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+  .dpgrid table{font-size:10px}
+  .press{display:grid;grid-template-columns:1fr;gap:5px}
+  .prow{display:grid;grid-template-columns:58px 1fr 118px;gap:6px;align-items:center;font-family:var(--mono);font-size:10px;cursor:pointer;padding:2px 3px;border-radius:5px}
+  .prow.on{background:#eef6f0}
+  .pbar{position:relative;height:12px;border-radius:6px;overflow:hidden;background:var(--redSoft);display:flex}
+  .pbar i{display:block;height:100%;background:var(--green2)}
+  .pbar u{position:absolute;left:50%;top:0;bottom:0;width:1px;background:#23262a55;text-decoration:none}
+  .prow .pv{text-align:right;white-space:nowrap}
+  .pipe{display:grid;grid-template-columns:1fr;gap:6px}
+  .prow2{display:grid;grid-template-columns:64px 1fr;gap:6px;align-items:center}
+  .prow2 .pm{font-family:var(--mono);font-size:10.5px;cursor:pointer}
+  .prow2 .pm b{display:block}
+  .prow2 .pm span{font-size:8.5px;color:var(--muted)}
+  .psteps{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+  .psteps div{border-radius:5px;background:#e6e8e4;color:#8b8f8c;font-family:var(--mono);font-size:7.5px;text-align:center;padding:4px 1px;line-height:1.25;min-width:0;overflow:hidden}
+  .psteps div b{display:block;font-size:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .psteps div.pass{background:var(--greenSoft);color:var(--green)}
+  .psteps div.kill{background:var(--redSoft);color:var(--red)}
+  .psteps div.now{background:#f6e7c8;color:#9a6b12}
+  .psteps div.focus{box-shadow:0 0 0 1.5px #23262a55 inset}
+  @media (min-width:760px){
+    .cards{grid-template-columns:repeat(6,1fr)}
+    .two{grid-template-columns:1.5fr 1fr}
+    .two .panel{margin-top:8px}
+    .press{grid-template-columns:1fr 1fr;gap:4px 18px}
+  }
 </style>
 </head>
 <body>
@@ -260,7 +319,7 @@
     </section>
 
     <section class="panel swarm">
-      <div class="ph"><h2>The Swarm · <b id="swarmn">9</b> agents</h2><span class="live paper"><i></i>PAPER</span></div>
+      <div class="ph"><h2>The Swarm · <b id="swarmn">8</b> agents</h2><span class="live paper"><i></i>PAPER</span></div>
       <canvas id="swarmcv"></canvas>
       <div class="cap" id="swarmcap">—</div>
     </section>
@@ -301,6 +360,38 @@
     <div class="logwrap"><table><tbody id="logbody"></tbody></table></div>
   </section>
 
+
+  <div id="fsback"></div>
+  <section class="upgrade" id="upgrade">
+    <section class="panel">
+      <div class="ph"><h2>Markets · <b>tap a card to focus the dashboard</b></h2><span class="live"><i></i>LIVE</span></div>
+      <div class="cards" id="cards"></div>
+      <div class="stat" id="cardstat">Focus follows the open paper position, otherwise the top score, until you tap a card.</div>
+    </section>
+    <div class="two">
+      <section class="panel">
+        <div class="ph"><h2>Candles · <b id="cdmk">—</b></h2><span class="ivs" id="ivs"><button data-iv="1m">1m</button><button data-iv="5m" class="on">5m</button><button data-iv="15m">15m</button><button data-iv="1h">1h</button></span><span class="live"><i></i>LIVE</span></div>
+        <canvas id="cdcv"></canvas>
+        <div class="stat" id="cdstat">—</div>
+      </section>
+      <section class="panel">
+        <div class="ph"><h2>Order Book Depth · <b id="dpmk">—</b></h2><span class="live"><i></i>LIVE</span></div>
+        <canvas id="dpcv"></canvas>
+        <div class="dpgrid"><div id="bids"></div><div id="asks"></div></div>
+        <div class="stat" id="dpstat">—</div>
+      </section>
+    </div>
+    <section class="panel">
+      <div class="ph"><h2>Buy / Sell Pressure · last hour of public trades</h2><span class="live"><i></i>LIVE</span></div>
+      <div class="press" id="press"></div>
+    </section>
+    <section class="panel">
+      <div class="ph"><h2>Pipeline · real agent decisions</h2><span class="live paper"><i></i>PAPER</span></div>
+      <div class="pipe" id="pipe"></div>
+      <div class="stat" id="pipestat">—</div>
+    </section>
+  </section>
+
   <details>
     <summary>Details · rules, scoring, sizing</summary>
     <div id="details"></div>
@@ -309,7 +400,7 @@
 
 <script>
 (function(){
-  var AGENTS=["HUNTER","ORACLE","MINER","GUARD","JUDGE","BANKER","SNIPER","SCRIBE"];
+  var AGENTS=["ORACLE","MINER","GUARD","JUDGE","BANKER","SNIPER","SCRIBE"];
   var COLORS={HUNTER:"#3b6fd8",ORACLE:"#c9a227",MINER:"#2f9a5c",GUARD:"#d8476a",JUDGE:"#7a4fd1",BANKER:"#1f8a8a",SNIPER:"#e07b2a",SCRIBE:"#5d6b7a",BOSS:"#23262a"};
   var S=null, focus=null;
   function $(id){return document.getElementById(id)}
@@ -460,15 +551,15 @@
 
   /* ---------- subagents / workflow ---------- */
   function stageIndex(){
-    var p=position(); if(p) return 6;
+    var p=position(); if(p) return 5;
     var best=-1, killed=null;
     (S.pipeline||[]).forEach(function(x){
       var s=x.stage||"wait", idx=0;
       if(s==="dropped")idx=0;
-      else if(s.indexOf("guard")===0)idx=3;
-      else if(s.indexOf("judge")===0)idx=4;
-      else if(s.indexOf("banker")===0||s==="revenge_block")idx=5;
-      else if(s==="paper_open")idx=6;
+      else if(s.indexOf("guard")===0)idx=2;
+      else if(s.indexOf("judge")===0)idx=3;
+      else if(s.indexOf("banker")===0||s==="revenge_block")idx=4;
+      else if(s==="paper_open")idx=5;
       if(idx>best){best=idx;killed=/kill|block/.test(s)?s:null}
     });
     return {i:Math.max(best,0),killed:killed};
@@ -479,22 +570,22 @@
     var kids=AGENTS, out="";
     var lx=120, ly=22;
     kids.forEach(function(a,i){
-      var x=18+i*(204/7), y=70;
+      var x=18+i*(204/Math.max(1,kids.length-1)), y=70;
       out+="<path d='M"+lx+" "+(ly+8)+" C"+lx+" 46 "+x+" 44 "+x+" "+(y-7)+"' fill='none' stroke='#c9ccc8' stroke-width='1'/>";
     });
     out+="<circle cx='"+lx+"' cy='"+ly+"' r='9' fill='#23262a'/><text x='"+lx+"' y='"+(ly+3)+"' text-anchor='middle' font-size='6.5' fill='#fff' font-family='monospace'>BOSS</text>";
     kids.forEach(function(a,i){
-      var x=18+i*(204/7), y=70;
+      var x=18+i*(204/Math.max(1,kids.length-1)), y=70;
       var active=(i<=st.i+ (st.i===0?2:0)) ;
-      if(st.i===0) active = i<3; // finders scanning
+      if(st.i===0) active = i<2; // finders scanning
       out+="<circle cx='"+x+"' cy='"+y+"' r='6.5' fill='"+(active?COLORS[a]:"#cfd2ce")+"'/>";
       out+="<text x='"+x+"' y='"+(y+18)+"' text-anchor='middle' font-size='6.2' fill='"+(active?"#23262a":"#9a9e9a")+"' font-family='monospace' transform='rotate(-35 "+x+" "+(y+18)+")'>"+a+"</text>";
     });
     svg.innerHTML=out;
-    var names=["HUNTER","ORACLE","MINER","GUARD","JUDGE","BANKER","SNIPER","SCRIBE"];
+    var names=["ORACLE","MINER","GUARD","JUDGE","BANKER","SNIPER","SCRIBE"];
     var cur = st.i===0?2:st.i;
     $("stages").innerHTML=names.map(function(n,i){
-      var on = st.i===0 ? i<3 : i<=st.i;
+      var on = st.i===0 ? i<2 : i<=st.i;
       var k = st.killed && i===st.i;
       return "<span class='"+(k?"kill":on?"on":"")+"'>"+n+"</span>"
     }).join("");
@@ -623,7 +714,7 @@
   function details(){
     var d=S;
     $("details").innerHTML="<h3>Six rules</h3><ol>"+(d.rules||[]).map(function(r){return "<li>"+esc(r)+"</li>"}).join("")+"</ol>"+
-      "<h3>Workflow</h3><div>"+esc(d.workflow||"")+"</div><div class='muted'>"+esc(d.boss||"")+"</div>"+
+      "<h3>Workflow</h3><div>"+esc(String(d.workflow||"").replace(/HUNTER\s*\/\s*/,""))+"</div><div class='muted'>"+esc(d.boss||"")+"</div>"+
       "<h3>Scoring</h3><div>"+esc(d.score_method||"")+"</div>"+
       "<h3>Sizing</h3><div>"+esc(d.sizing||"")+" · stop: "+esc(d.stop||"")+" · take profit: "+esc(d.take_profit||"")+"</div><div class='muted'>"+esc(d.fee_assumption||"")+"</div>"+
       "<h3>JUDGE</h3><div>"+esc((d.judge||{}).verdict||"—")+" · "+esc((d.judge||{}).why||"")+"</div>"+
@@ -716,7 +807,7 @@
     if(tree){
       var mp=svgMap(tree), kids=AGENTS;
       var c0=mp(120,22), q0=P(c0[0],c0[1]); out.push({x:q0[0],y:q0[1],label:"BOSS",red:false,panel:"subs"});
-      kids.forEach(function(a,i){var c=mp(18+i*(204/7),70), q=P(c[0],c[1]); out.push({x:q[0],y:q[1],label:a,red:false,panel:"subs"})});
+      kids.forEach(function(a,i){var c=mp(18+i*(204/Math.max(1,kids.length-1)),70), q=P(c[0],c[1]); out.push({x:q[0],y:q[1],label:a,red:false,panel:"subs"})});
     }
     // spectrum columns (same geometry as spectrum())
     var ms=markets(), f=focusMarket();
@@ -1072,6 +1163,7 @@
     header();tape();checks();spectrum();funding();subs();posPanel();radar();wallet();log();details();swarmCap();
     scrolls.forEach(function(s){s[0].scrollTop=s[1]});
     liveLabels();
+    upgrade();
   }
   function liveLabels(){
     if(!S)return;
@@ -1097,7 +1189,8 @@
   function pollState(){
     var done=false;
     function use(d,src){if(done&&src!=="live")return;done=true;L.base=stripCrypto(d);if(d.buyer_share_live)L.buyer=d.buyer_share_live;L.stateAt=Date.now();L.stateSrc=src;tick2s()}
-    fetch(LIVE_FEED+"/state?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("live "+r.status);return r.json()}).then(function(d){use(d,"live")}).catch(function(){
+    fetch(LIVE_FEED+"/state?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("live "+r.status);return r.json()}).then(function(d){feedFails=0;use(d,"live")}).catch(function(){
+      feedFails++; if(feedFails>=2)discoverFeed();
       fetch("./state.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("state "+r.status);return r.json()}).then(function(d){if(!done)use(d,"published")}).catch(function(e){if(!L.base)$("foot").textContent="Paper data not loaded ("+e.message+")."});
     });
   }
@@ -1153,6 +1246,245 @@
   function load(){pollState()}
   window.__hfLive=L;
   var rt;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){if(S)render(S)},120)});
+
+  /* ---------- upgrade features (real data only) ---------- */
+  var U={focus:null, iv:"5m", candles:{}, candleAt:{}, book:{}, bookAt:0, bookCoin:null};
+  var FEED_DOC="https://api.github.com/repos/jschnepple-hash/el-hefe-trading-desk/contents/hedge-fund/live-feed.json?ref=main";
+  function coinOf(m){return COINS[m]||("xyz:"+m)}
+  function setFocus(mk){
+    U.focus=(U.focus===mk)?null:mk;
+    U.bookCoin=null;
+    tick2s(); upgrade();
+  }
+  // user-selected focus overrides the automatic focus (open position, else top score)
+  var _autoFocus=focusMarket;
+  focusMarket=function(){
+    if(U.focus&&S){var f=null;markets().forEach(function(m){if(m.market===U.focus)f=m});if(f)return f}
+    return _autoFocus();
+  };
+
+  function sparkline(c, vals, col){
+    var o=fit(c),ctx=o.ctx,w=o.w,h=o.h;ctx.clearRect(0,0,w,h);
+    vals=(vals||[]).map(Number).filter(isFinite);
+    if(vals.length<2)return;
+    var mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals);if(mn===mx){mn-=1;mx+=1}
+    ctx.strokeStyle=col;ctx.lineWidth=1.4;ctx.beginPath();
+    vals.forEach(function(v,i){var x=1+(i/(vals.length-1))*(w-2), y=h-2-((v-mn)/(mx-mn))*(h-4); if(i)ctx.lineTo(x,y); else ctx.moveTo(x,y)});
+    ctx.stroke();
+    ctx.fillStyle=col;ctx.beginPath();ctx.arc(w-2,h-2-((vals[vals.length-1]-mn)/(mx-mn))*(h-4),2,0,7);ctx.fill();
+  }
+  function stageFor(mk){
+    var st=null;(S.pipeline||[]).forEach(function(p){if(p.market===mk)st=p});return st;
+  }
+  function cards(){
+    var f=focusMarket(), box=$("cards");
+    var ms=markets();
+    if(box.children.length!==ms.length){
+      box.innerHTML=ms.map(function(m){return "<div class='mc' data-mk='"+esc(m.market)+"'><div class='r1'><b>"+esc(m.market)+"</b><span>"+esc(m.desk||"")+"</span></div><div class='px'>—</div><div class='sub'><span class='chg'></span><span class='sd'></span></div><canvas></canvas><div class='sc'><i></i><u style='left:70%'></u><u style='left:40%'></u></div></div>"}).join("");
+      [].forEach.call(box.children,function(el){el.addEventListener("click",function(){setFocus(el.getAttribute("data-mk"))})});
+    }
+    ms.forEach(function(m,i){
+      var el=box.children[i]; if(!el)return;
+      el.className="mc"+(f&&f.market===m.market?" on":"");
+      el.querySelector(".px").textContent=px(m.mid);
+      var sp=(m.spark||[]).map(Number).filter(isFinite);
+      var chg=sp.length>1?(sp[sp.length-1]/sp[0]-1)*100:null;
+      var ce=el.querySelector(".chg");
+      ce.textContent=chg==null?"—":(chg>0?"+":"")+chg.toFixed(2)+"% 4h";
+      ce.className="chg "+(chg<0?"neg":chg>0?"pos":"");
+      var sd=el.querySelector(".sd");
+      sd.textContent=(m.side||"—")+" S "+(num(m.score)?Number(m.score).toFixed(2):"—");
+      sd.className="sd "+(m.side==="short"?"neg":"pos");
+      sparkline(el.querySelector("canvas"), sp, m.side==="short"?"#d8476a":"#2f9a5c");
+      var bar=el.querySelector(".sc i"); var s=num(m.score)?Number(m.score):0;
+      bar.style.width=(s*100).toFixed(1)+"%"; bar.style.background=s>0.7?"#2f9a5c":s<0.4?"#d8476a":"#d9a441";
+    });
+    $("cardstat").innerHTML=(U.focus?"Focus pinned to <b>"+esc(U.focus)+"</b> · tap it again to return to automatic focus":"Focus follows the open paper position, otherwise the top score, until you tap a card.")+(f?" · showing <b>"+esc(f.market)+"</b>":"");
+  }
+
+  function loadCandles(mk, iv){
+    var key=mk+"|"+iv, now=Date.now();
+    if(U.candleAt[key]&&now-U.candleAt[key]<15000)return;
+    U.candleAt[key]=now;
+    var span={"1m":6*3600e3,"5m":24*3600e3,"15m":3*24*3600e3,"1h":10*24*3600e3}[iv]||24*3600e3;
+    postInfo({type:"candleSnapshot",req:{coin:coinOf(mk),interval:iv,startTime:now-span,endTime:now}}).then(function(rows){
+      U.candles[key]=(rows||[]).map(function(c){return {t:Number(c.t),T:Number(c.T),o:Number(c.o),h:Number(c.h),l:Number(c.l),c:Number(c.c),v:Number(c.v)}});
+    }).catch(function(){U.candleAt[key]=0});
+  }
+  function candlesView(){
+    var f=focusMarket(); if(!f)return;
+    $("cdmk").textContent=f.market+" · "+U.iv;
+    loadCandles(f.market,U.iv);
+    var rows=(U.candles[f.market+"|"+U.iv]||[]).slice(-72);
+    var c=$("cdcv"),o=fit(c),ctx=o.ctx,w=o.w,h=o.h;ctx.clearRect(0,0,w,h);
+    if(rows.length<2){ctx.fillStyle="#9a9e9a";ctx.font="10px sans-serif";ctx.fillText("Loading candles…",8,h/2);return}
+    var mid=num(f.mid)?Number(f.mid):null;
+    var last=rows[rows.length-1];
+    var hi=Math.max.apply(null,rows.map(function(r){return r.h})), lo=Math.min.apply(null,rows.map(function(r){return r.l}));
+    if(mid!=null){hi=Math.max(hi,mid);lo=Math.min(lo,mid)}
+    var pad=(hi-lo)*0.06||1;hi+=pad;lo-=pad;
+    var L0=4,R0=w-54,T0=6,VH=Math.round(h*0.22),B0=h-VH-16;
+    function Y(v){return B0-((v-lo)/(hi-lo))*(B0-T0)}
+    ctx.strokeStyle="#e1e3df";ctx.fillStyle="#a3a7a3";ctx.font="8px monospace";ctx.textAlign="left";ctx.lineWidth=1;
+    for(var g=0;g<4;g++){var yy=T0+(B0-T0)*g/3;ctx.beginPath();ctx.moveTo(L0,yy);ctx.lineTo(R0,yy);ctx.stroke();ctx.fillText(px(hi-(hi-lo)*g/3),R0+3,yy+3)}
+    var slot=(R0-L0)/rows.length, bw=Math.max(2,Math.min(9,slot*0.62));
+    var vmax=Math.max.apply(null,rows.map(function(r){return r.v}))||1;
+    rows.forEach(function(r,i){
+      var x=L0+slot*i+slot/2, up=r.c>=r.o, col=up?"#2f9a5c":"#d8476a";
+      var forming=i===rows.length-1&&r.T>Date.now();
+      ctx.strokeStyle=col;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,Y(r.h));ctx.lineTo(x,Y(r.l));ctx.stroke();
+      ctx.fillStyle=col;ctx.globalAlpha=forming?0.55:0.9;
+      var yo=Y(r.o), yc=Y(r.c);ctx.fillRect(x-bw/2,Math.min(yo,yc),bw,Math.max(1,Math.abs(yc-yo)));
+      ctx.globalAlpha=0.45;ctx.fillRect(x-bw/2,h-4-(r.v/vmax)*VH,bw,(r.v/vmax)*VH);ctx.globalAlpha=1;
+    });
+    // live mid line
+    var pxNow=mid!=null?mid:last.c;
+    ctx.strokeStyle="#23262a";ctx.setLineDash([2,3]);ctx.beginPath();ctx.moveTo(L0,Y(pxNow));ctx.lineTo(R0,Y(pxNow));ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle="#23262a";ctx.fillRect(R0+1,Y(pxNow)-6,52,12);ctx.fillStyle="#fff";ctx.font="bold 8px monospace";ctx.fillText(px(pxNow),R0+4,Y(pxNow)+3);
+    // real paper position levels for this market
+    var p=position();
+    if(p&&p.market===f.market){
+      var dir=p.side==="long"?1:-1, lv=[{v:Number(p.entry),l:"ENTRY",c:"#5d625f"}];
+      if(num(p.stop))lv.push({v:Number(p.stop),l:"STOP",c:"#d8476a"});
+      [0.003,0.006,0.009].forEach(function(t,i){lv.push({v:Number(p.entry)*(1+dir*t),l:"TP"+(i+1),c:"#2f9a5c"})});
+      lv.forEach(function(l){if(l.v<lo||l.v>hi)return;ctx.strokeStyle=l.c;ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(L0,Y(l.v));ctx.lineTo(R0,Y(l.v));ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=l.c;ctx.font="bold 8px monospace";ctx.fillText(l.l,L0+2,Y(l.v)-2)});
+    }
+    var chg=(last.c/rows[0].o-1)*100;
+    $("cdstat").innerHTML="O <b>"+px(last.o)+"</b> H <b>"+px(last.h)+"</b> L <b>"+px(last.l)+"</b> C <b>"+px(last.c)+"</b> · mid <b>"+px(pxNow)+"</b> · "+rows.length+" × "+esc(U.iv)+" <b class='"+(chg<0?"neg":"pos")+"'>"+(chg>0?"+":"")+chg.toFixed(2)+"%</b> · volume bars below · last candle "+(last.T>Date.now()?"still forming":"closed");
+  }
+
+  function loadBook(mk){
+    var coin=coinOf(mk), now=Date.now();
+    if(U.bookCoin===coin&&now-U.bookAt<1800)return;
+    U.bookAt=now;U.bookCoin=coin;
+    postInfo({type:"l2Book",coin:coin}).then(function(d){
+      if(d&&d.levels)U.book[coin]={bids:d.levels[0]||[],asks:d.levels[1]||[],time:d.time};
+    }).catch(function(){});
+  }
+  function depthView(){
+    var f=focusMarket(); if(!f)return;
+    var coin=coinOf(f.market);
+    $("dpmk").textContent=f.market;
+    loadBook(f.market);
+    var b=U.book[coin];
+    var c=$("dpcv"),o=fit(c),ctx=o.ctx,w=o.w,h=o.h;ctx.clearRect(0,0,w,h);
+    if(!b||!b.bids.length||!b.asks.length){ctx.fillStyle="#9a9e9a";ctx.font="10px sans-serif";ctx.fillText("Loading order book…",8,h/2);return}
+    var N=15, bids=b.bids.slice(0,N), asks=b.asks.slice(0,N);
+    var cb=[],ca=[],s=0;
+    bids.forEach(function(l){s+=Number(l.sz)*Number(l.px);cb.push(s)});
+    s=0;asks.forEach(function(l){s+=Number(l.sz)*Number(l.px);ca.push(s)});
+    var mx=Math.max(cb[cb.length-1],ca[ca.length-1])||1;
+    var bb=Number(bids[0].px), ba=Number(asks[0].px), mid=(bb+ba)/2;
+    var lo=Number(bids[bids.length-1].px), hi=Number(asks[asks.length-1].px);
+    var L0=4,R0=w-4,T0=8,B0=h-16;
+    function X(p){return L0+(p-lo)/((hi-lo)||1)*(R0-L0)}
+    function Y(v){return B0-(v/mx)*(B0-T0)}
+    function area(levels,cum,col,fill){
+      ctx.beginPath();ctx.moveTo(X(Number(levels[0].px)),B0);
+      levels.forEach(function(l,i){ctx.lineTo(X(Number(l.px)),Y(cum[i]))});
+      ctx.lineTo(X(Number(levels[levels.length-1].px)),B0);ctx.closePath();ctx.fillStyle=fill;ctx.fill();
+      ctx.beginPath();levels.forEach(function(l,i){var x=X(Number(l.px)),y=Y(cum[i]);if(i){ctx.lineTo(x,Y(cum[i-1]));ctx.lineTo(x,y)}else ctx.moveTo(x,y)});
+      ctx.strokeStyle=col;ctx.lineWidth=1.6;ctx.stroke();
+    }
+    area(bids,cb,"#2f9a5c","rgba(47,154,92,.18)");
+    area(asks,ca,"#d8476a","rgba(216,71,106,.18)");
+    ctx.strokeStyle="#23262a88";ctx.setLineDash([2,3]);ctx.beginPath();ctx.moveTo(X(mid),T0);ctx.lineTo(X(mid),B0);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle="#7a7f7b";ctx.font="8px monospace";ctx.textAlign="left";ctx.fillText(px(lo),L0,h-4);ctx.textAlign="right";ctx.fillText(px(hi),R0,h-4);ctx.textAlign="center";ctx.fillText("mid "+px(mid),X(mid),h-4);
+    ctx.textAlign="left";ctx.fillText("$"+Math.round(mx).toLocaleString(),L0+2,T0+2);
+    function rows(levels,cum,cls){return "<table><thead><tr><th>"+(cls==="pos"?"Bid":"Ask")+"</th><th class='r'>Size</th><th class='r'>Cum $</th></tr></thead><tbody>"+levels.slice(0,6).map(function(l,i){return "<tr><td class='"+cls+"'>"+px(l.px)+"</td><td class='r'>"+esc(l.sz)+"</td><td class='r'>"+Math.round(cum[i]).toLocaleString()+"</td></tr>"}).join("")+"</tbody></table>"}
+    $("bids").innerHTML=rows(bids,cb,"pos");
+    $("asks").innerHTML=rows(asks,ca,"neg");
+    var tb=cb[cb.length-1], ta=ca[ca.length-1];
+    $("dpstat").innerHTML="spread <b>"+px(ba-bb)+"</b> ("+((ba-bb)/mid*100).toFixed(3)+"%) · bid depth <b class='pos'>$"+Math.round(tb).toLocaleString()+"</b> · ask depth <b class='neg'>$"+Math.round(ta).toLocaleString()+"</b> · book imbalance <b>"+((tb/(tb+ta))*100).toFixed(1)+"% bid</b> · "+N+" levels each side · "+hms(b.time)+" PT";
+  }
+
+  function pressure(){
+    var f=focusMarket(), box=$("press"), ms=markets();
+    if(box.children.length!==ms.length){
+      box.innerHTML=ms.map(function(m){return "<div class='prow' data-mk='"+esc(m.market)+"'><span><b>"+esc(m.market)+"</b></span><div class='pbar'><i></i><u></u></div><span class='pv'></span></div>"}).join("");
+      [].forEach.call(box.children,function(el){el.addEventListener("click",function(){setFocus(el.getAttribute("data-mk"))})});
+    }
+    ms.forEach(function(m,i){
+      var el=box.children[i]; if(!el)return;
+      el.className="prow"+(f&&f.market===m.market?" on":"");
+      var bs=L.buyer&&L.buyer[m.market]?L.buyer[m.market]:null;
+      var share=bs?Number(bs.buyer_share):(num(m.buyer_share)?Number(m.buyer_share):null);
+      el.querySelector(".pbar i").style.width=(share==null?0:share*100).toFixed(1)+"%";
+      el.querySelector(".pv").innerHTML=share==null?"—":"<span class='pos'>"+(share*100).toFixed(1)+"% buy</span> · <span class='neg'>"+((1-share)*100).toFixed(1)+"% sell</span>"+(bs?" <span class='muted'>n="+bs.trades+"</span>":"");
+    });
+  }
+
+  function pipelineView(){
+    var f=focusMarket(), box=$("pipe"), ms=markets();
+    var steps=["ORACLE / MINER","SCORE","GUARD","JUDGE","BANKER","SNIPER","SCRIBE"];
+    var jr=S.journal||[];
+    box.innerHTML=ms.map(function(m){
+      var st=stageFor(m.market)||{}, stage=st.stage||m.decision||"wait";
+      var mine=jr.filter(function(e){return e.market===m.market});
+      var finderLogged=mine.some(function(e){return e.agent===m.desk});
+      var cells=[];
+      function cell(name,txt,cls){cells.push("<div class='"+cls+"'><b>"+esc(name)+"</b>"+esc(txt)+"</div>")}
+      cell(m.desk||"FINDER", finderLogged?"logged":"scanning", finderLogged?"pass":"");
+      var sc=num(m.score)?Number(m.score):null;
+      var sTxt=sc==null?"—":sc.toFixed(2)+" "+(m.side||"");
+      cell("SCORE", sTxt, sc==null?"":sc>0.7?"pass":sc<0.4?"kill":"now");
+      var order=["guard","judge","banker","sniper"];
+      var reached={guard:["awaiting_guard","guard","guard_kill","guard_invalid","judge","judge_kill","banker","banker_block","revenge_block","paper_open","done"],judge:["judge","judge_kill","banker","banker_block","revenge_block","paper_open","done"],banker:["banker","banker_block","revenge_block","paper_open","done"],sniper:["paper_open","done"]};
+      order.forEach(function(ag){
+        var r=reached[ag].indexOf(stage)>=0, txt="not reached", cls="";
+        if(r){
+          if(stage===ag+"_kill"||(ag==="banker"&&(stage==="banker_block"||stage==="revenge_block"))){txt="killed";cls="kill"}
+          else if(stage==="awaiting_"+ag||stage===ag||(ag==="guard"&&stage==="guard_invalid")){txt=stage==="guard_invalid"?"invalid record":"reviewing";cls="now"}
+          else {txt="passed";cls="pass"}
+        }
+        if(ag==="judge"&&S.judge&&S.judge.market===m.market&&S.judge.verdict){txt=String(S.judge.verdict).toLowerCase()}
+        cell(ag.toUpperCase(),txt,cls);
+      });
+      cell("SCRIBE", mine.length+" logged", mine.length?"pass":"");
+      var why=st.reason?st.reason:stage;
+      return "<div class='prow2'><div class='pm' data-mk='"+esc(m.market)+"'><b>"+esc(m.market)+"</b><span>"+esc(stage)+"</span></div><div class='psteps"+"'>"+cells.map(function(c){return f&&f.market===m.market?c.replace("class='","class='focus "):c}).join("")+"</div></div>"+
+        (st.reason?"<div class='muted' style='font-family:var(--mono);font-size:8.5px;margin:-3px 0 2px 70px'>"+esc(m.market)+": "+esc(why)+"</div>":"");
+    }).join("");
+    [].forEach.call(box.querySelectorAll(".pm"),function(el){el.addEventListener("click",function(){setFocus(el.getAttribute("data-mk"))})});
+    var j=S.judge||{};
+    $("pipestat").innerHTML="JUDGE: <b>"+esc(j.verdict||"—")+"</b> · "+esc(j.why||"")+" · stages come from the engine's pipeline record and the journal; nothing here is a trade unless SNIPER recorded a paper fill.";
+  }
+
+  function upgrade(){
+    if(!S)return;
+    try{cards();candlesView();depthView();pressure();pipelineView()}catch(e){console.error(e)}
+  }
+
+  /* full-screen view for any tile */
+  (function(){
+    var back=$("fsback");
+    function closeFs(){[].forEach.call(document.querySelectorAll(".fs"),function(e){e.classList.remove("fs")});document.body.classList.remove("fsopen");[].forEach.call(document.querySelectorAll(".xp"),function(b){b.textContent="⛶"});setTimeout(function(){if(S)render(S);tick2s();upgrade()},60)}
+    [].forEach.call(document.querySelectorAll("main .panel, section.wallet, section.log, #upgrade .panel"),function(p){
+      var ph=p.querySelector(".ph"); if(!ph)return;
+      var b=document.createElement("button"); b.className="xp"; b.type="button"; b.title="Full screen"; b.textContent="⛶";
+      b.addEventListener("click",function(ev){
+        ev.stopPropagation();
+        if(p.classList.contains("fs")){closeFs();return}
+        closeFs(); p.classList.add("fs"); document.body.classList.add("fsopen"); b.textContent="✕";
+        setTimeout(function(){if(S)render(S);tick2s();upgrade()},60);
+      });
+      ph.appendChild(b);
+    });
+    back.addEventListener("click",closeFs);
+    document.addEventListener("keydown",function(e){if(e.key==="Escape")closeFs()});
+  })();
+  [].forEach.call(document.querySelectorAll("#ivs button"),function(b){b.addEventListener("click",function(){U.iv=b.getAttribute("data-iv");[].forEach.call(document.querySelectorAll("#ivs button"),function(x){x.className=x===b?"on":""});upgrade()})});
+
+  /* live feed address discovery: if the tunnel address changes, read the current one from the repo */
+  var feedFails=0, feedLookupAt=0;
+  function discoverFeed(){
+    if(Date.now()-feedLookupAt<60000)return;
+    feedLookupAt=Date.now();
+    fetch(FEED_DOC+"&t="+Date.now(),{cache:"no-store",headers:{Accept:"application/vnd.github.raw"}}).then(function(r){return r.ok?r.json():null}).then(function(d){
+      if(d&&d.url&&/^https:\/\//.test(d.url)&&d.url!==LIVE_FEED){LIVE_FEED=d.url.replace(/\/+$/,"");feedFails=0;pollState()}
+    }).catch(function(){});
+  }
+
   clock();setInterval(clock,1000);
   load();setInterval(load,2000);
   pollCtx();setInterval(pollCtx,2000);
