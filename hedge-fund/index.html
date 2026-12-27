@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="hf-dashboard" content="v20261226-refresh1" />
+<meta name="hf-dashboard" content="v20261227-safe1" />
 <title>Grok Bot · Hedge Fund · Paper</title>
 <meta name="theme-color" content="#e9eae7" />
 <link rel="icon" type="image/png" href="../icon-192.png" />
@@ -19,7 +19,7 @@
   }
   *{box-sizing:border-box}
   html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans)}
-  body{padding:10px 10px 24px;max-width:1180px;margin:0 auto}
+  body{padding:10px 10px 24px;padding-top:calc(10px + env(safe-area-inset-top,0px));padding-left:calc(10px + env(safe-area-inset-left,0px));padding-right:calc(10px + env(safe-area-inset-right,0px));max-width:1180px;margin:0 auto}
   .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
   .pos{color:var(--green)} .neg{color:var(--red)} .muted{color:var(--muted)}
 
@@ -48,9 +48,9 @@
 
   /* grid */
   .grid{position:relative;display:grid;gap:8px;margin-top:8px;grid-template-columns:1fr 1.55fr 1fr;
-    grid-template-areas:"tape checks spec" "fund swarm subs" "posn swarm radar";}
+    grid-template-areas:"tape checks spec" "wallet wallet wallet" "fund swarm subs" "posn swarm radar";}
   .tape{grid-area:tape}.checks{grid-area:checks}.spec{grid-area:spec}.fund{grid-area:fund}
-  .swarm{grid-area:swarm}.subs{grid-area:subs}.posn{grid-area:posn}.radar{grid-area:radar}
+  .swarm{grid-area:swarm}.subs{grid-area:subs}.posn{grid-area:posn}.radar{grid-area:radar}.wallet{grid-area:wallet}
   .panel{position:relative;z-index:1;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-width:0;overflow:hidden;box-shadow:0 1px 0 rgba(255,255,255,.8) inset}
   .ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:6px}
   .ph h2{margin:0;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#5d625f;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -126,7 +126,7 @@
   .posfoot{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;color:var(--muted);margin-top:3px}
 
   /* wallet */
-  .wallet{margin-top:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+  .wallet{position:relative;z-index:1;margin-top:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
   .wgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
   .wgrid.second{grid-template-columns:repeat(5,1fr);margin-top:6px}
   .wt{border-left:3px solid #c9ccc8;padding:3px 8px;background:#f6f7f4;border-radius:4px;min-width:0}
@@ -155,7 +155,7 @@
   .foot{font-family:var(--mono);font-size:9px;color:var(--muted);text-align:center;margin-top:8px}
 
   @media (max-width:899px){
-    .grid{grid-template-columns:1fr 1fr;grid-template-areas:"checks checks" "swarm swarm" "tape spec" "fund subs" "posn radar"}
+    .grid{grid-template-columns:1fr 1fr;grid-template-areas:"checks checks" "wallet wallet" "swarm swarm" "tape spec" "fund subs" "posn radar"}
     .swarm{min-height:380px}
     .wgrid,.wgrid.second{grid-template-columns:repeat(3,1fr)}
     .top{grid-template-columns:auto 1fr;gap:8px}
@@ -173,7 +173,7 @@
     .log td:nth-child(1){width:40px;white-space:nowrap}
     .log td:nth-child(2){width:48px}
     .log td:nth-child(4){width:36px}
-    body{padding:6px 6px 20px}
+    body{padding:6px 6px 20px;padding-top:calc(6px + env(safe-area-inset-top,0px))}
     .top{padding:8px 10px;border-radius:12px}
     .avatar{width:38px;height:38px}
     .brand b{font-size:16px}
@@ -267,7 +267,7 @@
   }
   /* refresh button at the top */
   .refreshbar{display:flex;justify-content:flex-end;margin:0 0 6px}
-  #refreshbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid #1f7a45;background:#2f9a5c;color:#fff;border-radius:999px;padding:7px 14px;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.06em;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  #refreshbtn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;gap:6px;border:1px solid #1f7a45;background:#2f9a5c;color:#fff;border-radius:999px;padding:7px 14px;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.06em;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.12)}
   #refreshbtn:active{transform:translateY(1px)}
   #refreshbtn[disabled]{opacity:.7;cursor:progress}
   #refreshbtn .ic{display:inline-block;font-size:14px;line-height:1}
@@ -353,8 +353,6 @@
       <canvas id="radarcv" height="190"></canvas>
       <div class="radarfoot"><span id="radl">—</span><span id="radr">—</span></div>
     </section>
-  </main>
-
   <section class="wallet">
     <div class="ph"><h2>The Paper Fund · Hyperliquid · <b id="walupd">—</b></h2><span class="live paper"><i></i>PAPER</span></div>
     <div class="wgrid" id="w1"></div>
@@ -364,6 +362,9 @@
       <div class="mini"><div class="k">Unrealized P&amp;L</div><canvas id="upcv" height="70"></canvas></div>
     </div>
   </section>
+
+  </main>
+
 
   <section class="log">
     <div class="ph"><h2>Grok Bot · Desk Log</h2><span class="live paper"><i></i>PAPER</span></div>
