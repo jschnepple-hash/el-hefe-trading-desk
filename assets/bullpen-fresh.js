@@ -272,8 +272,13 @@
         setText(r.cells[3], isFinite(ret) ? ((ret > 0 ? '+' : '') + ret.toFixed(2) + '%') : '—');
         setText(r.cells[4], Number(t.dd).toFixed(2) + '%');
         var verdict;
-        if (label === '1x') verdict = t.pass ? 'SAFE · PASS' : 'FAIL · DD >10%';
-        else verdict = t.pass ? 'PASS' : 'FAIL · DD >10%';
+        var dd = Number(t.dd);
+        if (t.pass === true) verdict = label === '1x' ? 'SAFE · PASS' : 'PASS';
+        else if (t.pass === false && isFinite(dd) && dd > 10) verdict = 'FAIL · DD >10%';
+        else if (t.pass === false) verdict = 'FAIL';
+        else if (isFinite(dd) && dd > 10) verdict = 'DD >10%';
+        else if (isFinite(dd)) verdict = 'Within 10% drop';
+        else verdict = '—';
         setText(r.cells[6], verdict);
         colorNum(r.cells[2], t.net);
       });

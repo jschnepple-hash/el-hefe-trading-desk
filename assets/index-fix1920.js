@@ -24111,12 +24111,12 @@ _9.createRoot(document.getElementById("root")).render(
     var out = [];
     (feed.bots || []).forEach(function (b) {
       (b.positions || []).forEach(function (p) {
-        out.push({ bot: b.name, botObj: b, pair: p.pair, side: p.side, size: p.notional != null ? "$" + Number(p.notional).toLocaleString("en-US") : null, entry: p.entry, mark: p.mark, stop: p.stop, tp: p.tp, pnl: p.pnl });
+        out.push({ bot: b.name, botObj: b, desk: "26-bot desk", pair: p.pair, side: p.side, size: p.notional != null ? "$" + Number(p.notional).toLocaleString("en-US") : null, entry: p.entry, mark: p.mark, stop: p.stop, tp: p.tp, pnl: p.pnl });
       });
     });
     var sp = (((feed.bullpen || {}).spot_desk) || {}).positions || [];
     sp.forEach(function (p) {
-      out.push({ bot: "Spot desk", botObj: null, pair: p.pair, side: "LONG", size: p.qty != null ? Number(p.qty).toPrecision(4) + " " + sym(p.pair) : null, entry: p.entry, mark: p.mark, stop: p.stop, tp: p.tp, pnl: p.unreal });
+      out.push({ bot: "separate spot desk", botObj: null, desk: "separate spot desk", pair: p.pair, side: "LONG", size: p.qty != null ? Number(p.qty).toPrecision(4) + " " + sym(p.pair) : null, entry: p.entry, mark: p.mark, stop: p.stop, tp: p.tp, pnl: p.unreal });
     });
     return out;
   }
@@ -24153,9 +24153,14 @@ _9.createRoot(document.getElementById("root")).render(
       var pos = bySym[s];
       var pnl = pos.reduce(function (a, o) { return a + (num(o.pnl) || 0); }, 0);
       var sig = signalFor(s);
+      var botOpen = opens.filter(function (o) { return o.desk !== "separate spot desk"; }).length;
+      var spotOpen = opens.filter(function (o) { return o.desk === "separate spot desk"; }).length;
+      var spotHere = pos.filter(function (o) { return o.desk === "separate spot desk"; }).length;
+      var botHere = pos.length - spotHere;
+      var where = spotHere && !botHere ? (spotHere + " open on the separate spot desk") : (botHere + " open on the 26-bot desk" + (spotHere ? " · " + spotHere + " on the separate spot desk" : ""));
       var rows = [
         ["Status", "active"],
-        ["Open positions", String(pos.length) + " (desk total " + opens.length + " open)"],
+        ["Open positions", where + " · 26-bot desk total " + botOpen + " open · separate spot desk " + spotOpen + " open"],
         ["P&L", usd(pnl) + " unrealized"]
       ];
       pos.forEach(function (o, i) {
@@ -24163,13 +24168,13 @@ _9.createRoot(document.getElementById("root")).render(
       });
       rows.push(["Last signal", sig ? sig.title + (sig.at ? " (" + sig.at + ")" : "") : (pos[0].botObj && pos[0].botObj.doing) || "n/a"]);
       rows.push(["Feed", updateLabel()]);
-      markers.push({ id: "live-pos-" + s, tag: s, title: s + ": " + pos.length + " open paper position" + (pos.length === 1 ? "" : "s") + " · " + usd(pnl), cat: "Open Position", color: pnl < 0 ? RED : GREEN, ring: 0, by: pos.map(function (o) { return o.bot; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).join(", "), at: feed.updated_at_pt || "", rows: rows, liveTip: s + " · active · " + pos.length + " open · P&L " + usd(pnl) });
+      markers.push({ id: "live-pos-" + s, tag: s, title: s + ": " + where + " · " + usd(pnl), cat: spotHere && !botHere ? "Separate spot desk" : "Open Position", color: pnl < 0 ? RED : GREEN, ring: 0, by: pos.map(function (o) { return o.bot; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).join(", "), at: feed.updated_at_pt || "", rows: rows, liveTip: s + " · active · " + where + " · P&L " + usd(pnl) });
     });
     // 2) Risk status
     var risk = feed.risk || {};
     var rb = bots.filter(function (b) { return b.id === "risk-liquidation-manager"; })[0];
     markers.push({ id: "live-risk", tag: "RISK", title: "Risk: " + (risk.status || "n/a") + " · peak drawdown " + (num(risk.peak_dd_pct) !== null ? Number(risk.peak_dd_pct).toFixed(2) + "%" : "n/a"), cat: "Desk Status", color: String(risk.status).toUpperCase() === "GREEN" && !risk.circuit_breaker_triggered ? GREEN : AMBER, ring: 0, by: "Risk & Liquidation Manager", at: feed.updated_at_pt || "",
-      rows: [["Status", rb ? botState(rb) : "n/a"], ["Risk", String(risk.status || "n/a") + " · audit " + String(risk.audit_status || "n/a")], ["Circuit breaker", risk.circuit_breaker_triggered ? "triggered" : "not triggered"], ["Daily drawdown", num(risk.daily_dd_pct) !== null ? Number(risk.daily_dd_pct).toFixed(2) + "%" : "n/a"], ["Peak drawdown", num(risk.peak_dd_pct) !== null ? Number(risk.peak_dd_pct).toFixed(2) + "%" : "n/a"], ["Open positions", String(opens.length) + " on desk"], ["Last signal", rb ? rb.doing : "n/a"], ["Feed", updateLabel()]] });
+      rows: [["Status", rb ? botState(rb) : "n/a"], ["Risk", String(risk.status || "n/a") + " · audit " + String(risk.audit_status || "n/a")], ["Circuit breaker", risk.circuit_breaker_triggered ? "triggered" : "not triggered"], ["Daily drawdown", num(risk.daily_dd_pct) !== null ? Number(risk.daily_dd_pct).toFixed(2) + "%" : "n/a"], ["Peak drawdown", num(risk.peak_dd_pct) !== null ? Number(risk.peak_dd_pct).toFixed(2) + "%" : "n/a"], ["Open positions", opens.filter(function (o) { return o.desk !== "separate spot desk"; }).length + " on the 26-bot desk · " + opens.filter(function (o) { return o.desk === "separate spot desk"; }).length + " on the separate spot desk"], ["Last signal", rb ? rb.doing : "n/a"], ["Feed", updateLabel()]] });
     markers[markers.length - 1].liveTip = "RISK · " + (rb ? botState(rb) : "") + " · " + (risk.status || "");
     // 3) Signal coins from Market Intel, skipping coins already shown as open positions
     radar.forEach(function (r) {
@@ -24362,19 +24367,34 @@ _9.createRoot(document.getElementById("root")).render(
     });
     var kc = summary.kill_controls || {};
     var html = '<div style="font-weight:800;color:#39ff88;letter-spacing:.03em">PAPER TRADE JOURNAL · STOP PROTECTION</div>' +
-      '<div>Closed ' + summary.closed_trades + ' · wins ' + summary.wins + ' · losses ' + summary.losses + ' · net ' + money(summary.net_pnl_closed_usd) + ' · journal rows ' + summary.journal_rows + '</div>' +
+      '<div>' + summary.closed_trades + ' closed trades + ' + summary.partial_closes + ' partial closes = ' + summary.journal_rows + ' journal entries · ' + summary.wins + ' wins and ' + summary.losses + ' losses across those entries · net ' + money(summary.net_pnl_closed_usd) + '</div>' +
       '<div>Open in journal ' + summary.open_count + ' · missing stops ' + summary.missing_stop_count + ' · stops moved further away ' + summary.stops_moved_further_away + ' · halt ' + (kc.halted ? 'on' : 'off') + '</div>' +
       (lines.length ? '<div>' + lines.join('<br>') + '</div>' : '') +
-      '<div style="color:#8b95c9">Journal snapshot ' + (summary.generated_at_pt || '') + ' · paper only. Stops are not moved further away.</div>';
+      '<div style="color:#8b95c9">Journal updated ' + (summary.generated_at_pt || '') + ' · paper only. Stops are not moved further away.</div>';
     if (box.getAttribute('data-sig') !== html) {
       box.innerHTML = html;
       box.setAttribute('data-sig', html);
     }
   }
+  function useSummary(j) {
+    if (!j) return false;
+    summary = j;
+    render();
+    return true;
+  }
+  function pullLocal() {
+    return fetch('./assets/paper-trade-journal-summary.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { useSummary(j); }).catch(function () {});
+  }
   function pull() {
-    fetch('./assets/paper-trade-journal-summary.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
-      if (j) { summary = j; render(); }
-    }).catch(function () {});
+    fetch('https://api.github.com/gists/4f9dc9ac03d3859eef9281fc57c7abb7?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (g) {
+      var f = g && g.files && g.files['live-desk-state.json'];
+      if (!f) return pullLocal();
+      var ready = (f.content && !f.truncated) ? Promise.resolve(JSON.parse(f.content)) : fetch(f.raw_url, { cache: 'no-store' }).then(function (r) { return r.json(); });
+      return ready.then(function (feed) {
+        var live = feed && feed.bullpen && feed.bullpen.journal_summary;
+        if (!useSummary(live)) return pullLocal();
+      });
+    }).catch(function () { return pullLocal(); });
   }
   pull();
   setInterval(pull, 60000);
