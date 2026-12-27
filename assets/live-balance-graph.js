@@ -1114,7 +1114,8 @@
     if (!r.positions && !(d.bots && d.bots.length)) return null;
     // Include the separate spot desk so the headline equals the listed positions.
     var total = 0;
-    tilePnlList(d).forEach(function (x) { if (x.v != null) total += x.v; });
+    // Sum the cent-rounded position values so the headline equals the listed rows.
+    tilePnlList(d).forEach(function (x) { if (x.v != null) total += Math.round(x.v * 100) / 100; });
     return Math.round(total * 100) / 100;
   }
   function setLeafText(elm, txt) {
@@ -1168,8 +1169,8 @@
       var col = x.v < 0 ? "#ff5c8a" : "#39ff88";
       if (cell.style.color !== col) cell.style.color = col;
     });
-    if (spotRow) setLeafText(spotRow.children[1], signedUsd(spot, 2));
-    if (futRow) setLeafText(futRow.children[1], signedUsd(fut, 2));
+    if (spotRow) setLeafText(spotRow.children[1], signedUsd(Math.round(spot * 100) / 100, 2));
+    if (futRow) setLeafText(futRow.children[1], signedUsd(Math.round(fut * 100) / 100, 2));
   }
   // Update text React owns without detaching its nodes. Replacing children via
   // textContent made React's later removeChild of the td-kpi-sync span throw
