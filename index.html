@@ -16,15 +16,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
-    <link rel="manifest" href="./manifest.json?v=20261226-tile17" />
+    <link rel="manifest" href="./manifest.json?v=20261226-tile18" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="icon" type="image/png" href="./icon-192.png" />
-    <script type="module" crossorigin src="./assets/index-fix1920.js?v=20261226-tile17"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-wL3CCRZb.css?v=20261226-tile17">
+    <script type="module" crossorigin src="./assets/index-fix1920.js?v=20261226-tile18"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-wL3CCRZb.css?v=20261226-tile18">
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {
-          navigator.serviceWorker.register('./sw.js?v=20261226-tile17', { updateViaCache: 'none' }).then(function (reg) { try { reg.update(); } catch (e) {} }).catch(function () {});
+          navigator.serviceWorker.register('./sw.js?v=20261226-tile18', { updateViaCache: 'none' }).then(function (reg) { try { reg.update(); } catch (e) {} }).catch(function () {});
         });
       }
     </script>
@@ -34,7 +34,7 @@
   </head>
   <body>
     <div id="root"></div>
-    <script defer src="./assets/live-balance-graph.js?v=20261226-tile17"></script>
+    <script defer src="./assets/live-balance-graph.js?v=20261226-tile18"></script>
     <script>
       (function () {
         // Open at the top. The floor-radar auto-open calls scrollIntoView and was jumping the page down.
@@ -294,161 +294,55 @@
         if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
       })();
     </script>
-    <script id="floor-radar-raw-fallback">
+      <script defer src="./assets/bullpen-fresh.js?v=20261226-tile18"></script>
+      <script defer src="./assets/bsp-bullpen-panels.js?v=20261226-tile18"></script>
+    <style id="floor-radar-removed">
+      /* Jason (Dec 26, 7:07 PM PT): remove the Floor Radar. Command Station keeps its place and takes the full row. */
+      #lb-radar-slot,
+      .td-radar-stage,
+      .td-radar-scope,
+      .td-radar-live-status,
+      .lb-radar-title,
+      option[value="radar"],
+      button[data-floor-radar-nav="1"] { display: none !important; }
+      #lb-radar-row > .td-cmdstation { max-width: 100% !important; flex: 1 1 auto !important; width: 100% !important; }
+    </style>
+    <script id="floor-radar-removed-script">
       (function () {
-        // Floor Radar fallback. Runs from the page itself so a cached main bundle, or a blocked
-        // api.github.com request (60/hour limit), cannot leave the radar on its default labels.
-        // Uses the raw gist file (same public paper desk feed) and public Coinbase prices. Paper only.
-        var RAW = "https://gist.githubusercontent.com/jschnepple-hash/4f9dc9ac03d3859eef9281fc57c7abb7/raw/live-desk-state.json";
-        var feed = null, px = {}, op = {}, pxAt = 0;
-        var COINS = ["BTC", "ETH", "SOL", "XRP", "LINK", "AVAX", "SUI", "ADA"];
-        function num(x) { var n = Number(x); return isFinite(n) ? n : null; }
-        function sym(p) { return String(p || "").split(/[-\/]/)[0].toUpperCase(); }
-        function pxText(n) {
-          n = num(n); if (n === null) return "price n/a";
-          if (n >= 1000) return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-          if (n >= 1) return "$" + n.toFixed(2);
-          if (n >= 0.01) return "$" + n.toFixed(4);
-          return "$" + Number(n.toPrecision(3)).toString();
+        function isRadarNav(el) {
+          if (!el || el.tagName !== "BUTTON") return false;
+          return /^\s*◎?\s*Floor Radar\b/i.test(el.textContent || "");
         }
-        function pnlShort(n) { n = num(n); if (n === null) return "n/a"; var a = Math.abs(n); return (n < 0 ? "-$" : n > 0 ? "+$" : "$") + (a >= 100 ? a.toFixed(0) : a.toFixed(2)); }
-        function pctText(n) { n = num(n); if (n === null) return "n/a"; return (n > 0 ? "+" : n < 0 ? "-" : "") + Math.abs(n).toFixed(2) + "%"; }
-        function clockPT(ms) { try { return new Date(ms).toLocaleTimeString("en-US", { timeZone: "America/Los_Angeles", hour: "numeric", minute: "2-digit", second: "2-digit" }) + " PT"; } catch (e) { return ""; } }
-        function positions() {
-          var out = [];
-          ((feed && feed.bots) || []).forEach(function (b) {
-            (b.positions || []).forEach(function (p) { out.push({ pair: p.pair, side: p.side, qty: p.qty, notional: p.notional, entry: p.entry, mark: p.mark, pnl: p.pnl }); });
+        function sweep() {
+          document.querySelectorAll("button").forEach(function (btn) {
+            if (isRadarNav(btn) && btn.getAttribute("data-floor-radar-nav") !== "1") btn.setAttribute("data-floor-radar-nav", "1");
           });
-          var sp = (((feed && feed.bullpen) || {}).spot_desk || {}).positions || [];
-          sp.forEach(function (p) { out.push({ pair: p.pair, side: "LONG", qty: p.qty, notional: null, entry: p.entry, mark: p.mark, pnl: p.unreal }); });
-          return out;
-        }
-        function livePnl(o) {
-          var snap = num(o.pnl), mark = num(o.mark), live = num(px[sym(o.pair)]);
-          var q = num(o.qty);
-          if (!(q > 0)) { var n = num(o.notional), e = num(o.entry); q = (n !== null && e) ? n / e : null; }
-          if (live === null || mark === null || q === null || snap === null) return snap;
-          var side = String(o.side || "").toUpperCase() === "SHORT" ? -1 : 1;
-          return snap + q * (live - mark) * side;
-        }
-        function markers() {
-          var opens = positions(), by = {}, list = [];
-          opens.forEach(function (o) { var s = sym(o.pair); (by[s] = by[s] || []).push(o); });
-          Object.keys(by).forEach(function (s) { list.push({ tag: s, kind: "pos", pos: by[s] }); });
-          list.push({ tag: "RISK", kind: "risk" });
-          (((feed.bullpen || {}).radar) || []).forEach(function (r) {
-            if (r.by !== "Market Intel & Signals") return;
-            if (by[r.tag] || list.some(function (m) { return m.tag === r.tag; })) return;
-            list.push({ tag: r.tag, kind: "sig" });
+          document.querySelectorAll('option[value="radar"]').forEach(function (o) {
+            if (!o.hidden) o.hidden = true;
+            if (!o.disabled) o.disabled = true;
           });
-          return list;
-        }
-        function labelHtml(m) {
-          if (m.kind === "risk") return null;
-          var live = num(px[m.tag]);
-          var sub = "", tone = "";
-          if (m.kind === "pos") {
-            var pnl = 0, ok = false;
-            m.pos.forEach(function (o) { var v = livePnl(o); if (v !== null) { pnl += v; ok = true; } });
-            sub = ok ? "P&L " + pnlShort(pnl) : "P&L n/a";
-            tone = ok ? (pnl < 0 ? "down" : pnl > 0 ? "up" : "") : "";
-          } else {
-            var o = num(op[m.tag]);
-            if (live !== null && o) { var ch = (live - o) / o * 100; sub = "24h " + pctText(ch); tone = ch < 0 ? "down" : ch > 0 ? "up" : ""; }
-            else sub = "24h n/a";
-          }
-          return '<span class="fr-sym">' + m.tag + '</span><span class="fr-px">' + pxText(live) + '</span><span class="fr-sub' + (tone ? " " + tone : "") + '">' + sub + '</span>';
-        }
-        function bundleOwnsRadar() {
-          var slot = document.getElementById("lb-radar-slot");
-          if (!slot) return false;
-          var painted = slot.querySelector(".td-radar-blip .fr-px");
-          var status = document.querySelector(".td-radar-live-status");
-          return !!(painted && status && /Live prices/.test(status.textContent || ""));
-        }
-        function paint() {
-          if (!feed || bundleOwnsRadar()) return;
-          var slot = document.getElementById("lb-radar-slot");
-          if (!slot) return;
-          var blips = slot.querySelectorAll(".td-radar-blip");
-          if (!blips.length) return;
-          var list = markers();
-          blips.forEach(function (el, i) {
-            var m = list[i];
-            if (!m) { if (el.style.display !== "none") el.style.display = "none"; return; }
-            if (el.style.display === "none") el.style.display = "";
-            var html = labelHtml(m);
-            if (html === null) { if (el.textContent !== m.tag) el.textContent = m.tag; }
-            else if (el.innerHTML !== html) el.innerHTML = html;
-            el.setAttribute("data-fr-fallback", "1");
-            // Old cached bundles place blips for short labels; spread these larger labels evenly.
-            var spots = [[50, 14], [82, 30], [82, 66], [50, 86], [18, 66], [18, 30], [36, 42], [64, 50], [50, 64]];
-            var sp = spots[i] || [50, 50];
-            var lx = sp[0].toFixed(2) + "%", ly = sp[1].toFixed(2) + "%";
-            if (el.style.left !== lx) el.style.left = lx;
-            if (el.style.top !== ly) el.style.top = ly;
-            if (el.style.marginLeft) el.style.marginLeft = "";
-          });
-          var line = slot.querySelector(".td-radar-live-status") || (slot.parentElement && slot.parentElement.querySelector(":scope > .td-radar-live-status"));
-          if (!line) {
-            line = document.createElement("div");
-            line.className = "td-radar-live-status";
-            line.style.cssText = "font:700 10px/1.3 'JetBrains Mono',monospace;margin-top:6px;letter-spacing:.4px;color:#39ff88;";
-            slot.appendChild(line);
-          }
-          if (line) {
-            var fresh = pxAt && Date.now() - pxAt < 45000;
-            var txt = "Floor Radar · " + list.length + " markers · " + (pxAt ? (fresh ? "Live prices " : "Prices delayed ") + "Coinbase " + clockPT(pxAt) : "Live prices loading") + " · desk snapshot " + (feed.updated_at_pt || "n/a");
-            if (line.textContent !== txt) line.textContent = txt;
-          }
-        }
-        function loadFeed() {
-          fetch(RAW + "?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
-            if (j && typeof j === "object") { feed = j; paint(); }
-          }).catch(function () {});
-        }
-        function loadPrices() {
-          COINS.forEach(function (s) {
-            fetch("https://api.exchange.coinbase.com/products/" + s + "-USD/stats", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
-              if (!j) return;
-              var last = parseFloat(j.last), open = parseFloat(j.open);
-              if (last > 0) { px[s] = last; pxAt = Date.now(); }
-              if (open > 0) op[s] = open;
-              paint();
-            }).catch(function () {});
+          document.querySelectorAll("select").forEach(function (sel) {
+            var first = sel.options && sel.options[0];
+            if (first && /Floor Radar/.test(first.textContent || "") && first.value === "") {
+              var t = first.textContent.replace(/,\s*Floor Radar/, "");
+              if (first.textContent !== t) first.textContent = t;
+            }
+            if (sel.value === "radar") sel.value = "";
           });
         }
-        function connect() {
-          try {
-            var ws = new WebSocket("wss://ws-feed.exchange.coinbase.com");
-            ws.onopen = function () { ws.send(JSON.stringify({ type: "subscribe", product_ids: COINS.map(function (s) { return s + "-USD"; }), channels: ["ticker"] })); };
-            ws.onmessage = function (ev) {
-              try {
-                var m = JSON.parse(ev.data);
-                if (m.type !== "ticker" || !m.price) return;
-                var s = String(m.product_id || "").split("-")[0];
-                var p = parseFloat(m.price), o = parseFloat(m.open_24h);
-                if (p > 0) { px[s] = p; pxAt = Date.now(); }
-                if (o > 0) op[s] = o;
-              } catch (e) {}
-            };
-            ws.onclose = function () { setTimeout(connect, 5000); };
-            ws.onerror = function () { try { ws.close(); } catch (e) {} };
-          } catch (e) { setTimeout(connect, 10000); }
-        }
-        var css = document.createElement("style");
-        css.textContent = "@media (max-width:639px){#lb-radar-row{--lb-radar-size:min(92vw, 360px) !important;}#lb-radar-slot{width:min(92vw, 360px) !important;min-width:min(92vw, 360px) !important;height:auto !important;}#lb-radar-slot .td-radar-scope{height:min(92vw, 360px) !important;min-height:min(92vw, 360px) !important;}}@media (min-width:640px){#lb-radar-row{--lb-radar-size:320px !important;}#lb-radar-slot{width:320px !important;min-width:320px !important;height:auto !important;}#lb-radar-slot .td-radar-scope{height:320px !important;min-height:320px !important;}}#lb-radar-slot{height:auto !important;min-height:0 !important;padding-bottom:34px !important;}#lb-radar-slot > .td-radar-live-status{display:block;clear:both;}#lb-radar-slot .td-radar-blip[data-fr-fallback]{display:flex;flex-direction:column;align-items:center;white-space:nowrap;border-radius:8px;line-height:1.05;padding:2px 4px;}#lb-radar-slot .td-radar-blip .fr-sym{font-size:11px;font-weight:800;}#lb-radar-slot .td-radar-blip .fr-px{font-size:10px;font-weight:700;color:#eafff1;}#lb-radar-slot .td-radar-blip .fr-sub{font-size:9px;font-weight:800;}#lb-radar-slot .td-radar-blip .fr-sub.up{color:#39ff88;}#lb-radar-slot .td-radar-blip .fr-sub.down{color:#ff6b8a;}";
-        document.head.appendChild(css);
+        // Block the auto-open and any tap that would open the Floor Radar view.
+        document.addEventListener("click", function (e) {
+          var btn = e.target && e.target.closest ? e.target.closest("button") : null;
+          if (isRadarNav(btn)) { e.preventDefault(); e.stopImmediatePropagation(); }
+        }, true);
+        var queued = false;
+        function schedule() { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; sweep(); }); }
         function start() {
-          loadFeed(); loadPrices(); connect();
-          setInterval(loadFeed, 60000);
-          setInterval(loadPrices, 60000);
-          setInterval(paint, 1000);
+          sweep();
+          new MutationObserver(schedule).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
         }
         if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
       })();
     </script>
-      <script defer src="./assets/bullpen-fresh.js?v=20261226-tile17"></script>
-      <script defer src="./assets/bsp-bullpen-panels.js?v=20261226-tile17"></script>
   </body>
 </html>
