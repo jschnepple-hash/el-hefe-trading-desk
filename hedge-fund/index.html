@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="hf-dashboard" content="v20261226-dash1" />
+<meta name="hf-dashboard" content="v20261226-live2s" />
 <title>Grok Bot · Hedge Fund · Paper</title>
 <meta name="theme-color" content="#e9eae7" />
 <link rel="icon" type="image/png" href="../icon-192.png" />
@@ -963,12 +963,202 @@
     S=d;focus=focusMarket();
     header();tape();checks();spectrum();funding();subs();posPanel();radar();wallet();log();details();swarmCap();
   }
-  function load(){
-    fetch("./state.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("state "+r.status);return r.json()}).then(render).catch(function(e){$("foot").textContent="Paper data not loaded ("+e.message+")."});
+
+  /* ---------- live data every 2 seconds (real sources only) ----------
+     Market data: Hyperliquid public websocket (allMids + trades for the xyz dex)
+     plus the public read-only info API (metaAndAssetCtxs every 2 s, 5m candles every 30 s).
+     Paper fund state: read-only live feed of the engine's state and journal, polled every 2 s,
+     falling back to ./state.json. Crypto (BTC, ETH, SOL) is removed from this fund. */
+  var LIVE_FEED="https://buy-schools-registration-bloggers.trycloudflare.com";
+  var REMOVED={BTC:1,ETH:1,SOL:1};
+  var COINS={NVDA:"xyz:NVDA",TSLA:"xyz:TSLA",AAPL:"xyz:AAPL",MU:"xyz:MU",SP500:"xyz:SP500",GOLD:"xyz:GOLD"};
+  var L={mids:{},trades:{},ctx:{},candles:{},buyer:null,wsOk:false,wsAt:0,ctxAt:0,stateAt:0,stateSrc:"",candleAt:0,base:null};
+  function mk(c){return String(c||"").replace(/^xyz:/,"").toUpperCase()}
+  function isRemoved(c){return !!REMOVED[mk(c)]}
+  function stripCrypto(d){
+    if(!d)return d;
+    d.markets=(d.markets||[]).filter(function(m){return m&&!isRemoved(m.market)});
+    d.pipeline=(d.pipeline||[]).filter(function(p){return !isRemoved(p.market)});
+    d.tape=(d.tape||[]).filter(function(t){return !isRemoved(t.coin)});
+    d.journal=(d.journal||[]).filter(function(e){return !isRemoved(e.market)});
+    return d;
   }
+  function pstdev(a){if(!a.length)return 0;var m=a.reduce(function(s,x){return s+x},0)/a.length;return Math.sqrt(a.reduce(function(s,x){return s+(x-m)*(x-m)},0)/a.length)}
+  function clip01(x){return Math.max(0,Math.min(1,x))}
+  function hms(ms){var d=new Date(ms);return isNaN(d)?"—":d.toLocaleTimeString("en-US",{timeZone:"America/Los_Angeles",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false})}
+  function watchLive(){
+    if(!S)return null;
+    if(S.watch_started){var t=new Date(S.watch_started).getTime();if(!isNaN(t))return Math.max(0,(Date.now()-t)/60000)}
+    return num(S.watch_minutes)?Number(S.watch_minutes):null;
+  }
+  function watchText(){
+    var m=watchLive(); if(m==null)return "—";
+    var s=Math.floor(m*60); return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2);
+  }
+  // Same formula as engine.score_market, on closed 5m candles, with live 1h buyer share.
+  function rescore(m){
+    var cs=L.candles[m.market]; if(!cs||cs.length<72)return;
+    var vols=cs.map(function(c){return c.v*((c.o+c.h+c.l+c.c)/4)});
+    var latest=0,i; for(i=vols.length-12;i<vols.length;i++)latest+=vols[i];
+    var blocks=[], end=vols.length-12;
+    for(i=0;i<24;i++){var b=end-12*(i+1); if(b<0)break; var s=0; for(var k=b;k<b+12;k++)s+=vols[k]; blocks.push(s)}
+    var vol_z=0, vol_norm=0.5;
+    if(blocks.length>=8&&pstdev(blocks)!==0){vol_z=(latest-blocks.reduce(function(s,x){return s+x},0)/blocks.length)/pstdev(blocks);vol_norm=clip01((vol_z+2)/4)}
+    var bs=L.buyer&&L.buyer[m.market]?L.buyer[m.market].buyer_share:null;
+    var buyer=bs!=null?Number(bs):(num(m.buyer_share)?Number(m.buyer_share):0.5);
+    var closes=cs.map(function(c){return c.c});
+    var s20=0,s60=0; for(i=closes.length-20;i<closes.length;i++)s20+=closes[i]; s20/=20;
+    for(i=closes.length-60;i<closes.length;i++)s60+=closes[i]; s60/=60;
+    var rets=[]; for(i=1;i<closes.length;i++){if(closes[i-1])rets.push((closes[i]-closes[i-1])/closes[i-1])}
+    var vol=rets.length>=10?pstdev(rets.slice(-60)):0;
+    var trend=(s60&&vol>0)?clip01(0.5+0.5*Math.tanh(((s20-s60)/s60)/vol)):0.5;
+    var sl=(vol_norm+buyer+trend)/3, ss=(vol_norm+(1-buyer)+(1-trend))/3;
+    m.volume_z=+vol_z.toFixed(4); m.volume_norm=+vol_norm.toFixed(4); m.buyer_share=+buyer.toFixed(4);
+    m.trend_long=+trend.toFixed(4); m.sma20=s20; m.sma60=s60;
+    m.score_long=+sl.toFixed(4); m.score_short=+ss.toFixed(4);
+    if(sl>=ss){m.side="long";m.score=m.score_long}else{m.side="short";m.score=m.score_short}
+    m.score_live=true;
+    var sp=closes.slice(-48);
+    var mid=L.mids[COINS[m.market]];
+    if(num(mid))sp=sp.concat([Number(mid)]);
+    m.spark=sp; m.spark_live=num(mid);
+  }
+  function applyLive(){
+    if(!L.base)return;
+    var d=JSON.parse(JSON.stringify(L.base));
+    stripCrypto(d);
+    (d.markets||[]).forEach(function(m){
+      var c=COINS[m.market]||m.coin;
+      if(num(L.mids[c]))m.mid=Number(L.mids[c]);
+      var x=L.ctx[c];
+      if(x){
+        if(num(x.funding))m.funding=Number(x.funding);
+        if(num(x.markPx))m.mark=Number(x.markPx);
+        if(num(x.openInterest)&&num(x.markPx))m.open_interest_usd=Number(x.openInterest)*Number(x.markPx);
+      }
+      rescore(m);
+    });
+    var live=[];
+    Object.keys(L.trades).forEach(function(c){if(!isRemoved(c))live=live.concat(L.trades[c])});
+    if(live.length){
+      var seen={};
+      live=live.filter(function(t){var k=t.coin+"|"+t.tid;if(seen[k])return false;seen[k]=1;return true});
+      live.sort(function(a,b){return a.t-b.t});
+      d.tape=live.slice(-40);
+      d.tape_live=true;
+    }
+    var wm=null;
+    if(d.watch_started){var t0=new Date(d.watch_started).getTime();if(!isNaN(t0))wm=(Date.now()-t0)/60000}
+    if(wm!=null){d.watch_minutes=wm; d.watch_ready=wm>=60}
+    // mark open paper positions to the live mid (same formula as the engine)
+    var unreal=0;
+    (d.positions||[]).forEach(function(p){
+      var c=COINS[p.market]||("xyz:"+p.market);
+      var mid=num(L.mids[c])?Number(L.mids[c]):Number(p.mid);
+      if(num(mid)&&num(p.entry)&&num(p.notional)){
+        var dir=p.side==="long"?1:-1;
+        p.mid=mid;
+        p.unrealized=dir*(mid-Number(p.entry))/Number(p.entry)*Number(p.notional);
+      }
+      unreal+=Number(p.unrealized)||0;
+    });
+    if((d.positions||[]).length&&num(d.cash)){d.unrealized=unreal;d.equity=Number(d.cash)+unreal}
+    if(d.equity_history&&d.equity_history.length){
+      d.equity_history=d.equity_history.concat([{t:new Date().toISOString(),equity:d.equity,unrealized:d.unrealized,live:true}]);
+    }
+    S=d; focus=focusMarket();
+    var scrolls=[];
+    [".logwrap","details .wide"].forEach(function(sel){[].forEach.call(document.querySelectorAll(sel),function(e){scrolls.push([e,e.scrollTop])})});
+    header();tape();checks();spectrum();funding();subs();posPanel();radar();wallet();log();details();swarmCap();
+    scrolls.forEach(function(s){s[0].scrollTop=s[1]});
+    liveLabels();
+  }
+  function liveLabels(){
+    if(!S)return;
+    $("watchv").textContent=watchText()+" / 60m";
+    var wm=watchLive();
+    var wt=$("w2")?$("w2").children[4]:null;
+    if(wt&&wt.querySelector(".v")&&wm!=null)wt.querySelector(".v").textContent=watchText()+" min";
+    var rows=document.querySelectorAll("#chkbody .chk .val");
+    if(rows.length>4&&wm!=null)rows[4].textContent=watchText()+" / 60 min";
+    var cap=$("swarmcap");
+    if(cap&&!position()&&!S.watch_ready&&wm!=null)cap.innerHTML="<span class='muted'>WATCHING · </span>"+watchText()+" / 60 MIN<span class='muted'> · no trade yet</span>";
+    var pl=$("posl");
+    if(pl&&/5m closes/.test(pl.textContent)&&focusMarket()&&focusMarket().spark_live)pl.textContent=pl.textContent.replace(/ \+ live mid$/,"")+" + live mid";
+    var src=[];
+    src.push(L.wsOk?"market stream live":"market stream reconnecting");
+    if(L.ctxAt)src.push("funding "+hms(L.ctxAt));
+    if(L.stateAt)src.push("paper state "+hms(L.stateAt)+(L.stateSrc==="live"?" (live feed)":" (published copy)"));
+    $("walupd").textContent="live "+hms(Date.now())+" PT";
+    $("foot").textContent="Paper only · refreshed every 2 s · "+src.join(" · ")+" · Hyperliquid public data · stocks and gold";
+  }
+  function tick2s(){try{applyLive()}catch(e){console.error(e)}}
+
+  function pollState(){
+    var done=false;
+    function use(d,src){if(done&&src!=="live")return;done=true;L.base=stripCrypto(d);if(d.buyer_share_live)L.buyer=d.buyer_share_live;L.stateAt=Date.now();L.stateSrc=src;tick2s()}
+    fetch(LIVE_FEED+"/state?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("live "+r.status);return r.json()}).then(function(d){use(d,"live")}).catch(function(){
+      fetch("./state.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("state "+r.status);return r.json()}).then(function(d){if(!done)use(d,"published")}).catch(function(e){if(!L.base)$("foot").textContent="Paper data not loaded ("+e.message+")."});
+    });
+  }
+  function postInfo(body){
+    return fetch("https://api.hyperliquid.xyz/info",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){if(!r.ok)throw new Error("info "+r.status);return r.json()})
+  }
+  function pollCtx(){
+    postInfo({type:"metaAndAssetCtxs",dex:"xyz"}).then(function(res){
+      var uni=res[0].universe, ctxs=res[1];
+      uni.forEach(function(u,i){if(ctxs[i])L.ctx[u.name]=ctxs[i]});
+      L.ctxAt=Date.now();
+    }).catch(function(){});
+    if(!L.wsOk){
+      postInfo({type:"allMids",dex:"xyz"}).then(function(m){Object.keys(m).forEach(function(k){L.mids[k]=m[k]})}).catch(function(){});
+    }
+  }
+  function pollCandles(){
+    var now=Date.now();
+    Object.keys(COINS).forEach(function(mk2){
+      postInfo({type:"candleSnapshot",req:{coin:COINS[mk2],interval:"5m",startTime:now-3*24*3600*1000,endTime:now}}).then(function(rows){
+        var t=Date.now();
+        L.candles[mk2]=(rows||[]).filter(function(c){return Number(c.T)<=t}).map(function(c){return {t:Number(c.t),o:Number(c.o),h:Number(c.h),l:Number(c.l),c:Number(c.c),v:Number(c.v)}});
+        L.candleAt=Date.now();
+      }).catch(function(){});
+    });
+  }
+  var ws=null, wsPing=null;
+  function connectWs(){
+    try{ws=new WebSocket("wss://api.hyperliquid.xyz/ws")}catch(e){setTimeout(connectWs,3000);return}
+    ws.onopen=function(){
+      L.wsOk=true;
+      ws.send(JSON.stringify({method:"subscribe",subscription:{type:"allMids",dex:"xyz"}}));
+      Object.keys(COINS).forEach(function(k){ws.send(JSON.stringify({method:"subscribe",subscription:{type:"trades",coin:COINS[k]}}))});
+      clearInterval(wsPing); wsPing=setInterval(function(){if(ws&&ws.readyState===1)ws.send(JSON.stringify({method:"ping"}))},30000);
+    };
+    ws.onmessage=function(ev){
+      var m; try{m=JSON.parse(ev.data)}catch(e){return}
+      L.wsAt=Date.now();
+      if(m.channel==="allMids"&&m.data&&m.data.mids){var mm=m.data.mids;Object.keys(mm).forEach(function(k){L.mids[k]=mm[k]})}
+      else if(m.channel==="trades"&&Array.isArray(m.data)){
+        m.data.forEach(function(t){
+          if(isRemoved(t.coin))return;
+          var arr=L.trades[t.coin]||(L.trades[t.coin]=[]);
+          arr.push({coin:t.coin,side:t.side==="B"?"buy":"sell",px:Number(t.px),sz:Number(t.sz),t:Number(t.time),tid:t.tid});
+          if(arr.length>60)arr.splice(0,arr.length-60);
+        });
+      }
+    };
+    ws.onclose=function(){L.wsOk=false;clearInterval(wsPing);setTimeout(connectWs,3000)};
+    ws.onerror=function(){try{ws.close()}catch(e){}};
+  }
+
+  function load(){pollState()}
+  window.__hfLive=L;
   var rt;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){if(S)render(S)},120)});
   clock();setInterval(clock,1000);
-  load();setInterval(load,30000);
+  load();setInterval(load,2000);
+  pollCtx();setInterval(pollCtx,2000);
+  pollCandles();setInterval(pollCandles,30000);
+  connectWs();
+  setInterval(tick2s,2000);
   requestAnimationFrame(swarmFrame);
   requestAnimationFrame(liveLoop);
 })();
