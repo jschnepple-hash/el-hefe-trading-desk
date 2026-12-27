@@ -1083,28 +1083,130 @@
     if (kpiCssDone || document.getElementById("lb-upnl-kpi-css")) { kpiCssDone = true; return; }
     var st = document.createElement("style");
     st.id = "lb-upnl-kpi-css";
-    st.textContent = '.td-stats.top [data-kpi="btc"] .tap,.td-stats.top [data-kpi="btc"] .s{display:none !important;}';
+    st.textContent = '.td-stats.top [data-kpi="btc"] .tap,.td-stats.top [data-kpi="btc"] .s{display:none !important;}.td-stats.top [data-kpi="btc"] .td-kpi-sync.lb-kpi-shown{color:inherit !important;animation:none !important;}';
     document.head.appendChild(st);
     kpiCssDone = true;
+  }
+  // Positions in the same order as the tile's "Unrealized by position" list:
+  // 26-bot desk positions first, then the separate spot desk.
+  function tilePositions(d) {
+    var out = deskPositions(d).map(function (ps) { return { ps: ps, spotDesk: false }; });
+    var sp = (((d && d.bullpen) || {}).spot_desk || {}).positions || [];
+    sp.forEach(function (p) {
+      if (!p || typeof p !== "object") return;
+      out.push({ spotDesk: true, ps: { pair: p.pair, side: p.side || "LONG", qty: p.qty, entry: p.entry, mark: p.mark, pnl: p.unreal } });
+    });
+    return out;
+  }
+  function tilePnlList(d) {
+    var px = opState.px || {};
+    return tilePositions(d).map(function (x) {
+      var sym = String(x.ps.pair || x.ps.symbol || "").split(/[\/-]/)[0].toUpperCase();
+      var v = posPnl(x.ps, px[sym] || 0);
+      var venue = x.spotDesk ? "spot" : (/fut|perp/i.test(String(x.ps.venue || "")) ? "futures" : null);
+      return { v: v == null || !isFinite(v) ? null : v, venue: venue, sym: sym };
+    });
   }
   function currentUpnl() {
     var d = paper.desk || opState.desk;
     if (!d) return null;
     var r = unrealizedPnl(d, opState.px || {});
     if (!r.positions && !(d.bots && d.bots.length)) return null;
-    return Math.round(r.total * 100) / 100;
+    // Include the separate spot desk so the headline equals the listed positions.
+    var total = 0;
+    tilePnlList(d).forEach(function (x) { if (x.v != null) total += x.v; });
+    return Math.round(total * 100) / 100;
+  }
+  function setLeafText(elm, txt) {
+    if (!elm) return;
+    var tn = null;
+    for (var i = 0; i < elm.childNodes.length; i++) if (elm.childNodes[i].nodeType === 3) { tn = elm.childNodes[i]; break; }
+    if (tn) { if (tn.nodeValue !== txt) tn.nodeValue = txt; }
+    else if (!elm.childNodes.length) elm.appendChild(document.createTextNode(txt));
+  }
+  function paintBreakdown() {
+    var d = paper.desk || opState.desk;
+    if (!d) return;
+    var box = document.querySelector('.td-stats.top [data-kpi="btc"] .bsp-upnl-extra');
+    if (!box) return;
+    var head = null;
+    for (var i = 0; i < box.children.length; i++) {
+      var c = box.children[i];
+      if (c.firstElementChild && /^Unrealized by position$/.test((c.firstElementChild.textContent || "").trim())) { head = c; break; }
+    }
+    if (!head) return;
+    var list = tilePnlList(d);
+    var rows = [], spotRow = null, futRow = null;
+    for (var j = 1; j < head.children.length; j++) {
+      var row = head.children[j];
+      if (row.children.length !== 2) continue;
+      var lab = (row.children[0].textContent || "").trim();
+      if (/^Spot positions/.test(lab)) spotRow = row;
+      else if (/^Futures positions/.test(lab)) futRow = row;
+      else if (/^Desk feed/.test(lab)) continue;
+      else rows.push(row);
+    }
+    if (rows.length !== list.length || !list.length) return;
+    var spot = 0, fut = 0, botFutures = null;
+    for (var k = 0; k < list.length; k++) {
+      if (list[k].v == null) return;
+    }
+    // Bot venue comes from the feed's bot records, matching the breakdown's own split.
+    var venues = [];
+    (d.bots || []).forEach(function (bt) {
+      var primary = Array.isArray(bt.positions) ? bt.positions : [];
+      var secondary = Array.isArray(bt.open_positions) ? bt.open_positions : [];
+      var l = primary.length ? primary : secondary;
+      l.forEach(function (ps) { if (ps && typeof ps === "object") venues.push(/fut|perp/i.test(bt.venue || "") || /perp/i.test(bt.name || "") ? "futures" : "spot"); });
+    });
+    list.forEach(function (x, idx) {
+      var v = Math.round(x.v * 100) / 100;
+      var venue = idx < venues.length ? venues[idx] : "spot";
+      if (venue === "futures") fut += v; else spot += v;
+      var cell = rows[idx].children[1];
+      setLeafText(cell, signedUsd(x.v, 2));
+      var col = x.v < 0 ? "#ff5c8a" : "#39ff88";
+      if (cell.style.color !== col) cell.style.color = col;
+    });
+    if (spotRow) setLeafText(spotRow.children[1], signedUsd(spot, 2));
+    if (futRow) setLeafText(futRow.children[1], signedUsd(fut, 2));
+  }
+  // Update text React owns without detaching its nodes. Replacing children via
+  // textContent made React's later removeChild of the td-kpi-sync span throw
+  // NotFoundError, which blanked the page.
+  function setReactText(node, txt) {
+    if (!node) return;
+    var sync = null;
+    for (var i = 0; i < node.childNodes.length; i++) {
+      var c = node.childNodes[i];
+      if (c.nodeType === 1 && c.classList && c.classList.contains("td-kpi-sync")) { sync = c; break; }
+    }
+    if (sync) {
+      if (sync.classList && !sync.classList.contains("lb-kpi-shown")) sync.classList.add("lb-kpi-shown");
+      setReactText(sync, txt);
+      return;
+    }
+    var textNode = null;
+    for (var j = 0; j < node.childNodes.length; j++) {
+      if (node.childNodes[j].nodeType === 3) { textNode = node.childNodes[j]; break; }
+    }
+    if (textNode) {
+      if (textNode.nodeValue !== txt) textNode.nodeValue = txt;
+      return;
+    }
+    if (!node.childNodes.length) node.appendChild(document.createTextNode(txt));
   }
   function paintKpi() {
     ensureKpiCss();
     var box = document.querySelector('.td-stats.top [data-kpi="btc"]');
     if (!box) return;
     var k = box.querySelector(".k");
-    if (k && k.textContent !== "Unrealized P&L") k.textContent = "Unrealized P&L";
+    if (k && k.textContent !== "Unrealized P&L") setReactText(k, "Unrealized P&L");
     var v = box.querySelector(".v");
     var n = currentUpnl();
     if (!v || n == null) return;
     var txt = signedUsd(n, 2);
-    if (v.textContent !== txt) v.textContent = txt;
+    if (v.textContent !== txt) setReactText(v, txt);
     var col = n > 0 ? "#00ff66" : n < 0 ? "#ff3b5c" : "#eafff1";
     if (v.style.color !== col) v.style.color = col;
     box.setAttribute("data-upnl", n.toFixed(2));
@@ -1122,7 +1224,7 @@
       else if (/\$11,\d{3}(?:\.\d+)?/.test(t)) e.textContent = t.replace(/\$11,\d{3}(?:\.\d+)?/g, signedUsd(n, 2));
     }
   }
-  setInterval(function () { paintKpi(); paintExpanded(); }, 500);
+  setInterval(function () { paintKpi(); paintBreakdown(); paintExpanded(); }, 500);
   var kpiObs = null;
   function watchKpi() {
     var box = document.querySelector('.td-stats.top [data-kpi="btc"]');

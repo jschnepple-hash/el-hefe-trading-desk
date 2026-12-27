@@ -16,15 +16,59 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
-    <link rel="manifest" href="./manifest.json?v=20261226-tile18" />
+    <link rel="manifest" href="./manifest.json?v=20261226-tile19" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="icon" type="image/png" href="./icon-192.png" />
-    <script type="module" crossorigin src="./assets/index-fix1920.js?v=20261226-tile18"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-wL3CCRZb.css?v=20261226-tile18">
+    <script id="gist-raw-fallback">
+      // GitHub's gist API allows 60 requests/hour per network. When it answers 403, the bottom
+      // summary tiles and the Unrealized P&L donut/chart stayed empty. Fall back to the raw gist file,
+      // which is not under that limit, and hand it back in the same shape the page expects.
+      (function () {
+        var API = 'https://api.github.com/gists/4f9dc9ac03d3859eef9281fc57c7abb7';
+        var RAW = 'https://gist.githubusercontent.com/jschnepple-hash/4f9dc9ac03d3859eef9281fc57c7abb7/raw/live-desk-state.json';
+        var orig = window.fetch;
+        if (!orig) return;
+        var cachedText = null, cachedAt = 0, inflight = null;
+        function rawText() {
+          if (cachedText && Date.now() - cachedAt < 60000) return Promise.resolve(cachedText);
+          if (inflight) return inflight;
+          inflight = orig.call(window, RAW + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
+            if (!r.ok) throw new Error('raw ' + r.status);
+            return r.text();
+          }).then(function (t) {
+            JSON.parse(t);
+            cachedText = t; cachedAt = Date.now(); inflight = null;
+            return t;
+          }, function (e) { inflight = null; throw e; });
+          return inflight;
+        }
+        function wrapped(url) {
+          return url.indexOf(API) === 0 && url.indexOf('/commits') === -1 && url.indexOf('/raw') === -1;
+        }
+        function synth() {
+          return rawText().then(function (t) {
+            return new Response(JSON.stringify({ files: { 'live-desk-state.json': { filename: 'live-desk-state.json', content: t, truncated: false } } }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+          });
+        }
+        window.fetch = function (input, init) {
+          var url = typeof input === 'string' ? input : (input && input.url) || '';
+          if (!wrapped(url)) return orig.apply(this, arguments);
+          var self = this, args = arguments;
+          return orig.apply(self, args).then(function (r) {
+            if (r.ok) return r;
+            return synth().catch(function () { return r; });
+          }, function (err) {
+            return synth().catch(function () { throw err; });
+          });
+        };
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-fix1920.js?v=20261226-tile19"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-wL3CCRZb.css?v=20261226-tile19">
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {
-          navigator.serviceWorker.register('./sw.js?v=20261226-tile18', { updateViaCache: 'none' }).then(function (reg) { try { reg.update(); } catch (e) {} }).catch(function () {});
+          navigator.serviceWorker.register('./sw.js?v=20261226-tile19', { updateViaCache: 'none' }).then(function (reg) { try { reg.update(); } catch (e) {} }).catch(function () {});
         });
       }
     </script>
@@ -34,7 +78,7 @@
   </head>
   <body>
     <div id="root"></div>
-    <script defer src="./assets/live-balance-graph.js?v=20261226-tile18"></script>
+    <script defer src="./assets/live-balance-graph.js?v=20261226-tile19"></script>
     <script>
       (function () {
         // Open at the top. The floor-radar auto-open calls scrollIntoView and was jumping the page down.
@@ -294,8 +338,8 @@
         if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
       })();
     </script>
-      <script defer src="./assets/bullpen-fresh.js?v=20261226-tile18"></script>
-      <script defer src="./assets/bsp-bullpen-panels.js?v=20261226-tile18"></script>
+      <script defer src="./assets/bullpen-fresh.js?v=20261226-tile19"></script>
+      <script defer src="./assets/bsp-bullpen-panels.js?v=20261226-tile19"></script>
     <style id="floor-radar-removed">
       /* Jason (Dec 26, 7:07 PM PT): remove the Floor Radar. Command Station keeps its place and takes the full row. */
       #lb-radar-slot,
