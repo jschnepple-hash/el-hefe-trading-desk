@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="hf-dashboard" content="v20261226-moon1" />
+<meta name="hf-dashboard" content="v20261226-refresh1" />
 <title>Grok Bot · Hedge Fund · Paper</title>
 <meta name="theme-color" content="#e9eae7" />
 <link rel="icon" type="image/png" href="../icon-192.png" />
@@ -265,9 +265,19 @@
     .two .panel{margin-top:8px}
     .press{grid-template-columns:1fr 1fr;gap:4px 18px}
   }
+  /* refresh button at the top */
+  .refreshbar{display:flex;justify-content:flex-end;margin:0 0 6px}
+  #refreshbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid #1f7a45;background:#2f9a5c;color:#fff;border-radius:999px;padding:7px 14px;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.06em;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  #refreshbtn:active{transform:translateY(1px)}
+  #refreshbtn[disabled]{opacity:.7;cursor:progress}
+  #refreshbtn .ic{display:inline-block;font-size:14px;line-height:1}
+  #refreshbtn.busy .ic{animation:rfspin .8s linear infinite}
+  @keyframes rfspin{to{transform:rotate(360deg)}}
+  @media (max-width:560px){#refreshbtn{padding:6px 12px;font-size:11px}}
 </style>
 </head>
 <body>
+  <div class="refreshbar"><button id="refreshbtn" type="button" title="Reload the latest version and fresh data"><span class="ic" aria-hidden="true">↻</span>REFRESH</button></div>
   <header class="top">
     <div class="brand">
       <div class="avatar" aria-hidden="true">
@@ -1485,6 +1495,32 @@
     }).catch(function(){});
   }
 
+
+  /* refresh button: reload the latest published page and fresh data, bypassing caches */
+  (function(){
+    var b=document.getElementById("refreshbtn"); if(!b)return;
+    b.addEventListener("click", function(){
+      b.disabled=true; b.classList.add("busy");
+      var go=function(){
+        var u=new URL(location.href);
+        u.searchParams.set("r", String(Date.now()));
+        location.replace(u.toString());
+      };
+      var jobs=[];
+      try{
+        if(window.caches&&caches.keys){jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}).catch(function(){}))}
+        if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){
+          jobs.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update().catch(function(){})}))}).catch(function(){}));
+        }
+        jobs.push(fetch(location.pathname+"?r="+Date.now(),{cache:"reload"}).catch(function(){}));
+      }catch(e){}
+      var done=false; var fin=function(){if(!done){done=true;go()}};
+      Promise.all(jobs).then(fin, fin);
+      setTimeout(fin, 4000);
+    });
+    // drop the cache-busting parameter from the address bar after load
+    try{var u=new URL(location.href); if(u.searchParams.has("r")){u.searchParams.delete("r"); history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
+  })();
   clock();setInterval(clock,1000);
   load();setInterval(load,2000);
   pollCtx();setInterval(pollCtx,2000);
