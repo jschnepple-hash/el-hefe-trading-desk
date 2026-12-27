@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="hf-dashboard" content="v20261227-order4" />
+<meta name="hf-dashboard" content="v20261227-agents1" />
 <title>Grok Bot · Hedge Fund · Paper</title>
 <meta name="theme-color" content="#e9eae7" />
 <link rel="icon" type="image/png" href="../icon-192.png" />
@@ -275,6 +275,14 @@
   #refreshbtn.busy .ic{animation:rfspin .8s linear infinite}
   @keyframes rfspin{to{transform:rotate(360deg)}}
   @media (max-width:560px){#refreshbtn{padding:6px 12px;font-size:11px}}
+  /* named agents in the swarm, moving to the box where each one works */
+  #swagents{position:absolute;inset:0;pointer-events:none;z-index:6;overflow:visible}
+  .swagent{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:1px;font-family:var(--mono);transition:transform 3.2s ease-in-out;will-change:transform}
+  .swagent b{display:flex;align-items:center;gap:4px;background:#fff;border:1.5px solid currentColor;border-radius:999px;padding:2px 7px;font-size:9px;letter-spacing:.05em;box-shadow:0 1px 4px rgba(0,0,0,.14);white-space:nowrap}
+  .swagent b i{width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block}
+  .swagent span{font-size:8px;background:rgba(255,255,255,.88);border-radius:4px;padding:0 4px;color:#3f4441;white-space:nowrap}
+  @media (max-width:560px){.swagent b{font-size:8px;padding:1px 5px}.swagent span{font-size:7.5px}}
+  @media (prefers-reduced-motion:reduce){.swagent{transition:none}}
 </style>
 </head>
 <body>
@@ -305,6 +313,7 @@
 
   <main class="grid" id="grid">
     <svg id="strands" aria-hidden="true"></svg>
+    <div id="swagents" aria-hidden="true"></div>
 
     <section class="panel tape">
       <div class="ph"><h2>Time &amp; Sales</h2><span class="live"><i></i>LIVE</span></div>
@@ -1524,6 +1533,75 @@
     // drop the cache-busting parameter from the address bar after load
     try{var u=new URL(location.href); if(u.searchParams.has("r")){u.searchParams.delete("r"); history.replaceState(null,"",u.pathname+(u.search||"")+u.hash)}}catch(e){}
   })();
+
+  /* ---------- named agents: each active agent shown by name with its real current status ---------- */
+  var SWAGENTS=["BOSS"].concat(AGENTS);
+  function agentStatus(a){
+    var pipe=S.pipeline||[], jr=S.journal||[], p=position(), ms=markets();
+    function cnt(fn){return pipe.filter(fn).length}
+    function deskScore(desk){var b=null;ms.forEach(function(m){if(m.desk===desk&&num(m.score)&&(!b||Number(m.score)>Number(b.score)))b=m});return b}
+    var awaiting=cnt(function(x){return x.stage==="awaiting_guard"});
+    if(a==="BOSS") return {st:S.watch_ready?"watch complete":"watching "+Math.floor(Number(S.watch_minutes)||0)+"/60m", box:".checks", k:0};
+    if(a==="ORACLE"||a==="MINER"){
+      var b=deskScore(a), n=cnt(function(x){return x.finder===a&&x.stage==="awaiting_guard"});
+      var sc=b&&num(b.score)?Number(b.score).toFixed(2):"—";
+      return {st:"scanning"+(b?" "+b.market+" "+sc:"")+(n?" · "+n+" sent to GUARD":""), box:".markets", k:a==="ORACLE"?0:1};
+    }
+    if(a==="GUARD"){
+      var rev=cnt(function(x){return x.stage==="guard"});
+      return {st:rev?"reviewing "+rev:awaiting?awaiting+" ideas waiting":"waiting", box:".checks", k:1};
+    }
+    if(a==="JUDGE"){
+      var jj=cnt(function(x){return x.stage==="judge"});
+      return {st:jj?"debating "+jj:(S.judge&&S.judge.ran?String(S.judge.verdict||"done").toLowerCase():"waiting"), box:".checks", k:2};
+    }
+    if(a==="BANKER"){var bk=cnt(function(x){return String(x.stage).indexOf("banker")===0});return {st:bk?"sizing":"waiting", box:".checks", k:3}}
+    if(a==="SNIPER") return {st:p?"paper position "+p.market:"waiting · no position", box:".posn", k:0};
+    if(a==="SCRIBE") return {st:jr.length?"logging · "+jr.length+" entries":"waiting", box:".log", k:0};
+    return {st:"waiting", box:".swarm", k:0};
+  }
+  var swPhase=0;
+  function placeAgents(){
+    var host=$("swagents"); if(!host||!S)return;
+    if(host.children.length!==SWAGENTS.length){
+      host.innerHTML=SWAGENTS.map(function(a){return "<div class='swagent' data-a='"+a+"' style='color:"+(COLORS[a]||"#23262a")+"'><b><i></i>"+a+"</b><span></span></div>"}).join("");
+    }
+    $("swarmn").textContent=SWAGENTS.length;
+    var grid=$("grid"), g=grid.getBoundingClientRect();
+    var sw=document.querySelector(".swarm").getBoundingClientRect();
+    var cx=sw.left-g.left+sw.width/2, cy=sw.top-g.top+sw.height*0.66;
+    var rx=Math.min(sw.width*0.40, 300), ry=Math.min(sw.height*0.34, 120);
+    var narrow=sw.width<560;
+    SWAGENTS.forEach(function(a,i){
+      var el=host.children[i], info=agentStatus(a);
+      el.querySelector("span").textContent=info.st;
+      var ang=-Math.PI/2 + i*(Math.PI*2/SWAGENTS.length);
+      var hx=cx+Math.cos(ang)*rx, hy=cy+Math.sin(ang)*ry;
+      if(narrow){
+        var fx=[0.50,0.80,0.84,0.76,0.50,0.24,0.16,0.20][i], fy=[0.13,0.25,0.46,0.66,0.80,0.66,0.46,0.25][i];
+        hx=sw.left-g.left+sw.width*fx; hy=sw.top-g.top+sw.height*fy;
+      }
+      var x=hx, y=hy;
+      var away=((Math.floor(Date.now()/5000)+i)%2)===1;
+      if(away){
+        var tb=document.querySelector(info.box);
+        if(tb){
+          var r=tb.getBoundingClientRect();
+          var grp=SWAGENTS.filter(function(o){return agentStatus(o).box===info.box});
+          var fx=(grp.indexOf(a)+1)/(grp.length+1);
+          x=r.left-g.left+r.width*fx;
+          y=r.top-g.top+Math.min(r.height-14, 30);
+          if(info.box===".swarm"){x=hx;y=hy}
+        }
+      }
+      var w=el.offsetWidth||60;
+      x=Math.max(w/2+2, Math.min(g.width-w/2-2, x));
+      el.style.transform="translate("+x.toFixed(1)+"px,"+y.toFixed(1)+"px) translate(-50%,-50%)";
+    });
+  }
+  setInterval(placeAgents, 5000);
+  setInterval(placeAgents, 2000);
+  window.addEventListener("resize", function(){placeAgents()});
   clock();setInterval(clock,1000);
   load();setInterval(load,2000);
   pollCtx();setInterval(pollCtx,2000);

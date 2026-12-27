@@ -1,5 +1,5 @@
-/* El Hefé Desk service worker — cache bust v20261227-order4 */
-const CACHE = 'el-hefe-desk-v20261227-order4';
+/* El Hefé Desk service worker — cache bust v20261227-agents1 */
+const CACHE = 'el-hefe-desk-v20261227-agents1';
 self.addEventListener('install', function (e) { self.skipWaiting(); });
 self.addEventListener('activate', function (e) {
   e.waitUntil(
