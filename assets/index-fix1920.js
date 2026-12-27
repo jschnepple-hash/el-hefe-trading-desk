@@ -24388,13 +24388,27 @@ _9.createRoot(document.getElementById("root")).render(
     }
   }
 
-  function pull() {
+  var RAW_FEED = "https://gist.githubusercontent.com/jschnepple-hash/4f9dc9ac03d3859eef9281fc57c7abb7/raw/live-desk-state.json";
+  function acceptFeed(j) {
+    if (!j || typeof j !== "object") return false;
+    var t = Date.parse(j.updated_at_iso || "");
+    var cur = feed ? Date.parse(feed.updated_at_iso || "") : NaN;
+    if (feed && isFinite(t) && isFinite(cur) && t < cur) return true;
+    feed = j; fetchedAt = Date.now(); fetchFailed = false; apply(); return true;
+  }
+  function pullApi() {
     fetch(FEED + "?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (g) {
       var f = g && g.files && g.files["live-desk-state.json"];
       if (!f) { fetchFailed = true; return; }
-      if (f.content && !f.truncated) { feed = JSON.parse(f.content); fetchedAt = Date.now(); fetchFailed = false; apply(); return; }
-      return fetch(f.raw_url, { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) { feed = j; fetchedAt = Date.now(); fetchFailed = false; apply(); });
+      if (f.content && !f.truncated) { acceptFeed(JSON.parse(f.content)); return; }
+      return fetch(f.raw_url, { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) { acceptFeed(j); });
     }).catch(function () { fetchFailed = true; });
+  }
+  function pull() {
+    // Raw gist file does not use the 60/hour api.github.com limit that left the radar on its default labels.
+    fetch(RAW_FEED + "?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!acceptFeed(j)) pullApi();
+    }).catch(function () { pullApi(); });
   }
 
   // Canvas caption: show last update + stale state instead of static caption.
