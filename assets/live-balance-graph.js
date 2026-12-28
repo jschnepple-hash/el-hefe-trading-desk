@@ -1129,6 +1129,12 @@
       if (!p || typeof p !== "object") return;
       out.push({ spotDesk: true, ps: { pair: p.pair, side: p.side || "LONG", qty: p.qty, entry: p.entry, mark: p.mark, pnl: p.unreal } });
     });
+    [["futures_desk", "futures"], ["market_intel_desk", "spot"]].forEach(function (desk) {
+      ((((d && d.bullpen) || {})[desk[0]] || {}).positions || []).forEach(function (p) {
+        if (!p || typeof p !== "object") return;
+        out.push({ spotDesk: desk[1] === "spot", ps: { pair: p.pair, side: p.side || "LONG", qty: p.qty, entry: p.entry, mark: p.mark, pnl: p.pnl, size_usd: p.size_usd, venue: desk[1] } });
+      });
+    });
     return out;
   }
   function tilePnlList(d) {
