@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="hf-dashboard" content="v20261227-swarm8" />
+<meta name="hf-dashboard" content="v20261228-agentinspect" />
 <title>Grok Bot · Hedge Fund · Paper</title>
 <meta name="theme-color" content="#e9eae7" />
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192-robot-v1.png" />
@@ -289,6 +289,41 @@
   .swagent .boticon{width:18px;height:18px;display:block;flex:none}
   .swagent span{display:block;font-size:8px;line-height:1.2;background:rgba(255,255,255,.94);border-radius:4px;padding:1px 4px;color:#3f4441;text-align:center;white-space:normal;max-width:100%;overflow-wrap:anywhere}
   @media (max-width:560px){.swagent .who b{font-size:8.5px}.swagent span{font-size:7.5px}.swagent .boticon{width:17px;height:17px}}
+
+  /* subagents: clickable / tappable agents + live inspector (BSP-22) */
+  .tree svg .anode,.tree svg .alabel,.tree svg .ahit{cursor:pointer}
+  .tree svg .ahit{fill:transparent;pointer-events:all}
+  .tree svg [data-agent]:focus{outline:none}
+  .tree svg .aring{fill:none;stroke:#1f2326;stroke-width:1.6;pointer-events:none}
+  .tree svg .asel{stroke:#1f2326;stroke-width:1.8}
+  .stages{flex-wrap:wrap}
+  .stages button{flex:1 1 0;min-width:0;min-height:26px;text-align:center;font-family:var(--mono);font-size:7.5px;padding:4px 0;border:0;border-radius:4px;background:#e4e6e2;color:#7a7f7b;letter-spacing:.02em;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .stages button.on{background:var(--greenSoft);color:var(--green);font-weight:700}
+  .stages button.kill{background:var(--redSoft);color:var(--red);font-weight:700}
+  .stages button.boss{background:#23262a;color:#fff;font-weight:700}
+  .stages button.sel{box-shadow:0 0 0 2px #fff,0 0 0 3.5px #1f2326;font-weight:700}
+  .stages button:focus-visible{outline:2px solid #3b6fd8;outline-offset:2px}
+  .ainsp{margin-top:6px;border:1px solid var(--line);border-radius:8px;background:#f7f8f5;padding:6px 7px;max-height:250px;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;font-family:var(--mono);font-size:9.5px;line-height:1.35;color:#2b2f2c}
+  .ainsp .hint{color:var(--muted);text-align:center;padding:5px 2px;font-size:9.5px}
+  .ainsp .ah{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+  .ainsp .ah b{font-size:11px;letter-spacing:.05em}
+  .ainsp .dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+  .ainsp .st{font-weight:700;border-radius:999px;padding:0 6px;background:#e4e6e2;color:#3f4441;font-size:8.5px;text-transform:uppercase;letter-spacing:.04em}
+  .ainsp .st.act{background:var(--greenSoft);color:var(--green)}
+  .ainsp .x{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:5px;font-family:var(--mono);font-size:9px;padding:2px 7px;min-height:22px;cursor:pointer;touch-action:manipulation}
+  .ainsp .why{color:#3f4441;margin-top:2px;overflow-wrap:anywhere}
+  .ainsp h4{margin:5px 0 1px;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .ainsp .kv{display:flex;justify-content:space-between;gap:6px}
+  .ainsp .kv span:last-child{text-align:right;font-weight:700;overflow-wrap:anywhere}
+  .ainsp .ev{border-top:1px solid #e4e6e2;padding:2px 0;overflow-wrap:anywhere}
+  .ainsp .ev b{font-weight:700}
+  .ainsp .none{color:var(--muted);font-style:italic}
+  .ainsp table{width:100%;border-collapse:collapse;font-size:9px}
+  .ainsp td,.ainsp th{padding:1px 2px;text-align:right;white-space:nowrap}
+  .ainsp td:first-child,.ainsp th:first-child{text-align:left}
+  .ainsp th{color:var(--muted);font-weight:700;font-size:8px}
+  @media (max-width:560px){.stages button{flex:1 0 22%;font-size:8px;min-height:30px}.ainsp{max-height:230px;font-size:9.5px}}
+  .panel.fs .ainsp{max-height:none}
 </style>
 </head>
 <body>
@@ -355,6 +390,7 @@
       <div class="tree"><svg id="treesvg" viewBox="0 0 240 118" preserveAspectRatio="xMidYMid meet"></svg></div>
       <div class="stages" id="stages"></div>
       <div class="subcount"><b id="subn">—</b><span class="muted" id="subsub">—</span></div>
+      <div class="ainsp" id="agentinsp" aria-live="polite"><div class="hint">Tap any agent above to see live work &amp; latest actions</div></div>
     </section>
 
     <section class="panel posn">
@@ -601,22 +637,27 @@
       var x=18+i*(204/Math.max(1,kids.length-1)), y=70;
       out+="<path d='M"+lx+" "+(ly+8)+" C"+lx+" 46 "+x+" 44 "+x+" "+(y-7)+"' fill='none' stroke='#c9ccc8' stroke-width='1'/>";
     });
-    out+="<circle cx='"+lx+"' cy='"+ly+"' r='9' fill='#23262a'/><text x='"+lx+"' y='"+(ly+3)+"' text-anchor='middle' font-size='6.5' fill='#fff' font-family='monospace'>BOSS</text>";
+    if(agentSel==="BOSS")out+="<circle class='aring' cx='"+lx+"' cy='"+ly+"' r='12.5'/>";
+    out+="<circle class='anode"+(agentSel==="BOSS"?" asel":"")+"' data-agent='BOSS' cx='"+lx+"' cy='"+ly+"' r='9' fill='#23262a'/><text class='alabel' data-agent='BOSS' x='"+lx+"' y='"+(ly+3)+"' text-anchor='middle' font-size='6.5' fill='#fff' font-family='monospace'>BOSS</text>";
+    out+="<rect class='ahit' data-agent='BOSS' role='button' tabindex='0' aria-label='BOSS: show live work' aria-pressed='"+(agentSel==="BOSS")+"' x='"+(lx-22)+"' y='"+(ly-12)+"' width='44' height='24' rx='6'/>";
     kids.forEach(function(a,i){
       var x=18+i*(204/Math.max(1,kids.length-1)), y=70;
       var active=(i<=st.i+ (st.i===0?2:0)) ;
       if(st.i===0) active = i<2; // finders scanning
-      out+="<circle cx='"+x+"' cy='"+y+"' r='6.5' fill='"+(active?COLORS[a]:"#cfd2ce")+"'/>";
-      out+="<text x='"+x+"' y='"+(y+18)+"' text-anchor='middle' font-size='6.2' fill='"+(active?"#23262a":"#9a9e9a")+"' font-family='monospace' transform='rotate(-35 "+x+" "+(y+18)+")'>"+a+"</text>";
+      if(agentSel===a)out+="<circle class='aring' cx='"+x+"' cy='"+y+"' r='10'/>";
+      out+="<circle class='anode"+(agentSel===a?" asel":"")+"' data-agent='"+a+"' cx='"+x+"' cy='"+y+"' r='6.5' fill='"+(active?COLORS[a]:"#cfd2ce")+"'/>";
+      out+="<text class='alabel' data-agent='"+a+"' x='"+x+"' y='"+(y+18)+"' text-anchor='middle' font-size='6.2' fill='"+(active?"#23262a":"#9a9e9a")+"' font-family='monospace' transform='rotate(-35 "+x+" "+(y+18)+")'>"+a+"</text>";
+      out+="<rect class='ahit' data-agent='"+a+"' role='button' tabindex='0' aria-label='"+a+": show live work' aria-pressed='"+(agentSel===a)+"' x='"+(x-14.5)+"' y='"+(y-10)+"' width='29' height='44' rx='5'/>";
     });
     svg.innerHTML=out;
     var names=["ORACLE","MINER","GUARD","JUDGE","BANKER","SNIPER","SCRIBE"];
     var cur = st.i===0?2:st.i;
-    $("stages").innerHTML=names.map(function(n,i){
+    $("stages").innerHTML="<button type='button' class='boss"+(agentSel==="BOSS"?" sel":"")+"' data-agent='BOSS' aria-pressed='"+(agentSel==="BOSS")+"'>BOSS</button>"+names.map(function(n,i){
       var on = st.i===0 ? i<2 : i<=st.i;
       var k = st.killed && i===st.i;
-      return "<span class='"+(k?"kill":on?"on":"")+"'>"+n+"</span>"
+      return "<button type='button' class='"+(k?"kill":on?"on":"")+(agentSel===n?" sel":"")+"' data-agent='"+n+"' aria-pressed='"+(agentSel===n)+"'>"+n+"</button>"
     }).join("");
+    renderAgentInspector();
     var jr=S.journal||[];
     $("subn").textContent=AGENTS.length+" agents + BOSS";
     $("subsub").textContent=jr.length+" journal events"+(f?" · focus "+f.market:"");
@@ -1072,8 +1113,179 @@
     pulseEnd($("eqcv"), eh.map(function(e){return Number(e.equity)}), {color:pnl<0?"#d8476a":"#2f9a5c",base:start});
     pulseEnd($("upcv"), eh.map(function(e){return Number(e.unrealized)}), {color:"#3b6fd8",base:0});
   }
+
+  /* ---------- subagent inspector: tap an agent to see its real live work ---------- */
+  var agentSel=null;
+  var AGENT_ROLE={BOSS:"Oversees the pipeline · never trades",ORACLE:"Finds stock ideas (NVDA, TSLA, AAPL, MU, SP500)",MINER:"Finds gold ideas (GOLD)",GUARD:"Checks each idea's math before it moves on",JUDGE:"Runs its own bull vs bear debate and records the verdict",BANKER:"Sizes approved trades and enforces the money rules",SNIPER:"Places and manages paper orders only",SCRIBE:"Keeps the journal of every decision"};
+  function jAgent(a){
+    var jr=(S&&S.journal)||[], out=[];
+    for(var i=jr.length-1;i>=0;i--){if(jr[i]&&String(jr[i].agent||"").toUpperCase()===a)out.push(jr[i])}
+    return out;
+  }
+  function jTime(e){
+    var iso=e.time||e.recorded_at; if(!iso)return "—";
+    var d=new Date(iso); if(isNaN(d))return String(iso);
+    return d.toLocaleString("en-US",{timeZone:"America/Los_Angeles",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false})+" PT";
+  }
+  function isoPT(iso){
+    if(!iso)return "—"; var d=new Date(iso); if(isNaN(d))return String(iso);
+    return d.toLocaleString("en-US",{timeZone:"America/Los_Angeles",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false})+" PT";
+  }
+  function shortReason(r){r=String(r==null?"":r);return r.length>230?r.slice(0,227)+"…":r}
+  function pipeStage(mk){var st=null;(S.pipeline||[]).forEach(function(p){if(p.market===mk&&p.stage&&p.stage!=="wait"&&p.stage!=="dropped")st=p.stage});return st}
+  function pendingAt(stage){return (S.pipeline||[]).filter(function(p){return p&&p.stage===stage})}
+  function pendText(list){return list.length?list.length+" waiting: "+list.map(function(p){return esc(p.market)+(p.side?" "+esc(p.side):"")+(num(p.score)?" "+Number(p.score).toFixed(4):"")}).join(", "):"0 waiting"}
+  function kv(k,v){return "<div class='kv'><span>"+k+"</span><span>"+v+"</span></div>"}
+  function scanRows(desk){
+    var rows=markets().filter(function(m){return String(m.desk||"").toUpperCase()===desk});
+    if(!rows.length)return "<div class='none'>No "+esc(desk)+" markets in the live state</div>";
+    return "<table><tr><th>Market</th><th>Side</th><th>Score</th><th>Price</th><th>Stage</th></tr>"+rows.map(function(m){
+      var st=pipeStage(m.market)||m.decision||"—";
+      return "<tr><td><b>"+esc(m.market)+"</b></td><td>"+esc(m.side||"—")+"</td><td>"+(num(m.score)?Number(m.score).toFixed(4):"—")+"</td><td>"+px(m.mid)+"</td><td>"+esc(st)+"</td></tr>"
+    }).join("")+"</table>";
+  }
+  function topOf(desk){
+    var b=null; markets().forEach(function(m){if(String(m.desk||"").toUpperCase()===desk&&num(m.score)&&(!b||Number(m.score)>Number(b.score)))b=m}); return b;
+  }
+  function triggerText(b){
+    if(!b)return "—";
+    var sc=Number(b.score), gap=0.70-sc;
+    return esc(b.market)+" "+sc.toFixed(4)+(gap>0?" · "+gap.toFixed(4)+" below 0.70":" · at/above 0.70 trigger");
+  }
+  function recentHtml(a){
+    var ev=jAgent(a).slice(0,4);
+    if(!ev.length){
+      var jr=(S.journal||[]);
+      var win=jr.length?" (none in the latest "+jr.length+" journal events on this page, since "+jTime(jr[0])+")":"";
+      return "<div class='none'>No recorded decisions yet—waiting for first idea to reach this stage"+esc(win)+"</div>";
+    }
+    return ev.map(function(e){
+      return "<div class='ev'><b>"+esc(jTime(e))+"</b> · "+esc(e.market||"—")+" · <b>"+esc(e.result||e.type||"—")+"</b><br>"+esc(shortReason(e.reason))+"</div>"
+    }).join("");
+  }
+  function agentState(a){
+    var pos=(S.positions||[]).length;
+    var g=pendingAt("awaiting_guard"), j=pendingAt("awaiting_judge"), b=pendingAt("awaiting_banker"), sn=pendingAt("awaiting_sniper");
+    var above=[]; (S.pipeline||[]).forEach(function(p){if(p&&num(p.score)&&Number(p.score)>0.70&&(p.stage==="guard"||/^awaiting_/.test(p.stage||"")))above.push(p.market)});
+    if(a==="BOSS")return {s:pos?"Monitoring position":"Overseeing",why:esc(S.boss||"BOSS coordinates and never trades.")+" "+(S.rules||[]).length+" rules active · paper only"};
+    if(a==="ORACLE"||a==="MINER"){
+      var t=topOf(a);
+      var q=(S.pipeline||[]).filter(function(p){return p&&p.finder===a&&/^awaiting_/.test(p.stage||"")});
+      if(q.length)return {s:"Idea in pipeline",why:q.map(function(p){return esc(p.market)+" at "+esc(p.stage)}).join(", ")};
+      return {s:"Scanning",why:t?("Top "+triggerText(t)+(Number(t.score)>0.70?"":" · no "+a+" market is above 0.70 right now")):"No live "+a+" scores"};
+    }
+    if(a==="GUARD")return g.length?{s:"Reviewing",why:pendText(g)}:{s:"Waiting",why:"0 waiting at GUARD · no idea is queued for review right now"};
+    if(a==="JUDGE"){
+      var v=S.judge||{};
+      if(j.length)return {s:"Debating",why:pendText(j)};
+      var lj0=jAgent("JUDGE")[0];
+      return {s:"Waiting",why:"0 waiting at JUDGE · state.judge: "+esc(v.verdict||"—")+(lj0?" · last JUDGE journal verdict "+esc(lj0.result||"—")+" "+esc(lj0.market||"")+" at "+esc(jTime(lj0)):(v.why?": "+esc(shortReason(v.why)):""))};
+    }
+    if(a==="BANKER")return b.length?{s:"Sizing",why:pendText(b)}:{s:"Waiting",why:"0 waiting at BANKER · no JUDGE-approved idea to size"};
+    if(a==="SNIPER")return pos?{s:"Managing",why:pos+" open paper position"+(pos>1?"s":"")}:(sn.length?{s:"Ready",why:pendText(sn)}:{s:"Waiting",why:"No open paper position and 0 waiting at SNIPER · paper only"});
+    if(a==="SCRIBE"){var jr=S.journal||[];var last=jr.length?jr[jr.length-1]:null;return {s:"Logging",why:jr.length+" journal events on this page"+(last?" · latest "+esc(jTime(last))+" "+esc(last.agent||"")+" "+esc(last.market||""):"")}}
+    return {s:"—",why:""};
+  }
+  function workHtml(a){
+    var h="", pos=S.positions||[], closed=S.closed_trades||[];
+    if(a==="BOSS"){
+      h+=kv("Pipeline",esc(S.workflow||"—"));
+      h+=kv("Rules active",(S.rules||[]).length);
+      h+=kv("Watch",(num(S.watch_minutes)?Math.floor(Number(S.watch_minutes)).toLocaleString():watchText())+" min"+(S.watch_ready?" · ready (≥ 60)":" · not ready"));
+      h+=kv("Open positions",pos.length);
+      h+=kv("Cash / equity",money(S.cash)+" / "+money(S.equity));
+      h+=kv("State updated",esc(isoPT(S.updated_at)));
+      if((S.rules||[]).length)h+="<div class='why'>"+(S.rules||[]).map(function(r,i){return (i+1)+". "+esc(r)}).join("<br>")+"</div>";
+    } else if(a==="ORACLE"){
+      h+=scanRows("ORACLE");
+      h+=kv("Closest to 0.70",triggerText(topOf("ORACLE")));
+      h+=kv("Trigger","score &gt; 0.70 goes to GUARD");
+    } else if(a==="MINER"){
+      h+=scanRows("MINER");
+      h+=kv("Distance to 0.70",triggerText(topOf("MINER")));
+    } else if(a==="GUARD"){
+      h+=kv("Pending at GUARD",pendText(pendingAt("awaiting_guard")));
+      h+=kv("Stop",esc(S.stop||"—"));
+      h+=kv("Take profit",esc(S.take_profit||"—"));
+      h+=kv("Leverage",num(S.leverage)?Number(S.leverage)+"x":"—");
+      h+=kv("Sizing",esc(S.sizing||"—"));
+      if(S.fee_assumption)h+="<div class='why'>"+esc(S.fee_assumption)+"</div>";
+    } else if(a==="JUDGE"){
+      var v=S.judge||{};
+      h+=kv("Pending debate",pendText(pendingAt("awaiting_judge")));
+      h+=kv("state.judge verdict",esc(v.verdict||"—")+(v.ran===false?" · not run on a current idea":v.ran===true?" · ran":""));
+      if(v.debate)h+=kv("Debate",esc(v.debate));
+      if(v.why)h+="<div class='why'>"+esc(shortReason(v.why))+"</div>";
+      var lj=jAgent("JUDGE")[0];
+      if(lj)h+="<div class='why'>Last JUDGE journal verdict: <b>"+esc(lj.result||"—")+"</b> "+esc(lj.market||"")+" · "+esc(jTime(lj))+"</div>";
+    } else if(a==="BANKER"){
+      h+=kv("Pending sizing",pendText(pendingAt("awaiting_banker")));
+      h+=kv("Sizing",esc(S.sizing||"—"));
+      h+=kv("Leverage",num(S.leverage)?Number(S.leverage)+"x":"—");
+      h+=kv("Stop",esc(S.stop||"—"));
+      h+=kv("Cash / equity",money(S.cash)+" / "+money(S.equity));
+    } else if(a==="SNIPER"){
+      h+=kv("Pending at SNIPER",pendText(pendingAt("awaiting_sniper")));
+      h+=kv("Open paper positions",pos.length);
+      pos.forEach(function(p){h+="<div class='why'>"+esc(String(p.side||"").toUpperCase())+" "+esc(p.market)+" · entry "+px(p.entry)+" · "+esc(p.leverage||S.leverage)+"x · uP&amp;L "+signed(p.unrealized)+"</div>"});
+      h+=kv("Closed trades",closed.length+" ("+(S.wins||0)+" W / "+(S.losses||0)+" L)");
+      h+=kv("Mode",S.paper_only===false?"NOT paper":"Paper only · no real orders");
+    } else if(a==="SCRIBE"){
+      var jr=S.journal||[];
+      h+=kv("Journal events on page",jr.length);
+      if(jr.length){var last=jr[jr.length-1];h+="<div class='why'>Latest: <b>"+esc(jTime(last))+"</b> · "+esc(last.agent||"—")+" · "+esc(last.market||"—")+" · <b>"+esc(last.result||last.type||"—")+"</b><br>"+esc(shortReason(last.reason))+"</div>"}
+      var cnt={}; jr.forEach(function(e){var k=e.agent||"—";cnt[k]=(cnt[k]||0)+1});
+      h+=kv("By agent",Object.keys(cnt).map(function(k){return esc(k)+" "+cnt[k]}).join(" · ")||"—");
+    }
+    return h;
+  }
+  function renderAgentInspector(){
+    var el=$("agentinsp"); if(!el)return;
+    if(!agentSel){
+      if(el.getAttribute("data-agent")){el.innerHTML="<div class='hint'>Tap any agent above to see live work &amp; latest actions</div>";el.removeAttribute("data-agent")}
+      return;
+    }
+    if(!S){el.innerHTML="<div class='hint'>Loading live state…</div>";return}
+    var a=agentSel, st=agentState(a), keep=el.getAttribute("data-agent")===a?el.scrollTop:0;
+    var active=/Scanning|Reviewing|Debating|Sizing|Managing|Ready|Logging|Overseeing|Monitoring|Idea/.test(st.s);
+    var recent = a==="SCRIBE" ? (function(){
+        var jr=(S.journal||[]).slice(-4).reverse();
+        if(!jr.length)return "<div class='none'>No recorded decisions yet—waiting for first idea to reach this stage</div>";
+        return jr.map(function(e){return "<div class='ev'><b>"+esc(jTime(e))+"</b> · "+esc(e.agent||"—")+" · "+esc(e.market||"—")+" · <b>"+esc(e.result||e.type||"—")+"</b><br>"+esc(shortReason(e.reason))+"</div>"}).join("");
+      })() : recentHtml(a);
+    el.innerHTML="<div class='ah'><i class='dot' style='background:"+(COLORS[a]||"#23262a")+"'></i><b>"+esc(a)+"</b><span class='st"+(active?" act":"")+"'>"+esc(st.s)+"</span><button type='button' class='x' data-aclose='1' aria-label='Close agent details'>✕ close</button></div>"
+      +"<div class='why'>"+esc(AGENT_ROLE[a]||"")+" · "+st.why+"</div>"
+      +"<h4>Current work</h4>"+workHtml(a)
+      +"<h4>"+(a==="SCRIBE"?"Recent logged events":"Recent activity")+"</h4>"+recent
+      +"<div class='why' style='margin-top:3px;color:#7a7f7b'>Live · state "+esc(isoPT(S.updated_at))+(L&&L.stateSrc?" · "+(L.stateSrc==="live"?"live feed":"published copy"):"")+"</div>";
+    el.setAttribute("data-agent",a);
+    el.scrollTop=keep;
+  }
+  function pickAgent(a){
+    if(!a)return;
+    agentSel=(agentSel===a)?null:a;
+    if(S)subs(); else renderAgentInspector();
+  }
+  (function(){
+    var panel=document.querySelector(".subs"); if(!panel)return;
+    panel.addEventListener("click",function(ev){
+      var t=ev.target;
+      if(t&&t.closest&&t.closest("[data-aclose]")){ev.preventDefault();ev.stopPropagation();agentSel=null;if(S)subs();else renderAgentInspector();return}
+      var n=t&&t.closest?t.closest("[data-agent]"):null;
+      if(!n||!panel.contains(n))return;
+      ev.preventDefault();ev.stopPropagation();
+      pickAgent(n.getAttribute("data-agent"));
+    });
+    panel.addEventListener("keydown",function(ev){
+      if(ev.key!=="Enter"&&ev.key!==" "&&ev.key!=="Spacebar")return;
+      var n=ev.target&&ev.target.closest?ev.target.closest("[data-agent]"):null;
+      if(!n||n.tagName.toLowerCase()==="button")return;
+      ev.preventDefault();pickAgent(n.getAttribute("data-agent"));
+    });
+  })();
+
   function subsLive(now){
-    var cs=$("treesvg").querySelectorAll("circle");
+    var cs=$("treesvg").querySelectorAll("circle.anode");
     var k=Math.floor(now/450)%Math.max(1,cs.length);
     [].forEach.call(cs,function(c,i){c.setAttribute("r", i===k ? (i===0?11:8.5) : (i===0?9:6.5)); c.style.opacity = i===k ? "1" : ".85"});
   }
