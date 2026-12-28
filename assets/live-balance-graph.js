@@ -1201,7 +1201,7 @@
     });
     list.forEach(function (x, idx) {
       var v = Math.round(x.v * 100) / 100;
-      var venue = idx < venues.length ? venues[idx] : "spot";
+      var venue = idx < venues.length ? venues[idx] : (x.venue || "spot");
       if (venue === "futures") fut += v; else spot += v;
       var cell = rows[idx].children[1];
       setLeafText(cell, signedUsd(x.v, 2));
