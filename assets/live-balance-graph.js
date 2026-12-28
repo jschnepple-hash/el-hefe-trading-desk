@@ -881,7 +881,8 @@
     if (!b5) return;
     var d = opState.desk;
     if (!d) { b5Ui.v.textContent = opState.err ? "n/a" : "\u2026"; return; }
-    var list = positionsOf(d);
+    // All desks, same count as the Active Paper Equity and Unrealized P&L tiles.
+    var list = deskPositions(d).map(function (ps) { return { p: ps }; });
     var total = 0, count = 0, L = 0, S = 0;
     list.forEach(function (x) {
       var ps = x.p;
@@ -894,7 +895,7 @@
     var vt = signedUsd(total, 2);
     if (b5Ui.v.textContent !== vt) b5Ui.v.textContent = vt;
     b5Ui.v.style.color = total > 0 ? "#00ff66" : total < 0 ? "#ff3b5c" : "#eafff1";
-    var st = count + " OPEN \u00b7 " + L + "L / " + S + "S";
+    var st = count + " OPEN \u00b7 " + L + "L / " + S + "S \u00b7 ALL DESKS";
     if (b5Ui.s.textContent !== st) b5Ui.s.textContent = st;
     b5.setAttribute("data-total", total.toFixed(2));
   }

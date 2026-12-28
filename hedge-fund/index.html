@@ -1088,7 +1088,7 @@
      plus the public read-only info API (metaAndAssetCtxs every 2 s, 5m candles every 30 s).
      Paper fund state: read-only live feed of the engine's state and journal, polled every 2 s,
      falling back to ./state.json. Crypto (BTC, ETH, SOL) is removed from this fund. */
-  var LIVE_FEED="https://buy-schools-registration-bloggers.trycloudflare.com";
+  var LIVE_FEED="https://anthropology-cheapest-elections-outline.trycloudflare.com";
   var REMOVED={BTC:1,ETH:1,SOL:1};
   var COINS={NVDA:"xyz:NVDA",TSLA:"xyz:TSLA",AAPL:"xyz:AAPL",MU:"xyz:MU",SP500:"xyz:SP500",GOLD:"xyz:GOLD"};
   var L={mids:{},trades:{},ctx:{},candles:{},buyer:null,wsOk:false,wsAt:0,ctxAt:0,stateAt:0,stateSrc:"",candleAt:0,base:null};
@@ -1508,7 +1508,11 @@
   function discoverFeed(){
     if(Date.now()-feedLookupAt<60000)return;
     feedLookupAt=Date.now();
-    fetch(FEED_DOC+"&t="+Date.now(),{cache:"no-store",headers:{Accept:"application/vnd.github.raw"}}).then(function(r){return r.ok?r.json():null}).then(function(d){
+    // Same-origin published address file: not subject to the 60/hour api.github.com limit.
+    fetch("./live-feed.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(d){
+      if(d)return d;
+      return fetch(FEED_DOC+"&t="+Date.now(),{cache:"no-store",headers:{Accept:"application/vnd.github.raw"}}).then(function(r){return r.ok?r.json():null}).catch(function(){return null});
+    }).then(function(d){
       if(d&&d.url&&/^https:\/\//.test(d.url)&&d.url!==LIVE_FEED){LIVE_FEED=d.url.replace(/\/+$/,"");feedFails=0;pollState()}
     }).catch(function(){});
   }

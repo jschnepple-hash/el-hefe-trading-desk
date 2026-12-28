@@ -19888,6 +19888,33 @@ const va = (() => {
 function Oa() {
   return !ue || !W7 || !(Ee.last > 0) ? 0 : (Ee.last - W7) * Cn;
 }
+function bspAllDeskPositions() {
+  const bp = (ue && ue.bullpen) || {};
+  const out = [];
+  ((ue && ue.bots) || []).forEach(bt => {
+    const a = Array.isArray(bt.positions) ? bt.positions : [];
+    const b = Array.isArray(bt.open_positions) ? bt.open_positions : [];
+    (a.length ? a : b).forEach(ps => { if (ps && typeof ps === "object") out.push(ps); });
+  });
+  const key = ps => {
+    const pair = String(ps.pair || ps.symbol || ps.product_id || ps.contract || "").toUpperCase().replace(/-/g, "/");
+    const entry = Number(ps.entry != null ? ps.entry : ps.entry_price);
+    return pair + "|" + (isFinite(entry) ? String(Math.round(entry * 1e8) / 1e8) : "");
+  };
+  const seen = new Set(out.map(key));
+  [bp.spot_desk, bp.futures_desk, bp.market_intel_desk, bp.market_intel].forEach(desk => {
+    if (!desk || typeof desk !== "object") return;
+    const list = Array.isArray(desk.positions) ? desk.positions : (Array.isArray(desk.open_positions) ? desk.open_positions : (Array.isArray(desk.active_trades) ? desk.active_trades : []));
+    list.forEach(ps => {
+      if (!ps || typeof ps !== "object") return;
+      const k = key(ps);
+      if (seen.has(k)) return;
+      seen.add(k);
+      out.push(ps);
+    });
+  });
+  return out;
+}
 function bspAllDeskOpenCount() {
   const bp = (ue && ue.bullpen) || {};
   const out = [];
@@ -21520,7 +21547,7 @@ function HefeVisuals({ feedTick, part }) {
       i.jsx("div", { className: "hv-tiles", children: [
         { k: "Combined paper", v: D(combEq, 0), s: xe(combPnl, 2), c: combPnl >= 0 ? "#39ff88" : "#ff3b7f" },
         { k: "Bots active", v: ue ? ue.active_bots + "/" + ue.total_bots : "26/26", s: "PAPER", c: f.cyan },
-        { k: "Open positions", v: String(ue ? ue.open_positions_count : pos.length), s: longs + "L / " + shorts + "S", c: f.amber },
+        { k: "Open positions", v: String(ue ? bspAllDeskOpenCount() : pos.length), s: (() => { let L = 0, S = 0; bspAllDeskPositions().forEach((q) => { if (/short/i.test(String(q.side || ""))) S++; else L++; }); return L + "L / " + S + "S · all desks"; })(), c: f.amber },
       ].map((t) => i.jsxs("div", { className: "hv-tile", style: { borderColor: t.c + "88" }, children: [
         i.jsx("div", { className: "hv-tile-k", children: t.k }),
         i.jsx("div", { className: "hv-tile-v", style: { color: t.c }, children: t.v }),
@@ -21563,7 +21590,7 @@ function HefeVisuals({ feedTick, part }) {
       }) }),
     ] }),
     i.jsxs("div", { style: card, children: [
-      head("OPEN POSITIONS", pos.length + " open · " + longs + " long / " + shorts + " short"),
+      head("OPEN POSITIONS", pos.length + " open · " + longs + " long / " + shorts + " short · 26-bot book"),
       i.jsxs("div", { className: "hv-split", children: [
         i.jsx("span", { style: { width: (pos.length ? (longs / pos.length) * 100 : 0) + "%", background: "#39ff88" } }),
         i.jsx("span", { style: { width: (pos.length ? (shorts / pos.length) * 100 : 0) + "%", background: "#ff9a3d" } }),
