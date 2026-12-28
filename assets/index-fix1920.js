@@ -24003,6 +24003,11 @@ _9.createRoot(document.getElementById("root")).render(
       var q = n(p.qty), m = n(p.mark) || n(p.entry);
       out.push({ label: String(p.pair || '').split('/')[0] + ' long (separate spot desk)', who: 'Separate spot desk', venue: 'spot', size: q !== null && m !== null ? q * m : null, pnl: n(p.unreal) });
     });
+    [['futures_desk', 'Separate futures desk', 'futures'], ['market_intel_desk', 'Market Intel desk', 'spot']].forEach(function (desk) {
+      (((feed.bullpen || {})[desk[0]] || {}).positions || []).forEach(function (p) {
+        out.push({ label: String(p.pair || '').split(/[\/-]/)[0] + ' ' + String(p.side || 'LONG').toLowerCase() + ' (' + desk[1] + ')', who: desk[1], venue: desk[2], size: n(p.size_usd), pnl: p.pnl == null ? null : n(p.pnl) });
+      });
+    });
     return out;
   }
   function donut(pos) {
@@ -24021,7 +24026,7 @@ _9.createRoot(document.getElementById("root")).render(
       var pct = total > 0 && p.size > 0 ? (p.size / total * 100).toFixed(0) + '%' : 'n/a';
       return '<div style="white-space:normal;overflow-wrap:anywhere"><span style="display:inline-block;width:7px;height:7px;border-radius:2px;background:' + COLORS[i % COLORS.length] + ';margin-right:4px"></span>' + p.label + ' ' + pct + '</div>';
     }).join('');
-    return '<div style="display:flex;gap:6px;align-items:center;margin-top:4px"><div style="flex:0 0 64px">' + svg + '</div><div style="flex:1 1 auto;min-width:0;font-size:9.5px;line-height:12px;color:#e8ecff"><div style="font-weight:800;color:#ffe08a;font-size:9.5px">Open positions across both desks (' + pos.length + ')</div>' + (legend || '<div>No open positions</div>') + '</div></div>';
+    return '<div style="display:flex;gap:6px;align-items:center;margin-top:4px"><div style="flex:0 0 64px">' + svg + '</div><div style="flex:1 1 auto;min-width:0;font-size:9.5px;line-height:12px;color:#e8ecff"><div style="font-weight:800;color:#ffe08a;font-size:9.5px">Open positions across all desks (' + pos.length + ')</div>' + (legend || '<div>No open positions</div>') + '</div></div>';
   }
   function trend() {
     var pts = hist && hist.points ? hist.points.slice(-120) : [];
@@ -24145,6 +24150,11 @@ _9.createRoot(document.getElementById("root")).render(
     var sp = (((feed.bullpen || {}).spot_desk) || {}).positions || [];
     sp.forEach(function (p) {
       out.push({ bot: "separate spot desk", botObj: null, desk: "separate spot desk", pair: p.pair, side: "LONG", size: p.qty != null ? Number(p.qty).toPrecision(4) + " " + sym(p.pair) : null, notional: null, qty: p.qty, entry: p.entry, mark: p.mark, stop: p.stop, tp: p.tp, pnl: p.unreal });
+    });
+    [["futures_desk", "separate futures desk"], ["market_intel_desk", "Market Intel desk"]].forEach(function (desk) {
+      (((feed.bullpen || {})[desk[0]] || {}).positions || []).forEach(function (p) {
+        out.push({ bot: desk[1], botObj: null, desk: desk[1], pair: p.pair, side: p.side || "LONG", size: p.qty != null ? Number(p.qty).toPrecision(4) + " " + sym(p.pair) : null, notional: p.size_usd, qty: p.qty, entry: p.entry, mark: p.mark, stop: p.stop, tp: p.tp, pnl: p.pnl });
+      });
     });
     return out;
   }
