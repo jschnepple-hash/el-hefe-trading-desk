@@ -166,7 +166,38 @@
       var list = primary.length ? primary : secondary;
       list.forEach(function (ps) { if (ps && typeof ps === "object") out.push(ps); });
     });
+    // Separate desks published in the same feed (spot desk; futures / Market Intel desks if the feed lists them).
+    // Added once each; skipped if the same pair + entry is already held by a 26-bot desk bot.
+    var seen = {};
+    out.forEach(function (ps) { seen[deskPosKey(ps)] = 1; });
+    var bp = (d && d.bullpen) || {};
+    [bp.spot_desk, bp.futures_desk, bp.market_intel_desk, bp.market_intel].forEach(function (desk) {
+      if (!desk || typeof desk !== "object") return;
+      var list = Array.isArray(desk.positions) ? desk.positions : (Array.isArray(desk.open_positions) ? desk.open_positions : (Array.isArray(desk.active_trades) ? desk.active_trades : []));
+      list.forEach(function (p) {
+        if (!p || typeof p !== "object") return;
+        var n = {
+          pair: p.pair || p.symbol || p.product_id || p.contract,
+          side: p.side || "LONG",
+          qty: p.qty != null ? p.qty : p.size,
+          entry: p.entry != null ? p.entry : p.entry_price,
+          mark: p.mark != null ? p.mark : (p.mark_price != null ? p.mark_price : p.mark_bid),
+          pnl: p.pnl != null ? p.pnl : (p.unreal != null ? p.unreal : (p.unrealized_pnl != null ? p.unrealized_pnl : p.unrealized_gross_usd)),
+          size_usd: p.size_usd || p.notional_usd || p.notional,
+          separateDesk: true
+        };
+        var k = deskPosKey(n);
+        if (seen[k]) return;
+        seen[k] = 1;
+        out.push(n);
+      });
+    });
     return out;
+  }
+  function deskPosKey(ps) {
+    var pair = String(ps.pair || ps.symbol || "").toUpperCase().replace(/-/g, "/");
+    var entry = Number(ps.entry != null ? ps.entry : ps.entry_price);
+    return pair + "|" + (isFinite(entry) ? entry.toFixed(4) : "");
   }
   function posNotional(ps) {
     var n = Number(ps.size_usd || ps.notional_usd || ps.notional || 0);
@@ -217,6 +248,7 @@
       if (r.ok) {
         var j = await r.json();
         (j.points || []).forEach(function (p) { paperAdd(p[0], p[1]); });
+        (j.points || []).forEach(function (p) { var bt = Math.floor(Number(p[0])); if (isFinite(bt) && bt > (paper.bundledEnd || 0)) paper.bundledEnd = bt; });
       }
     } catch (e) {}
     paper.bundled = true;
@@ -224,11 +256,13 @@
   // Pull any recorded snapshots published after the bundled history (gist revision history), cached locally.
   async function paperLoadRevisions() {
     try {
-      var cached = JSON.parse(localStorage.getItem("lb-paper-upnl-hist-extra") || "[]");
+      var cached = JSON.parse(localStorage.getItem("lb-paper-upnl-hist-extra-alldesks") || "[]");
       cached.forEach(function (p) { paperAdd(p[0], p[1]); });
     } catch (e) {}
     var all = paperSorted();
-    var lastT = all.length ? all[all.length - 1].t : 0;
+    // Start from the end of the bundled recorded history. Using the newest point skipped every revision,
+    // because the live snapshot (added just before) is always the newest point.
+    var lastT = paper.bundledEnd || (all.length ? all[0].t : 0);
     var revs = [];
     for (var page = 1; page <= 6; page++) {
       var r = await timedFetch("https://api.github.com/gists/" + GIST_ID + "/commits?per_page=100&page=" + page, 10000);
@@ -258,7 +292,7 @@
     }
     try {
       var extra = paperSorted().filter(function (p) { return true; }).map(function (p) { return [p.t, p.v]; });
-      localStorage.setItem("lb-paper-upnl-hist-extra", JSON.stringify(extra.slice(-3000)));
+      localStorage.setItem("lb-paper-upnl-hist-extra-alldesks", JSON.stringify(extra.slice(-3000)));
     } catch (e) {}
   }
   async function paperLoadLive() {
@@ -266,10 +300,9 @@
     if (!r.ok) throw new Error("desk feed " + r.status);
     var d = await r.json();
     var syms = {};
-    (d.bots || []).forEach(function (bt) {
-      [].concat(bt.positions || [], bt.open_positions || []).forEach(function (ps) {
-        if (ps && typeof ps === "object") { var sy = String(ps.pair || ps.symbol || "").split(/[\/-]/)[0].toUpperCase(); if (sy) syms[sy] = 1; }
-      });
+    deskPositions(d).forEach(function (ps) {
+      var sy = String(ps.pair || ps.symbol || "").split(/[\/-]/)[0].toUpperCase();
+      if (sy) syms[sy] = 1;
     });
     await Promise.all(Object.keys(syms).map(async function (sy) {
       try { var rr = await timedFetch("https://api.coinbase.com/v2/prices/" + sy + "-USD/spot", 8000); if (rr.ok) { var j = await rr.json(); var v = Number(j.data.amount); if (v > 0) opState.px[sy] = v; } } catch (e) {}
@@ -345,10 +378,9 @@
     try {
       var d = paper.desk;
       var syms = {};
-      (d.bots || []).forEach(function (bt) {
-        [].concat(bt.positions || [], bt.open_positions || []).forEach(function (ps) {
-          if (ps && typeof ps === "object") { var sy = String(ps.pair || ps.symbol || "").split(/[\/-]/)[0].toUpperCase(); if (sy) syms[sy] = 1; }
-        });
+      deskPositions(d).forEach(function (ps) {
+        var sy = String(ps.pair || ps.symbol || "").split(/[\/-]/)[0].toUpperCase();
+        if (sy) syms[sy] = 1;
       });
       var px = {}, got = 0;
       var list = Object.keys(syms);
@@ -1090,7 +1122,8 @@
   // Positions in the same order as the tile's "Unrealized by position" list:
   // 26-bot desk positions first, then the separate spot desk.
   function tilePositions(d) {
-    var out = deskPositions(d).map(function (ps) { return { ps: ps, spotDesk: false }; });
+    // deskPositions already adds the separate desks, so list only the 26-bot positions here.
+    var out = deskPositions(d).filter(function (ps) { return !ps.separateDesk; }).map(function (ps) { return { ps: ps, spotDesk: false }; });
     var sp = (((d && d.bullpen) || {}).spot_desk || {}).positions || [];
     sp.forEach(function (p) {
       if (!p || typeof p !== "object") return;
