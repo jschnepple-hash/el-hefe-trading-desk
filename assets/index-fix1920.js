@@ -19888,6 +19888,34 @@ const va = (() => {
 function Oa() {
   return !ue || !W7 || !(Ee.last > 0) ? 0 : (Ee.last - W7) * Cn;
 }
+function bspAllDeskOpenCount() {
+  const bp = (ue && ue.bullpen) || {};
+  const out = [];
+  (ue.bots || []).forEach(bt => {
+    const a = Array.isArray(bt.positions) ? bt.positions : [];
+    const b = Array.isArray(bt.open_positions) ? bt.open_positions : [];
+    (a.length ? a : b).forEach(ps => { if (ps && typeof ps === "object") out.push(ps); });
+  });
+  const key = ps => {
+    const pair = String(ps.pair || ps.symbol || ps.product_id || ps.contract || "").toUpperCase().replace(/-/g, "/");
+    const entry = Number(ps.entry != null ? ps.entry : ps.entry_price);
+    return pair + "|" + (isFinite(entry) ? entry.toFixed(4) : "");
+  };
+  const seen = new Set(out.map(key));
+  let count = out.length;
+  [bp.spot_desk, bp.futures_desk, bp.market_intel_desk, bp.market_intel].forEach(desk => {
+    if (!desk || typeof desk !== "object") return;
+    const list = Array.isArray(desk.positions) ? desk.positions : (Array.isArray(desk.open_positions) ? desk.open_positions : (Array.isArray(desk.active_trades) ? desk.active_trades : []));
+    list.forEach(ps => {
+      if (!ps || typeof ps !== "object") return;
+      const k = key(ps);
+      if (seen.has(k)) return;
+      seen.add(k);
+      count++;
+    });
+  });
+  return count;
+}
 function bspEquitySplit() {
   try {
     if (!ue || !ue.bots || !ue.equity) return null;
@@ -21816,8 +21844,8 @@ function o4() {
                             "/" +
                             ue.total_bots +
                             " bots · " +
-                            ue.open_positions_count +
-                            " open pos · Desk tick #" +
+                            bspAllDeskOpenCount() +
+                            " open pos across all desks · Desk tick #" +
                             ue.desk_tick +
                             " (" +
                             ue.updated_at_pt +
