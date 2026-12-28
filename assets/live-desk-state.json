@@ -1,0 +1,3299 @@
+{
+ "schema_version": 1,
+ "updated_at_pt": "10:36 PM PT",
+ "updated_at_iso": "2026-12-27T22:36:37-08:00",
+ "desk_tick": 3445,
+ "desk_tick_at_pt": "10:36 PM PT",
+ "mode": "PAPER ONLY",
+ "active_bots": 26,
+ "total_bots": 26,
+ "open_positions_count": 11,
+ "pairs_covered": [
+  "ADA-USD",
+  "AVAX-USD",
+  "BONK-USD",
+  "BTC-USD",
+  "DOGE-USD",
+  "ETH-USD",
+  "HBAR-USD",
+  "LINK-USD",
+  "MEW-USD",
+  "PEPE-USD",
+  "POPCAT-USD",
+  "SOL-USD",
+  "SUI-USD",
+  "USELESS-USD",
+  "WIF-USD"
+ ],
+ "equity": {
+  "combined_paper_equity": 48952.06,
+  "combined_pnl": -1048.17,
+  "all26_book_equity": 35806.24,
+  "all26_book_pnl": -629.32,
+  "spot_futures_equity": 11465.36,
+  "spot_equity": 8358.61,
+  "futures_equity": 3106.89,
+  "market_intel_equity": 1680.45,
+  "market_intel_pnl": -103.91,
+  "spot_desk_pnl": -144.62,
+  "futures_desk_pnl": -170.32,
+  "spot_desk_starting_usd": 8503.09,
+  "futures_desk_starting_usd": 3277.21
+ },
+ "strategy_lab": {
+  "total_strategies": 71,
+  "promote_candidates": 13,
+  "profitable_count": 19,
+  "label": "1 / 13",
+  "paper_promote_candidates": 1,
+  "paper_profitable_count": 13,
+  "paper_promotion_min_closed_trades": 20,
+  "tick_count": 980,
+  "wave": "wave3",
+  "top_strategies": [
+   {
+    "id": "M10",
+    "name": "SUI 4h Futures SuperTrend(10,3.0) Swing [W3 majors, S50-style]",
+    "pair": "SUI/USD",
+    "archetype": "momentum",
+    "trades": 30,
+    "win_rate": 43.33,
+    "net_pnl": 262.35,
+    "max_drawdown_pct": 5.98,
+    "status": "PROMOTE_CANDIDATE"
+   },
+   {
+    "id": "M04",
+    "name": "LINK 4h Futures SuperTrend(10,3.0) Swing [W3 majors, S50-style]",
+    "pair": "LINK/USD",
+    "archetype": "momentum",
+    "trades": 28,
+    "win_rate": 46.43,
+    "net_pnl": 179.96,
+    "max_drawdown_pct": 8.82,
+    "status": "PROMOTE_CANDIDATE"
+   },
+   {
+    "id": "S50",
+    "name": "SOL 4h Futures SuperTrend(10,3.0) Swing [W2]",
+    "pair": "SOL/USD",
+    "archetype": "momentum",
+    "trades": 28,
+    "win_rate": 42.86,
+    "net_pnl": 129.24,
+    "max_drawdown_pct": 9.97,
+    "status": "PROMOTE_CANDIDATE"
+   },
+   {
+    "id": "M02",
+    "name": "ETH 1h Futures Limit-Maker BB(20,2.2) Reversion [W3 majors, S44-style]",
+    "pair": "ETH/USD",
+    "archetype": "mean_reversion",
+    "trades": 35,
+    "win_rate": 65.71,
+    "net_pnl": 98.43,
+    "max_drawdown_pct": 2.73,
+    "status": "PROMOTE_CANDIDATE"
+   },
+   {
+    "id": "M17",
+    "name": "ADA 1h Futures Limit-Maker BB(20,2.2) Reversion [W3 majors, S44-style]",
+    "pair": "ADA/USD",
+    "archetype": "mean_reversion",
+    "trades": 36,
+    "win_rate": 61.11,
+    "net_pnl": 59.98,
+    "max_drawdown_pct": 4.09,
+    "status": "PROMOTE_CANDIDATE"
+   }
+  ],
+  "backtest_label": "13 / 19"
+ },
+ "risk": {
+  "status": "GREEN",
+  "audit_status": "OK",
+  "circuit_breaker_triggered": false,
+  "daily_dd_pct": 1.5498,
+  "peak_dd_pct": 3.2783
+ },
+ "pods": {
+  "core": {
+   "pnl": -128.02,
+   "status": "red",
+   "active_bots": 6,
+   "total_bots": 6,
+   "open_positions": 0,
+   "capital": 128.02,
+   "summary": "6/6 active | 0 open | P&L $-128.02"
+  },
+  "listings": {
+   "pnl": -21.33,
+   "status": "red",
+   "active_bots": 5,
+   "total_bots": 5,
+   "open_positions": 2,
+   "capital": 254.74,
+   "summary": "5/5 active | 2 open | P&L $-21.33"
+  },
+  "exec": {
+   "pnl": -441.32,
+   "status": "red",
+   "active_bots": 5,
+   "total_bots": 5,
+   "open_positions": 7,
+   "capital": 33296.48,
+   "summary": "5/5 active | 7 open | P&L $-441.32"
+  },
+  "strategy": {
+   "pnl": -31.3,
+   "status": "red",
+   "active_bots": 5,
+   "total_bots": 5,
+   "open_positions": 2,
+   "capital": 2748.97,
+   "summary": "5/5 active | 2 open | P&L $-31.30"
+  },
+  "riskqa": {
+   "pnl": -7.35,
+   "status": "red",
+   "active_bots": 5,
+   "total_bots": 5,
+   "open_positions": 0,
+   "capital": 7.35,
+   "summary": "5/5 active | 0 open | P&L $-7.35"
+  }
+ },
+ "bots": [
+  {
+   "id": "market-intel-signals",
+   "name": "Market Intel & Signals",
+   "pod": "core",
+   "status": "green",
+   "open_positions_count": 0,
+   "pnl": 0.0,
+   "realized_pnl": 0.22,
+   "unrealized_pnl": 0.0,
+   "fees_paid": 0.6,
+   "wins": 2,
+   "losses": 2,
+   "closed_trades": 4,
+   "open_winning": 0,
+   "open_losing": 0,
+   "venue": "Coinbase US perps (paper, 1x)",
+   "style": "trend",
+   "assigned_pairs": [
+    "BTC-USD",
+    "ETH-USD",
+    "SOL-USD"
+   ],
+   "positions": [],
+   "equity": 0.0,
+   "capital": 0.0,
+   "doing": "HALTED (circuit breaker): bot peak drawdown 100.00% >= 10%; no new entries",
+   "positions_summary": "flat"
+  },
+  {
+   "id": "crypto-spot-trader",
+   "name": "Crypto Spot Trader",
+   "pod": "core",
+   "status": "red",
+   "open_positions_count": 0,
+   "pnl": -99.17,
+   "realized_pnl": -99.17,
+   "unrealized_pnl": 0.0,
+   "fees_paid": 38.77,
+   "wins": 0,
+   "losses": 3,
+   "closed_trades": 3,
+   "open_winning": 0,
+   "open_losing": 0,
+   "venue": "Coinbase spot (paper)",
+   "style": "swing_maker",
+   "assigned_pairs": [
+    "BTC-USD",
+    "SOL-USD",
+    "ETH-USD"
+   ],
+   "positions": [],
+   "equity": 0.0,
+   "capital": 99.16,
+   "doing": "HALTED (circuit breaker): bot peak drawdown 100.00% >= 10%; no new entries",
+   "positions_summary": "flat"
+  },
+  {
+   "id": "crypto-futures-trader",
+   "name": "Crypto Futures Trader",
+   "pod": "core",
+   "status": "red",
+   "open_positions_count": 0,
+   "pnl": -21.53,
+   "realized_pnl": -21.53,
+   "unrealized_pnl": 0.0,
+   "fees_paid": 8.99,
+   "wins": 0,
+   "losses": 2,
+   "closed_trades": 2,
+   "open_winning": 0,
+   "open_losing": 0,
+   "venue": "Coinbase US perps (paper, 1x)",
+   "style": "trend_ls",
+   "assigned_pairs": [
+    "BTC-USD",
+    "SOL-USD",
+    "ETH-USD"
+   ],
+   "positions": [],
+   "equity": 0.0,
+   "capital": 21.53,
+   "doing": "HALTED (circuit breaker): bot peak drawdown 100.00% >= 10%; no new entries",
+   "positions_summary": "flat"
+  },
+  {
+   "id": "strategy-backtest-lab",
+   "name": "Strategy & Backtest Lab",
+   "pod": "core",
+   "status": "red",
+   "open_positions_count": 0,
+   "pnl": -1.46,
+   "realized_pnl": -1.46,
+   "unrealized_pnl": 0.0,
+   "fees_paid": 2.63,
+   "wins": 3,
+   "losses": 8,
+   "closed_trades": 11,
+   "open_winning": 0,
+   "open_losing": 0,
+   "venue": "Coinbase US perps (paper, 1x)",
+   "style": "lab_top",
+   "assigned_pairs": [
+    "BTC-USD",
+    "SOL-USD",
+    "ETH-USD",
+    "LINK-USD",
+    "AVAX-USD"
+   ],
+   "positions": [],
+   "equity": 0.0,
+   "capital": 1.46,
+   "doing": "HALTED (circuit breaker): bot peak drawdown 100.00% >= 10%; no new entries",
+   "positions_summary": "flat"
+  },
+  {
+   "id": "risk-liquidation-manager",
+   "name": "Risk & Liquidation Manager",
+   "pod": "core",
+   "status": "red",
+   "open_positions_count": 0,
+   "pnl": -5.87,
+   "realized_pnl": -5.87,
+   "unrealized_pnl": 0.0,
+   "fees_paid": 3.93,
+   "wins": 0,
+   "losses": 3,
+   "closed_trades": 3,
+   "open_winning": 0,
+   "open_losing": 0,
+   "venue": "Coinbase spot (paper)",
+   "style": "defensive",
+   "assigned_pairs": [
+    "BTC-USD",
+    "ETH-USD"
+   ],
+   "positions": [],
+   "equity": 0.0,
+   "capital": 5.87,
+   "doing": "HALTED (circuit breaker): bot peak drawdown 100.00% >= 10%; no new entries",
+   "positions_summary": "flat"
+  },
+  {
+   "id": "performance-ledger-analyst",
+   "name": "Performance & Ledger Analyst",
+   "pod": "core",
+   "status": "green",
+   "open_positions_count": 0,
+   "pnl": 0.0,
+   "realized_pnl": 0.0,
+   "unrealized_pnl": 0.0,
+   "fees_paid": 0.0,
+   "wins": 0,
+   "losses": 0,
+   "closed_trades": 0,
+   "open_winning": 0,
+   "open_losing": 0,
+   "venue": "Coinbase US perps (paper, 1x)",
+   "style": "basket",
+   "assigned_pairs": [
+    "BTC-USD",
+    "ETH-USD",
+    "SOL-USD"
+   ],
+   "positions": [],
+   "equity": 0.0,
+   "capital": 0.0,
+   "doing": "HALTED (circuit breaker): bot peak drawdown 100.00% >= 10%; no new entries",
+   "positions_summary": "flat"
+  },
+  {
+   "id": "trend-momentum-pod",
+   "name": "Trend & Momentum Pod",
+   "pod": "strategy",
+   "status": "red",
+   "open_positions_count": 1,
+   "pnl": -19.67,
+   "realized_pnl": -16.04,
+   "unrealized_pnl": -3.63,
+   "fees_paid": 11.83,
+   "wins": 1,
+   "losses": 8,
+   "closed_trades": 9,
+   "open_winning": 0,
+   "open_losing": 1,
+   "venue": "Coinbase US perps (paper, 1x)",
+   "style": "trend",
+   "assigned_pairs": [
+    "BTC-USD",
+    "SOL-USD",
+    "ETH-USD",
+    "LINK-USD",
+    "AVAX-USD"
+   ],
+   "positions": [
+    {
+     "pair": "AVAX-USD",
+     "side": "LONG",
+     "notional": 1352.17,
+     "entry": 5.6088412,
+     "mark": 5.605,
+     "stop": 5.5583616292,
+     "tp": 5.6873649768,
+     "pnl": -3.63
+    }
+   ],
+   "equity": 1355.33,
+   "capital": 1375.0,
+   "doing": "CLOSED LONG AVAX-USD net -4.81: signal flipped against long (trend down: SMA10<SMA20, close<SMA10, 24h -2.28%); RESTING maker bid AVAX-USD @ 5.576975; ALWAYS_INVESTED OPENED LONG AVAX-USD $1352.17 @ 5.6088412 (stop 5.5583616)",
+   "positions_summary": "LONG AVAX-USD $1,352"
+  },
+  {
+   "id": "mean-reversion-pod",
+   "name": "Mean Reversion Pod",
+   "pod": "strategy",
+   "status": "red",
+   "open_positions_count": 1,
+   "pnl": -12.66,
+   "realized_pnl": -9.52,
+   "unrealized_pnl": -3.14,
+   "fees_paid": 6.47,
+   "wins": 4,
+   "losses": 8,
+   "closed_trades": 12,
+   "open_winning": 0,
+   "open_losing": 1,
+   "venue": "Coinbase US perps (paper, 1x)",
+   "style": "meanrev",
+   "assigned_pairs": [
+    "SOL-USD",
+    "ETH-USD",
+    "ADA-USD",
+    "HBAR-USD"
+   ],
+   "positions": [
+    {
+     "pair": "ADA-USD",
+     "side": "LONG",
+     "notional": 1358.65,
+     "entry": 0.123438513,
+     "mark": 0.1234,
+     "stop": 0.1223275664,
+     "tp": 0.1251666522,
+     "pnl": -3.14
+    }
+   ],
+   "equity": 1362.34,
+   "capital": 1375.0,
+   "doing": "CLOSED LONG ADA-USD net -6.69: stalled loser cut: 12 ticks held, move -0.27% <= -0.2%; RESTING maker bid ADA-USD @ 0.122783; ALWAYS_INVESTED OPENED LONG ADA-USD $1358.65 @ 0.12343851 (stop 0.12232757)",
+   "positions_summary": "LONG ADA-USD $1,359"
+  },
+  {
+   "id": "breakout-strategy-pod",
+   "name": "Breakout Strategy Pod",
+   "pod": "strategy",
+   "status": "green",
+   "open_positions_count": 0,
+   "pnl": 1.4,
+   "realized_pnl": 1.4,
+   "unrealized_pnl": 0.0,
+   "fees_paid": 0.3,
+   "wins": 2,
+   "losses": 0,
+   "closed_trades": 2,
+   "open_winning": 0,
+   "open_losing": 0,
+   "venue": "Coinbase US perps (paper, 1x)",
+   "style": "breakout",
+   "assigned_pairs": [
+    "BTC-USD",
+    "ETH-USD",
+    "SUI-USD",
+    "HBAR-USD",
+    "LINK-USD"
+   ],
+   "positions": [],
+   "equity": 0.0,
+   "capital": -1.4,
+   "doing": "HALTED (circuit breaker): bot peak drawdown 100.00% >= 10%; no new entries",
+   "positions_summary": "flat"
+  },
+  {
+   "id": "funding-basis-analyst",
+   "name": "Funding & Basis Analyst",
+   "pod": "strategy",
+   "status": "red",
+   "open_positions_count": 0,
+   "pnl": -0.24,
+   "realized_pnl": -0.24,
+   "unrealized_pnl": 0.0,
+   "fees_paid": 0.15,
+   "wins": 0,
+   "losses": 1,
+   "closed_trades": 1,
+   "open_winning": 0,
+   "open_losing": 0,
+   "venue": "Coinbase US perps (paper, 1x)",
+   "style": "trend_ls",
+   "assigned_pairs": [
+    "BTC-USD",
+    "SOL-USD",
+    "ETH-USD"
+   ],
+   "positions": [],
+   "equity": 0.0,
+   "capital": 0.24,
+   "doing": "HALTED (circuit breaker): bot peak drawdown 100.00% >= 10%; no new entries",
+   "positions_summary": "flat"
+  },
+  {
+   "id": "regime-volatility-classifier",
+   "name": "Regime & Volatility Classifier",
+   "pod": "strategy",
+   "status": "red",
+   "open_positions_count": 0,
+   "pnl": -0.13,
+   "realized_pnl": -0.13,
+   "unrealized_pnl": 0.0,
+   "fees_paid": 0.23,
+   "wins": 0,
+   "losses": 2,
+   "closed_trades": 2,
+   "open_winning": 0,
+   "open_losing": 0,
+   "venue": "Coinbase US perps (paper, 1x)",
+   "style": "regime",
+   "assigned_pairs": [
+    "BTC-USD",
+    "SOL-USD",
+    "ETH-USD",
+    "AVAX-USD"
+   ],
+   "positions": [],
+   "equity": 0.0,
+   "capital": 0.13,
+   "doing": "HALTED (circuit breaker): bot peak drawdown 100.00% >= 10%; no new entries",
+   "positions_summary": "flat"
+  },
+  {
+   "id": "meme-coin-listing-sniper",
+   "name": "Meme-Coin Listing Sniper",
+   "pod": "listings",
+   "status": "red",
+   "open_positions_count": 0,
+   "pnl": -4.91,
+   "realized_pnl": -4.91,
+   "unrealized_pnl": 0.0,
+   "fees_paid": 2.69,
+   "wins": 0,
+   "losses": 2,
+   "closed_trades": 2,
+   "open_winning": 0,
+   "open_losing": 0,
+   "venue": "Coinbase spot (paper)",
+   "style": "meme_momo",
+   "assigned_pairs": [
+    "PEPE-USD",
+    "BONK-USD",
+    "WIF-USD"
+   ],
+   "positions": [],
+   "equity": 0.0,
+   "capital": 4.91,
+   "doing": "HALTED (circuit breaker): bot peak drawdown 100.00% >= 10%; no new entries",
+   "positions_summary": "flat"
+  },
+  {
+   "id": "utc-drop-window-scout",
+   "name": "UTC Drop Window Scout",
+   "pod": "listings",
+   "status": "red",
+   "open_positions_count": 1,
+   "pnl": -3.0,
+   "realized_pnl": -0.8,
+   "unrealized_pnl": -2.2,
+   "fees_paid": 1.9,
+   "wins": 0,
+   "losses": 1,
+   "closed_trades": 1,
+   "open_winning": 0,
+   "open_losing": 1,
+   "venue": "Coinbase spot (paper)",
+   "style": "meme_dip",
+   "assigned_pairs": [
+    "DOGE-USD",
+    "POPCAT-USD"
+   ],
+   "positions": [
+    {
+     "pair": "POPCAT-USD",
+     "side": "LONG",
+     "notional": 118.14,
+     "entry": 0.02230446,
+     "mark": 0.0222,
+     "stop": 0.0216353262,
+     "tp": 0.0236427276,
+     "pnl": -2.2
+    }
+   ],
+   "equity": 117.0,
+   "capital": 120.0,
+   "doing": "HOLDING LONG POPCAT-USD; stops/TPs armed",
+   "positions_summary": "LONG POPCAT-USD $118"
+  },
+  {
+   "id": "solana-ecosystem-scanner",
+   "name": "Solana Ecosystem Scanner",
+   "pod": "listings",
+   "status": "red",
+   "open_positions_count": 1,
+   "pnl": -3.59,
+   "realized_pnl": -1.37,
+   "unrealized_pnl": -2.22,
+   "fees_paid": 1.9,
+   "wins": 0,
+   "losses": 1,
+   "closed_trades": 1,
+   "open_winning": 0,
+   "open_losing": 1,
+   "venue": "Coinbase spot (paper)",
+   "style": "meme_momo",
+   "assigned_pairs": [
+    "BONK-USD",
+    "WIF-USD",
+    "POPCAT-USD",
+    "MEW-USD"
+   ],
+   "positions": [
+    {
+     "pair": "WIF-USD",
+     "side": "LONG",
+     "notional": 117.58,
+     "entry": 0.110062008,
+     "mark": 0.10952,
+     "stop": 0.1067601478,
+     "tp": 0.1166657285,
+     "pnl": -2.22
+    }
+   ],
+   "equity": 116.41,
+   "capital": 120.0,
+   "doing": "HOLDING LONG WIF-USD; stops/TPs armed",
+   "positions_summary": "LONG WIF-USD $118"
+  },
+  {
+   "id": "volume-spike-detector",
+   "name": "Volume Spike Detector",
+   "pod": "listings",
+   "status": "red",
+   "open_positions_count": 0,
+   "pnl": -4.65,
+   "realized_pnl": -4.65,
+   "unrealized_pnl": 0.0,
+   "fees_paid": 2.69,
+   "wins": 0,
+   "losses": 2,
+   "closed_trades": 2,
+   "open_winning": 0,
+   "open_losing": 0,
+   "venue": "Coinbase spot (paper)",
+   "style": "meme_volume",
+   "assigned_pairs": [
+    "PEPE-USD",
+    "USELESS-USD",
+    "DOGE-USD"
+   ],
+   "positions": [],
+   "equity": 0.0,
+   "capital": 4.65,
+   "doing": "HALTED (circuit breaker): bot peak drawdown 100.00% >= 10%; no new entries",
+   "positions_summary": "flat"
+  },
+  {
+   "id": "social-sentiment-radar",
+   "name": "Social & Sentiment Radar",
+   "pod": "listings",
+   "status": "red",
+   "open_positions_count": 0,
+   "pnl": -5.18,
+   "realized_pnl": -5.18,
+   "unrealized_pnl": 0.0,
+   "fees_paid": 2.68,
+   "wins": 0,
+   "losses": 2,
+   "closed_trades": 2,
+   "open_winning": 0,
+   "open_losing": 0,
+   "venue": "Coinbase spot (paper)",
+   "style": "meme_momo",
+   "assigned_pairs": [
+    "MEW-USD",
+    "USELESS-USD",
+    "WIF-USD"
+   ],
+   "positions": [],
+   "equity": 0.0,
+   "capital": 5.18,
+   "doing": "HALTED (circuit breaker): bot peak drawdown 100.00% >= 10%; no new entries",
+   "positions_summary": "flat"
+  },
+  {
+   "id": "btc-spot-specialist",
+   "name": "BTC Spot Specialist",
+   "pod": "exec",
+   "status": "red",
+   "open_positions_count": 2,
+   "pnl": -195.83,
+   "realized_pnl": -131.22,
+   "unrealized_pnl": -183.45,
+   "fees_paid": 144.27,
+   "wins": 0,
+   "losses": 4,
+   "closed_trades": 4,
+   "open_winning": 0,
+   "open_losing": 2,
+   "venue": "Coinbase spot (paper)",
+   "style": "swing_maker",
+   "assigned_pairs": [
+    "BTC-USD"
+   ],
+   "positions": [
+    {
+     "pair": "BTC-USD",
+     "side": "LONG",
+     "notional": 8301.61,
+     "entry": 48413.48076,
+     "mark": 48277.41,
+     "stop": 46961.0763372,
+     "tp": 51318.2896056,
+     "pnl": -139.44
+    },
+    {
+     "pair": "SUI-USD",
+     "side": "LONG",
+     "notional": 2312.84,
+     "entry": 0.5561112,
+     "mark": 0.5533,
+     "stop": 0.539427864,
+     "tp": 0.589477872,
+     "pnl": -44.01
+    }
+   ],
+   "equity": 10526.53,
+   "capital": 10722.36,
+   "doing": "HOLDING LONG BTC-USD, LONG SUI-USD; stops/TPs armed",
+   "positions_summary": "LONG BTC-USD $8,302, LONG SUI-USD $2,313"
+  },
+  {
+   "id": "sol-spot-specialist",
+   "name": "SOL Spot Specialist",
+   "pod": "exec",
+   "status": "red",
+   "open_positions_count": 1,
+   "pnl": -76.29,
+   "realized_pnl": -53.53,
+   "unrealized_pnl": -58.56,
+   "fees_paid": 65.46,
+   "wins": 0,
+   "losses": 3,
+   "closed_trades": 3,
+   "open_winning": 0,
+   "open_losing": 1,
+   "venue": "Coinbase spot (paper)",
+   "style": "swing_maker",
+   "assigned_pairs": [
+    "SOL-USD",
+    "ETH-USD"
+   ],
+   "positions": [
+    {
+     "pair": "SOL-USD",
+     "side": "LONG",
+     "notional": 3573.94,
+     "entry": 59.131824,
+     "mark": 58.99,
+     "stop": 57.35786928,
+     "tp": 62.67973344,
+     "pnl": -58.56
+    }
+   ],
+   "equity": 3547.55,
+   "capital": 3623.83,
+   "doing": "HOLDING LONG SOL-USD; stops/TPs armed",
+   "positions_summary": "LONG SOL-USD $3,574"
+  },
+  {
+   "id": "btc-perp-specialist",
+   "name": "BTC Perp Specialist",
+   "pod": "exec",
+   "status": "red",
+   "open_positions_count": 2,
+   "pnl": -80.55,
+   "realized_pnl": -50.62,
+   "unrealized_pnl": -35.92,
+   "fees_paid": 45.98,
+   "wins": 1,
+   "losses": 5,
+   "closed_trades": 6,
+   "open_winning": 0,
+   "open_losing": 2,
+   "venue": "Coinbase US perps (paper, 1x)",
+   "style": "trend_ls",
+   "assigned_pairs": [
+    "BTC-USD"
+   ],
+   "positions": [
+    {
+     "pair": "BTC-USD",
+     "side": "LONG",
+     "notional": 9482.06,
+     "entry": 48363.353415,
+     "mark": 48277.41,
+     "stop": 47928.083234265,
+     "tp": 49040.44036281,
+     "pnl": -35.8
+    },
+    {
+     "pair": "LINK-USD",
+     "side": "LONG",
+     "notional": 37.86,
+     "entry": 7.5711355,
+     "mark": 7.562,
+     "stop": 7.5029952805,
+     "tp": 7.677131397,
+     "pnl": -0.12
+    }
+   ],
+   "equity": 9493.68,
+   "capital": 9574.22,
+   "doing": "HOLDING LONG BTC-USD, LONG LINK-USD; stops/TPs armed",
+   "positions_summary": "LONG BTC-USD $9,482, LONG LINK-USD $38"
+  },
+  {
+   "id": "sol-perp-specialist",
+   "name": "SOL Perp Specialist",
+   "pod": "exec",
+   "status": "red",
+   "open_positions_count": 2,
+   "pnl": -87.59,
+   "realized_pnl": -53.28,
+   "unrealized_pnl": -34.31,
+   "fees_paid": 53.22,
+   "wins": 8,
+   "losses": 10,
+   "closed_trades": 18,
+   "open_winning": 0,
+   "open_losing": 2,
+   "venue": "Coinbase US perps (paper, 1x)",
+   "style": "trend_ls",
+   "assigned_pairs": [
+    "ETH-USD",
+    "SUI-USD",
+    "LINK-USD",
+    "SOL-USD"
+   ],
+   "positions": [
+    {
+     "pair": "SOL-USD",
+     "side": "LONG",
+     "notional": 9275.11,
+     "entry": 59.088862,
+     "mark": 58.99,
+     "stop": 58.557062242,
+     "tp": 59.916106068,
+     "pnl": -34.05
+    },
+    {
+     "pair": "SUI-USD",
+     "side": "LONG",
+     "notional": 37.15,
+     "entry": 0.555983385,
+     "mark": 0.5533,
+     "stop": 0.5509795345,
+     "tp": 0.5637671524,
+     "pnl": -0.25
+    }
+   ],
+   "equity": 9287.41,
+   "capital": 9375.0,
+   "doing": "HOLDING LONG SOL-USD, LONG SUI-USD; stops/TPs armed",
+   "positions_summary": "LONG SOL-USD $9,275, LONG SUI-USD $37"
+  },
+  {
+   "id": "orderbook-liquidity-analyst",
+   "name": "Orderbook & Liquidity Analyst",
+   "pod": "exec",
+   "status": "red",
+   "open_positions_count": 0,
+   "pnl": -1.06,
+   "realized_pnl": -1.06,
+   "unrealized_pnl": 0.0,
+   "fees_paid": 0.73,
+   "wins": 3,
+   "losses": 3,
+   "closed_trades": 6,
+   "open_winning": 0,
+   "open_losing": 0,
+   "venue": "Coinbase US perps (paper, 1x)",
+   "style": "meanrev",
+   "assigned_pairs": [
+    "ETH-USD",
+    "LINK-USD",
+    "AVAX-USD"
+   ],
+   "positions": [],
+   "equity": 0.0,
+   "capital": 1.06,
+   "doing": "HALTED (circuit breaker): bot peak drawdown 100.00% >= 10%; no new entries",
+   "positions_summary": "flat"
+  },
+  {
+   "id": "fee-slippage-auditor",
+   "name": "Fee & Slippage Auditor",
+   "pod": "riskqa",
+   "status": "red",
+   "open_positions_count": 0,
+   "pnl": -1.14,
+   "realized_pnl": -1.14,
+   "unrealized_pnl": 0.0,
+   "fees_paid": 0.73,
+   "wins": 6,
+   "losses": 7,
+   "closed_trades": 13,
+   "open_winning": 0,
+   "open_losing": 0,
+   "venue": "Coinbase US perps (paper, 1x)",
+   "style": "swing_maker",
+   "assigned_pairs": [
+    "ETH-USD",
+    "BTC-USD",
+    "LINK-USD"
+   ],
+   "positions": [],
+   "equity": 0.0,
+   "capital": 1.14,
+   "doing": "HALTED (circuit breaker): bot peak drawdown 100.00% >= 10%; no new entries",
+   "positions_summary": "flat"
+  },
+  {
+   "id": "drawdown-circuit-breaker",
+   "name": "Drawdown & Circuit Breaker",
+   "pod": "riskqa",
+   "status": "red",
+   "open_positions_count": 0,
+   "pnl": -6.57,
+   "realized_pnl": -6.31,
+   "unrealized_pnl": 0.0,
+   "fees_paid": 4.22,
+   "wins": 0,
+   "losses": 3,
+   "closed_trades": 3,
+   "open_winning": 0,
+   "open_losing": 0,
+   "venue": "Coinbase spot (paper)",
+   "style": "defensive",
+   "assigned_pairs": [
+    "BTC-USD",
+    "ETH-USD"
+   ],
+   "positions": [],
+   "equity": 0.0,
+   "capital": 6.57,
+   "doing": "HALTED (circuit breaker): bot peak drawdown 100.00% >= 10%; no new entries",
+   "positions_summary": "flat"
+  },
+  {
+   "id": "correlation-exposure-guard",
+   "name": "Correlation & Exposure Guard",
+   "pod": "riskqa",
+   "status": "green",
+   "open_positions_count": 0,
+   "pnl": 0.0,
+   "realized_pnl": 0.0,
+   "unrealized_pnl": 0.0,
+   "fees_paid": 0.0,
+   "wins": 0,
+   "losses": 0,
+   "closed_trades": 0,
+   "open_winning": 0,
+   "open_losing": 0,
+   "venue": "Coinbase US perps (paper, 1x)",
+   "style": "basket",
+   "assigned_pairs": [
+    "BTC-USD",
+    "SOL-USD",
+    "ADA-USD",
+    "HBAR-USD"
+   ],
+   "positions": [],
+   "equity": 0.0,
+   "capital": 0.0,
+   "doing": "HALTED (circuit breaker): bot peak drawdown 100.00% >= 10%; no new entries",
+   "positions_summary": "flat"
+  },
+  {
+   "id": "post-trade-reviewer",
+   "name": "Post-Trade Reviewer",
+   "pod": "riskqa",
+   "status": "green",
+   "open_positions_count": 0,
+   "pnl": 0.37,
+   "realized_pnl": 0.37,
+   "unrealized_pnl": 0.0,
+   "fees_paid": 0.15,
+   "wins": 3,
+   "losses": 0,
+   "closed_trades": 3,
+   "open_winning": 0,
+   "open_losing": 0,
+   "venue": "Coinbase US perps (paper, 1x)",
+   "style": "trend",
+   "assigned_pairs": [
+    "SOL-USD",
+    "ETH-USD",
+    "ADA-USD"
+   ],
+   "positions": [],
+   "equity": 0.0,
+   "capital": -0.37,
+   "doing": "HALTED (circuit breaker): bot peak drawdown 100.00% >= 10%; no new entries",
+   "positions_summary": "flat"
+  },
+  {
+   "id": "capital-allocation-manager",
+   "name": "Capital Allocation Manager",
+   "pod": "riskqa",
+   "status": "green",
+   "open_positions_count": 0,
+   "pnl": 0.0,
+   "realized_pnl": 0.0,
+   "unrealized_pnl": 0.0,
+   "fees_paid": 0.0,
+   "wins": 0,
+   "losses": 0,
+   "closed_trades": 0,
+   "open_winning": 0,
+   "open_losing": 0,
+   "venue": "Coinbase US perps (paper, 1x)",
+   "style": "basket",
+   "assigned_pairs": [
+    "BTC-USD",
+    "ETH-USD",
+    "SOL-USD",
+    "LINK-USD",
+    "SUI-USD"
+   ],
+   "positions": [],
+   "equity": 0.0,
+   "capital": 0.0,
+   "doing": "HALTED (circuit breaker): bot peak drawdown 100.00% >= 10%; no new entries",
+   "positions_summary": "flat"
+  }
+ ],
+ "recent_comms": [
+  {
+   "source": "26-bot runner",
+   "bot": "trend-momentum-pod",
+   "type": "paper_close",
+   "message": "Trend & Momentum Pod closed LONG AVAX-USD $1,357 @ 5.6 (signal flipped against long (trend down: SMA10<SMA20, close<SMA10, 24h -2.28%))",
+   "time_pt": "10:36 PM PT",
+   "time_iso": "2026-12-27T22:36:37-08:00"
+  },
+  {
+   "source": "26-bot runner",
+   "bot": "mean-reversion-pod",
+   "type": "paper_close",
+   "message": "Mean Reversion Pod closed LONG ADA-USD $1,371 @ 0.12 (stalled loser cut: 12 ticks held, move -0.27% <= -0.2%)",
+   "time_pt": "10:36 PM PT",
+   "time_iso": "2026-12-27T22:36:37-08:00"
+  },
+  {
+   "source": "26-bot runner",
+   "bot": "trend-momentum-pod",
+   "type": "paper_open",
+   "message": "Trend & Momentum Pod opened LONG AVAX-USD $1,352 @ 5.61 (always_invested automatic deployment)",
+   "time_pt": "10:36 PM PT",
+   "time_iso": "2026-12-27T22:36:37-08:00"
+  },
+  {
+   "source": "26-bot runner",
+   "bot": "mean-reversion-pod",
+   "type": "paper_open",
+   "message": "Mean Reversion Pod opened LONG ADA-USD $1,359 @ 0.12 (always_invested automatic deployment)",
+   "time_pt": "10:36 PM PT",
+   "time_iso": "2026-12-27T22:36:37-08:00"
+  },
+  {
+   "source": "Market Intel sleeve",
+   "bot": "market-intel-signals",
+   "type": "evaluation",
+   "message": "evaluated 9 Web3 majors (0 qualified) + 0 listing candidates; entries this run: 0",
+   "time_pt": "10:35 PM PT",
+   "time_iso": "2026-12-27T22:35:32-08:00"
+  },
+  {
+   "source": "26-bot runner",
+   "bot": "btc-perp-specialist",
+   "type": "paper_close",
+   "message": "BTC Perp Specialist closed LONG LINK-USD $38 @ 7.57 (signal flipped against long (perp trend down (SMA10<SMA20), 24h -2.86%))",
+   "time_pt": "10:35 PM PT",
+   "time_iso": "2026-12-27T22:35:16-08:00"
+  },
+  {
+   "source": "26-bot runner",
+   "bot": "btc-perp-specialist",
+   "type": "paper_open",
+   "message": "BTC Perp Specialist opened LONG LINK-USD $38 @ 7.57 (always_invested automatic deployment)",
+   "time_pt": "10:35 PM PT",
+   "time_iso": "2026-12-27T22:35:16-08:00"
+  },
+  {
+   "source": "26-bot runner",
+   "bot": "trend-momentum-pod",
+   "type": "paper_close",
+   "message": "Trend & Momentum Pod closed LONG AVAX-USD $1,361 @ 5.61 (signal flipped against long (trend down: SMA10<SMA20, close<SMA10, 24h -2.28%))",
+   "time_pt": "10:34 PM PT",
+   "time_iso": "2026-12-27T22:34:59-08:00"
+  },
+  {
+   "source": "26-bot runner",
+   "bot": "trend-momentum-pod",
+   "type": "paper_open",
+   "message": "Trend & Momentum Pod opened LONG AVAX-USD $1,357 @ 5.61 (always_invested automatic deployment)",
+   "time_pt": "10:34 PM PT",
+   "time_iso": "2026-12-27T22:34:59-08:00"
+  },
+  {
+   "source": "Market Intel sleeve",
+   "bot": "market-intel-signals",
+   "type": "evaluation",
+   "message": "evaluated 9 Web3 majors (0 qualified) + 0 listing candidates; entries this run: 0",
+   "time_pt": "10:34 PM PT",
+   "time_iso": "2026-12-27T22:34:11-08:00"
+  },
+  {
+   "source": "26-bot runner",
+   "bot": "btc-perp-specialist",
+   "type": "paper_open",
+   "message": "BTC Perp Specialist opened LONG LINK-USD $38 @ 7.58 (always_invested automatic deployment)",
+   "time_pt": "10:33 PM PT",
+   "time_iso": "2026-12-27T22:33:56-08:00"
+  },
+  {
+   "source": "26-bot runner",
+   "bot": "sol-perp-specialist",
+   "type": "paper_open",
+   "message": "SOL Perp Specialist opened LONG SUI-USD $37 @ 0.56 (always_invested automatic deployment)",
+   "time_pt": "10:33 PM PT",
+   "time_iso": "2026-12-27T22:33:56-08:00"
+  }
+ ],
+ "status_rules": "green: active & P&L >= $0; red: P&L < $0, inactive bot, or risk breach (red/green only)",
+ "warnings": [],
+ "bullpen": {
+  "coins": [
+   {
+    "sym": "BTC",
+    "pair": "BTC-USD",
+    "name": "Bitcoin",
+    "status": "Active Position",
+    "agents": "BTC Spot Specialist, BTC Perp Specialist"
+   },
+   {
+    "sym": "SOL",
+    "pair": "SOL-USD",
+    "name": "Solana",
+    "status": "Active Position",
+    "agents": "SOL Spot Specialist, SOL Perp Specialist"
+   },
+   {
+    "sym": "ETH",
+    "pair": "ETH-USD",
+    "name": "Ethereum",
+    "status": "Active Position",
+    "agents": "Crypto Spot Trader desk, Crypto Futures Trader desk"
+   },
+   {
+    "sym": "ADA",
+    "pair": "ADA-USD",
+    "name": "Cardano",
+    "status": "Active Position",
+    "agents": "Market Intel desk, Mean Reversion Pod"
+   },
+   {
+    "sym": "AVAX",
+    "pair": "AVAX-USD",
+    "name": "Avalanche",
+    "status": "Active Position",
+    "agents": "Risk & Liquidation Manager, Trend & Momentum Pod, Crypto Spot Trader desk"
+   },
+   {
+    "sym": "BONK",
+    "pair": "BONK-USD",
+    "name": "Bonk",
+    "status": "Assigned",
+    "agents": "Social & Sentiment Radar"
+   },
+   {
+    "sym": "DOGE",
+    "pair": "DOGE-USD",
+    "name": "Dogecoin",
+    "status": "Assigned",
+    "agents": "Volume Spike Detector"
+   },
+   {
+    "sym": "HBAR",
+    "pair": "HBAR-USD",
+    "name": "Hedera",
+    "status": "Assigned",
+    "agents": "Funding & Basis Analyst"
+   },
+   {
+    "sym": "LINK",
+    "pair": "LINK-USD",
+    "name": "Chainlink",
+    "status": "Active Position",
+    "agents": "Crypto Spot Trader, Crypto Futures Trader, BTC Perp Specialist, Crypto Spot Trader desk"
+   },
+   {
+    "sym": "MEW",
+    "pair": "MEW-USD",
+    "name": "cat in a dogs world",
+    "status": "Watched",
+    "agents": "Floor monitoring"
+   },
+   {
+    "sym": "PEPE",
+    "pair": "PEPE-USD",
+    "name": "Pepe",
+    "status": "Assigned",
+    "agents": "Meme-Coin Listing Sniper"
+   },
+   {
+    "sym": "POPCAT",
+    "pair": "POPCAT-USD",
+    "name": "Popcat",
+    "status": "Active Position",
+    "agents": "UTC Drop Window Scout"
+   },
+   {
+    "sym": "SUI",
+    "pair": "SUI-USD",
+    "name": "Sui",
+    "status": "Active Position",
+    "agents": "Drawdown & Circuit Breaker, Breakout Strategy Pod, BTC Spot Specialist, SOL Perp Specialist"
+   },
+   {
+    "sym": "USELESS",
+    "pair": "USELESS-USD",
+    "name": "Useless",
+    "status": "Watched",
+    "agents": "Floor monitoring"
+   },
+   {
+    "sym": "WIF",
+    "pair": "WIF-USD",
+    "name": "dogwifhat",
+    "status": "Active Position",
+    "agents": "Solana Ecosystem Scanner"
+   }
+  ],
+  "spot_desk": {
+   "balance": 8358.61,
+   "updated": "10:35 PM",
+   "positions": [
+    {
+     "pair": "ETH/USD",
+     "qty": 1.2684882157444757,
+     "entry": 1576.68,
+     "mark": 1553.6,
+     "tp": 1671.2808,
+     "stop": 1529.3796,
+     "unreal": -29.28,
+     "entry_time": "5:26 AM PT",
+     "entry_day": "Dec 26"
+    },
+    {
+     "pair": "LINK/USD",
+     "qty": 835.21129585,
+     "entry": 7.58053,
+     "mark": 7.5717,
+     "tp": 8.02844,
+     "stop": 7.353114,
+     "unreal": -7.37,
+     "entry_time": "10:29 PM PT",
+     "entry_day": "Dec 27"
+    },
+    {
+     "pair": "AVAX/USD",
+     "qty": 11.27376119,
+     "entry": 5.615,
+     "mark": 5.611,
+     "tp": 5.94978,
+     "stop": 5.44461,
+     "unreal": -0.05,
+     "entry_time": "10:30 PM PT",
+     "entry_day": "Dec 27"
+    }
+   ]
+  },
+  "trades": {
+   "rows": [
+    {
+     "desk": "Trend & Momentum Pod",
+     "id": "PAPER-TREND--03260",
+     "pair": "AVAX/USD",
+     "side": "Long \u00b7 perps",
+     "entry": 5.6088412,
+     "exit": "TP $5.69 \u00b7 stop $5.56",
+     "time": "10:36:37 PM",
+     "day": "Dec 27",
+     "hold": "open",
+     "fees": 1.35,
+     "net": -3.63,
+     "state": "Open \u00b7 241.08 AVAX",
+     "open": true,
+     "kind": "futures"
+    },
+    {
+     "desk": "Mean Reversion Pod",
+     "id": "PAPER-MEAN-R-02769",
+     "pair": "ADA/USD",
+     "side": "Long \u00b7 perps",
+     "entry": 0.123438513,
+     "exit": "TP $0.125167 \u00b7 stop $0.122328",
+     "time": "10:36:37 PM",
+     "day": "Dec 27",
+     "hold": "open",
+     "fees": 1.36,
+     "net": -3.14,
+     "state": "Open \u00b7 11006.71 ADA",
+     "open": true,
+     "kind": "futures"
+    },
+    {
+     "desk": "BTC Perp Specialist",
+     "id": "PAPER-BTC-PE-02947",
+     "pair": "LINK/USD",
+     "side": "Long \u00b7 perps",
+     "entry": 7.5711355,
+     "exit": "TP $7.68 \u00b7 stop $7.50",
+     "time": "10:35:16 PM",
+     "day": "Dec 27",
+     "hold": "open",
+     "fees": 0.04,
+     "net": -0.12,
+     "state": "Open \u00b7 5.0004 LINK",
+     "open": true,
+     "kind": "futures"
+    },
+    {
+     "desk": "SOL Perp Specialist",
+     "id": "PAPER-SOL-PE-02628",
+     "pair": "SUI/USD",
+     "side": "Long \u00b7 perps",
+     "entry": 0.555983385,
+     "exit": "TP $0.563767 \u00b7 stop $0.55098",
+     "time": "10:33:56 PM",
+     "day": "Dec 27",
+     "hold": "open",
+     "fees": 0.04,
+     "net": -0.25,
+     "state": "Open \u00b7 66.8128 SUI",
+     "open": true,
+     "kind": "futures"
+    },
+    {
+     "desk": "BTC Spot Specialist",
+     "id": "PAPER-BTC-SP-02050",
+     "pair": "SUI/USD",
+     "side": "Long \u00b7 spot",
+     "entry": 0.5561112,
+     "exit": "TP $0.589478 \u00b7 stop $0.539428",
+     "time": "10:33:41 PM",
+     "day": "Dec 27",
+     "hold": "open",
+     "fees": 20.82,
+     "net": -44.01,
+     "state": "Open \u00b7 4158.95 SUI",
+     "open": true,
+     "kind": "spot"
+    },
+    {
+     "desk": "BTC Perp Specialist",
+     "id": "PAPER-BTC-PE-02945",
+     "pair": "BTC/USD",
+     "side": "Long \u00b7 perps",
+     "entry": 48363.353415,
+     "exit": "TP $49,040 \u00b7 stop $47,928",
+     "time": "10:33:41 PM",
+     "day": "Dec 27",
+     "hold": "open",
+     "fees": 9.48,
+     "net": -35.8,
+     "state": "Open \u00b7 0.1961 BTC",
+     "open": true,
+     "kind": "futures"
+    },
+    {
+     "desk": "SOL Perp Specialist",
+     "id": "PAPER-SOL-PE-02627",
+     "pair": "SOL/USD",
+     "side": "Long \u00b7 perps",
+     "entry": 59.088862,
+     "exit": "TP $59.92 \u00b7 stop $58.56",
+     "time": "10:33:41 PM",
+     "day": "Dec 27",
+     "hold": "open",
+     "fees": 9.28,
+     "net": -34.05,
+     "state": "Open \u00b7 156.97 SOL",
+     "open": true,
+     "kind": "futures"
+    },
+    {
+     "desk": "Spot desk",
+     "id": "SPOT",
+     "pair": "AVAX/USD",
+     "side": "Long \u00b7 spot desk",
+     "entry": 5.615,
+     "exit": "TP $5.95 \u00b7 stop $5.44",
+     "time": "10:30:00 PM",
+     "day": "Dec 27",
+     "hold": "open",
+     "fees": null,
+     "net": -0.05,
+     "state": "Open \u00b7 11.2738 AVAX",
+     "open": true,
+     "kind": "spot"
+    },
+    {
+     "desk": "Spot desk",
+     "id": "SPOT",
+     "pair": "LINK/USD",
+     "side": "Long \u00b7 spot desk",
+     "entry": 7.58053,
+     "exit": "TP $8.03 \u00b7 stop $7.35",
+     "time": "10:29:43 PM",
+     "day": "Dec 27",
+     "hold": "open",
+     "fees": null,
+     "net": -7.37,
+     "state": "Open \u00b7 835.21 LINK",
+     "open": true,
+     "kind": "spot"
+    },
+    {
+     "desk": "UTC Drop Window Scout",
+     "id": "PAPER-UTC-DR-02322",
+     "pair": "POPCAT/USD",
+     "side": "Long \u00b7 spot",
+     "entry": 0.02230446,
+     "exit": "TP $0.0236427 \u00b7 stop $0.0216353",
+     "time": "10:26:45 PM",
+     "day": "Dec 27",
+     "hold": "open",
+     "fees": 1.06,
+     "net": -2.2,
+     "state": "Open \u00b7 5296.53 POPCAT",
+     "open": true,
+     "kind": "spot"
+    },
+    {
+     "desk": "Solana Ecosystem Scanner",
+     "id": "PAPER-SOLANA-02565",
+     "pair": "WIF/USD",
+     "side": "Long \u00b7 spot",
+     "entry": 0.110062008,
+     "exit": "TP $0.116666 \u00b7 stop $0.10676",
+     "time": "10:26:45 PM",
+     "day": "Dec 27",
+     "hold": "open",
+     "fees": 1.06,
+     "net": -2.22,
+     "state": "Open \u00b7 1068.27 WIF",
+     "open": true,
+     "kind": "spot"
+    },
+    {
+     "desk": "BTC Spot Specialist",
+     "id": "PAPER-BTC-SP-02049",
+     "pair": "BTC/USD",
+     "side": "Long \u00b7 spot",
+     "entry": 48413.48076,
+     "exit": "TP $51,318 \u00b7 stop $46,961",
+     "time": "10:26:45 PM",
+     "day": "Dec 27",
+     "hold": "open",
+     "fees": 74.71,
+     "net": -139.44,
+     "state": "Open \u00b7 0.1715 BTC",
+     "open": true,
+     "kind": "spot"
+    },
+    {
+     "desk": "SOL Spot Specialist",
+     "id": "PAPER-SOL-SP-00994",
+     "pair": "SOL/USD",
+     "side": "Long \u00b7 spot",
+     "entry": 59.131824,
+     "exit": "TP $62.68 \u00b7 stop $57.36",
+     "time": "10:26:45 PM",
+     "day": "Dec 27",
+     "hold": "open",
+     "fees": 32.17,
+     "net": -58.56,
+     "state": "Open \u00b7 60.4403 SOL",
+     "open": true,
+     "kind": "spot"
+    },
+    {
+     "desk": "Spot desk",
+     "id": "SPOT-ETH",
+     "pair": "ETH/USD",
+     "side": "Long \u00b7 spot desk",
+     "entry": 1576.68,
+     "exit": "TP $1,671.28 \u00b7 stop $1,529.38",
+     "time": "5:26:08 AM",
+     "day": "Dec 26",
+     "hold": "open",
+     "fees": null,
+     "net": -29.28,
+     "state": "Open \u00b7 1.2685 ETH",
+     "open": true,
+     "kind": "spot"
+    },
+    {
+     "desk": "Futures",
+     "id": "T045",
+     "pair": "PF_ETHUSD",
+     "side": "Long 1x",
+     "entry": 1600.9,
+     "exit": 1597.1,
+     "time": "9:49:29 AM",
+     "day": "Dec 27",
+     "hold": "2.9 h",
+     "fees": 5.89,
+     "net": -12.88,
+     "state": "Closed",
+     "open": false,
+     "kind": "futures"
+    },
+    {
+     "desk": "Futures",
+     "id": "T044",
+     "pair": "PF_ETHUSD",
+     "side": "Long 1x",
+     "entry": 1592.9,
+     "exit": 1567.1638,
+     "time": "3:15:39 AM",
+     "day": "Dec 27",
+     "hold": "2.3 h",
+     "fees": 5.85,
+     "net": -53.49,
+     "state": "Closed",
+     "open": false,
+     "kind": "futures"
+    },
+    {
+     "desk": "Futures",
+     "id": "T043",
+     "pair": "PF_ETHUSD",
+     "side": "Long 1x",
+     "entry": 1595.8,
+     "exit": 1591.6,
+     "time": "1:42:09 AM",
+     "day": "Dec 27",
+     "hold": "1.5 h",
+     "fees": 5.89,
+     "net": -13.65,
+     "state": "Closed",
+     "open": false,
+     "kind": "futures"
+    },
+    {
+     "desk": "Futures",
+     "id": "T042",
+     "pair": "PF_ETHUSD",
+     "side": "Long 1x",
+     "entry": 1590.3,
+     "exit": 1594.3532,
+     "time": "11:38:39 PM",
+     "day": "Dec 26",
+     "hold": "1.9 h",
+     "fees": 5.91,
+     "net": 1.61,
+     "state": "Closed",
+     "open": false,
+     "kind": "futures"
+    },
+    {
+     "desk": "Spot desk",
+     "id": "MK2-018",
+     "pair": "SOL/USD",
+     "side": "Long \u00b7 maker",
+     "entry": 61.62,
+     "exit": 59.81,
+     "time": "6:26:43 AM",
+     "day": "Dec 25",
+     "hold": "13.6 h",
+     "fees": 37.77,
+     "net": -118.55,
+     "state": "Closed",
+     "open": false,
+     "kind": "spot"
+    },
+    {
+     "desk": "Futures",
+     "id": "T041",
+     "pair": "PF_XBTUSD",
+     "side": "Long 1x",
+     "entry": 49880.0,
+     "exit": 49320.6307,
+     "time": "4:59:18 PM",
+     "day": "Dec 25",
+     "hold": "2.3 h",
+     "fees": 5.97,
+     "net": -39.65,
+     "state": "Closed",
+     "open": false,
+     "kind": "futures"
+    },
+    {
+     "desk": "Futures",
+     "id": "T040",
+     "pair": "PF_SUIUSD",
+     "side": "Long 1x",
+     "entry": 0.5884,
+     "exit": 0.5904,
+     "time": "2:26:22 PM",
+     "day": "Dec 25",
+     "hold": "3.0 h",
+     "fees": 1.9,
+     "net": 1.32,
+     "state": "Closed",
+     "open": false,
+     "kind": "futures"
+    },
+    {
+     "desk": "Futures",
+     "id": "T039",
+     "pair": "PF_XBTUSD",
+     "side": "Long 1x",
+     "entry": 49747.0,
+     "exit": 49879.0,
+     "time": "1:48:19 PM",
+     "day": "Dec 25",
+     "hold": "2.9 h",
+     "fees": 6.02,
+     "net": 1.96,
+     "state": "Closed",
+     "open": false,
+     "kind": "futures"
+    },
+    {
+     "desk": "Futures",
+     "id": "T038",
+     "pair": "PF_SOLUSD",
+     "side": "Long 1x",
+     "entry": 61.23,
+     "exit": 61.06,
+     "time": "1:32:48 PM",
+     "day": "Dec 25",
+     "hold": "2.9 h",
+     "fees": 5.99,
+     "net": -14.32,
+     "state": "Closed",
+     "open": false,
+     "kind": "futures"
+    },
+    {
+     "desk": "Futures",
+     "id": "T037",
+     "pair": "PF_XBTUSD",
+     "side": "Long 1x",
+     "entry": 49494.0,
+     "exit": 49704.0,
+     "time": "10:25:34 AM",
+     "day": "Dec 25",
+     "hold": "3.1 h",
+     "fees": 6.01,
+     "net": 6.71,
+     "state": "Closed",
+     "open": false,
+     "kind": "futures"
+    },
+    {
+     "desk": "Futures",
+     "id": "T036",
+     "pair": "PF_SOLUSD",
+     "side": "Long 1x",
+     "entry": 60.85,
+     "exit": 60.85,
+     "time": "10:03:12 AM",
+     "day": "Dec 25",
+     "hold": "3.2 h",
+     "fees": 6.0,
+     "net": -6.0,
+     "state": "Closed",
+     "open": false,
+     "kind": "futures"
+    },
+    {
+     "desk": "Futures",
+     "id": "T035",
+     "pair": "PF_SUIUSD",
+     "side": "Long 1x",
+     "entry": 0.5825,
+     "exit": 0.5821,
+     "time": "8:00:40 AM",
+     "day": "Dec 25",
+     "hold": "3.0 h",
+     "fees": 1.9,
+     "net": -2.55,
+     "state": "Closed",
+     "open": false,
+     "kind": "futures"
+    }
+   ],
+   "span": "Dec 25\u2013Dec 27, 2026",
+   "open_count": 14
+  },
+  "snapshot": {
+   "as_of": "10:27 PM PT",
+   "rows": [
+    [
+     "Last price",
+     "$48,391",
+     "$59.09"
+    ],
+    [
+     "Bid / ask",
+     "$48,391 / $48,391",
+     "$59.09 / $59.10"
+    ],
+    [
+     "24h change",
+     "-1.70%",
+     "-1.39%"
+    ],
+    [
+     "1h change",
+     "+0.24%",
+     "-0.10%"
+    ],
+    [
+     "24h low / high",
+     "$48,175 / $50,356",
+     "$58.84 / $61.29"
+    ],
+    [
+     "24h VWAP",
+     "$49,432",
+     "$60.05"
+    ],
+    [
+     "Futures funding (ann.)",
+     "+12.76%",
+     "+17.90%"
+    ],
+    [
+     "Predicted next funding",
+     "+15.73%",
+     "+18.53%"
+    ],
+    [
+     "Open interest",
+     "$108.8M",
+     "$20.8M"
+    ],
+    [
+     "Basis",
+     "+0.30 bps",
+     "+4.31 bps"
+    ],
+    [
+     "Regime / bias",
+     "trending_down / bearish",
+     "trending_down / bearish"
+    ]
+   ],
+   "futures_keys": [
+    "available",
+    "basis_bps",
+    "basis_pct",
+    "change_24h_pct",
+    "contract_unit",
+    "funding_annualized_change_since_prev_pct_pts",
+    "funding_annualized_pct",
+    "funding_prediction_annualized_pct",
+    "funding_rate_absolute",
+    "funding_rate_hourly_pct",
+    "funding_rate_prediction_absolute",
+    "funding_rate_prediction_relative_hourly",
+    "funding_rate_relative_hourly",
+    "index_price",
+    "last_price",
+    "mark_price",
+    "mark_vs_index_bps",
+    "open_interest_change_since_prev_pct",
+    "open_interest_contracts",
+    "open_interest_usd",
+    "prev_snapshot_utc",
+    "spot_reference_price",
+    "suspended",
+    "volume_24h_base",
+    "volume_24h_usd"
+   ]
+  },
+  "lab": {
+   "updated": "10:35 PM PT",
+   "tick": 980,
+   "total": 71,
+   "ready": 1,
+   "profitable": 13,
+   "losing": 29,
+   "no_closed": 29,
+   "passed": [
+    {
+     "id": "S49",
+     "name": "SOL 15m Futures ATR-Anchored Grid",
+     "pair": "SOL/USD",
+     "net": 4.65,
+     "trades": 21
+    }
+   ],
+   "min_closed_trades": 20,
+   "open_positions": 17,
+   "top_profitable": [
+    {
+     "id": "S46",
+     "name": "BTC 4h Futures SuperTrend(10,3.0) Swing [W2]",
+     "pair": "BTC/USD",
+     "net": 36.69,
+     "trades": 1
+    },
+    {
+     "id": "S27",
+     "name": "SOL 4h Keltner(20,2.2) Channel Fade",
+     "pair": "SOL/USD",
+     "net": 36.06,
+     "trades": 1
+    },
+    {
+     "id": "M20",
+     "name": "HBAR 1h Futures Limit-Maker BB(20,2.2) Reversion [W3 majors, S44-style]",
+     "pair": "HBAR/USD",
+     "net": 17.33,
+     "trades": 9
+    },
+    {
+     "id": "M12",
+     "name": "SUI 1h ATR(14) 1.6x Vol Breakout [W3 majors, S33-style]",
+     "pair": "SUI/USD",
+     "net": 12.9,
+     "trades": 5
+    },
+    {
+     "id": "S45",
+     "name": "BTC 15m Futures ATR-Anchored Grid",
+     "pair": "BTC/USD",
+     "net": 11.26,
+     "trades": 11
+    }
+   ],
+   "rows": [
+    {
+     "id": "S46",
+     "name": "BTC 4h Futures SuperTrend(10,3.0) Swing [W2]",
+     "type": "momentum",
+     "pair": "BTC/USD",
+     "trades": 1,
+     "win": 100.0,
+     "net": 36.69,
+     "dd": 1.57,
+     "pf": 9.99,
+     "hold": "1d 17h",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "S27",
+     "name": "SOL 4h Keltner(20,2.2) Channel Fade",
+     "type": "mean_reversion",
+     "pair": "SOL/USD",
+     "trades": 1,
+     "win": 100.0,
+     "net": 36.06,
+     "dd": 1.52,
+     "pf": 9.99,
+     "hold": "18h 13m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "M20",
+     "name": "HBAR 1h Futures Limit-Maker BB(20,2.2) Reversion [W3 majors, S44-style]",
+     "type": "mean_reversion",
+     "pair": "HBAR/USD",
+     "trades": 9,
+     "win": 66.67,
+     "net": 17.33,
+     "dd": 2.18,
+     "pf": 1.87,
+     "hold": "6h 59m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": true
+    },
+    {
+     "id": "M12",
+     "name": "SUI 1h ATR(14) 1.6x Vol Breakout [W3 majors, S33-style]",
+     "type": "breakout",
+     "pair": "SUI/USD",
+     "trades": 5,
+     "win": 60.0,
+     "net": 12.9,
+     "dd": 2.21,
+     "pf": 1.46,
+     "hold": "11h 15m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "S45",
+     "name": "BTC 15m Futures ATR-Anchored Grid",
+     "type": "grid",
+     "pair": "BTC/USD",
+     "trades": 11,
+     "win": 100.0,
+     "net": 11.26,
+     "dd": 1.69,
+     "pf": 9.99,
+     "hold": "1d 1h",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "M02",
+     "name": "ETH 1h Futures Limit-Maker BB(20,2.2) Reversion [W3 majors, S44-style]",
+     "type": "mean_reversion",
+     "pair": "ETH/USD",
+     "trades": 8,
+     "win": 75.0,
+     "net": 10.2,
+     "dd": 2.29,
+     "pf": 1.49,
+     "hold": "8h 32m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": true
+    },
+    {
+     "id": "M05",
+     "name": "LINK 1h Futures Limit-Maker BB(20,2.2) Reversion [W3 majors, S44-style]",
+     "type": "mean_reversion",
+     "pair": "LINK/USD",
+     "trades": 6,
+     "win": 83.33,
+     "net": 7.14,
+     "dd": 1.46,
+     "pf": 2.46,
+     "hold": "6h 2m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": true
+    },
+    {
+     "id": "S12",
+     "name": "BTC 4h ROC(12)+SMA(30) Swing",
+     "type": "momentum",
+     "pair": "BTC/USD",
+     "trades": 4,
+     "win": 25.0,
+     "net": 5.12,
+     "dd": 6.68,
+     "pf": 1.09,
+     "hold": "23h 3m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "S49",
+     "name": "SOL 15m Futures ATR-Anchored Grid",
+     "type": "grid",
+     "pair": "SOL/USD",
+     "trades": 21,
+     "win": 100.0,
+     "net": 4.65,
+     "dd": 2.53,
+     "pf": 9.99,
+     "hold": "1d 0h",
+     "status": "PROMOTE_CANDIDATE",
+     "open": false
+    },
+    {
+     "id": "M06",
+     "name": "LINK 1h ATR(14) 1.6x Vol Breakout [W3 majors, S33-style]",
+     "type": "breakout",
+     "pair": "LINK/USD",
+     "trades": 2,
+     "win": 50.0,
+     "net": 4.63,
+     "dd": 1.83,
+     "pf": 0.62,
+     "hold": "14h 48m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": true
+    },
+    {
+     "id": "M03",
+     "name": "ETH 1h ATR(14) 1.6x Vol Breakout [W3 majors, S33-style]",
+     "type": "breakout",
+     "pair": "ETH/USD",
+     "trades": 3,
+     "win": 66.67,
+     "net": 2.14,
+     "dd": 2.14,
+     "pf": 1.12,
+     "hold": "12h 13m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "M14",
+     "name": "XRP 1h Futures Limit-Maker BB(20,2.2) Reversion [W3 majors, S44-style]",
+     "type": "mean_reversion",
+     "pair": "XRP/USD",
+     "trades": 6,
+     "win": 83.33,
+     "net": 1.82,
+     "dd": 2.21,
+     "pf": 1.77,
+     "hold": "13h 22m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": true
+    },
+    {
+     "id": "S10",
+     "name": "BTC 1h MACD(12/26/9) Trend Rider",
+     "type": "momentum",
+     "pair": "BTC/USD",
+     "trades": 4,
+     "win": 50.0,
+     "net": 1.43,
+     "dd": 1.99,
+     "pf": 1.1,
+     "hold": "8h 42m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "S01",
+     "name": "BTC 5m EMA(5/13) Fast Scalp",
+     "type": "scalper",
+     "pair": "BTC/USD",
+     "trades": 0,
+     "win": 0.0,
+     "net": 0.0,
+     "dd": 0.0,
+     "pf": 0.0,
+     "hold": "0m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "S02",
+     "name": "BTC 5m RSI(7) Micro-Bounce",
+     "type": "scalper",
+     "pair": "BTC/USD",
+     "trades": 0,
+     "win": 0.0,
+     "net": 0.0,
+     "dd": 0.0,
+     "pf": 0.0,
+     "hold": "0m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "S03",
+     "name": "BTC 5m VWAP(20) Deviation Fade",
+     "type": "scalper",
+     "pair": "BTC/USD",
+     "trades": 0,
+     "win": 0.0,
+     "net": 0.0,
+     "dd": 0.0,
+     "pf": 0.0,
+     "hold": "0m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "S04",
+     "name": "BTC 15m Stoch(9,3) Cross Scalp",
+     "type": "scalper",
+     "pair": "BTC/USD",
+     "trades": 0,
+     "win": 0.0,
+     "net": 0.0,
+     "dd": 0.0,
+     "pf": 0.0,
+     "hold": "0m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "S05",
+     "name": "BTC 15m BB(14,1.8) Squeeze Scalp",
+     "type": "scalper",
+     "pair": "BTC/USD",
+     "trades": 0,
+     "win": 0.0,
+     "net": 0.0,
+     "dd": 0.0,
+     "pf": 0.0,
+     "hold": "0m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "S06",
+     "name": "SOL 5m EMA(5/13) Fast Scalp",
+     "type": "scalper",
+     "pair": "SOL/USD",
+     "trades": 0,
+     "win": 0.0,
+     "net": 0.0,
+     "dd": 0.0,
+     "pf": 0.0,
+     "hold": "0m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "S07",
+     "name": "SOL 5m RSI(7) Micro-Bounce",
+     "type": "scalper",
+     "pair": "SOL/USD",
+     "trades": 0,
+     "win": 0.0,
+     "net": 0.0,
+     "dd": 0.0,
+     "pf": 0.0,
+     "hold": "0m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "S08",
+     "name": "SOL 5m VWAP(20) Deviation Fade",
+     "type": "scalper",
+     "pair": "SOL/USD",
+     "trades": 0,
+     "win": 0.0,
+     "net": 0.0,
+     "dd": 0.0,
+     "pf": 0.0,
+     "hold": "0m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "S09",
+     "name": "SOL 15m Stoch(9,3) Cross Scalp",
+     "type": "scalper",
+     "pair": "SOL/USD",
+     "trades": 0,
+     "win": 0.0,
+     "net": 0.0,
+     "dd": 0.0,
+     "pf": 0.0,
+     "hold": "0m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "S18",
+     "name": "SOL 4h Futures Trend-Pullback Swing [W2]",
+     "type": "momentum",
+     "pair": "SOL/USD",
+     "trades": 0,
+     "win": 0.0,
+     "net": 0.0,
+     "dd": 0.0,
+     "pf": 0.0,
+     "hold": "0m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "S19",
+     "name": "BTC 1h BB(20,2.0) Mean Reversion",
+     "type": "mean_reversion",
+     "pair": "BTC/USD",
+     "trades": 0,
+     "win": 0.0,
+     "net": 0.0,
+     "dd": 0.0,
+     "pf": 0.0,
+     "hold": "0m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "S20",
+     "name": "BTC 1h RSI(14) 30/70 Reversion",
+     "type": "mean_reversion",
+     "pair": "BTC/USD",
+     "trades": 0,
+     "win": 0.0,
+     "net": 0.0,
+     "dd": 0.0,
+     "pf": 0.0,
+     "hold": "0m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "S21",
+     "name": "BTC 1h Z-Score(24) +/-2.0 Fade",
+     "type": "mean_reversion",
+     "pair": "BTC/USD",
+     "trades": 0,
+     "win": 0.0,
+     "net": 0.0,
+     "dd": 0.0,
+     "pf": 0.0,
+     "hold": "0m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "S22",
+     "name": "BTC 4h Keltner(20,2.0) Channel Fade",
+     "type": "mean_reversion",
+     "pair": "BTC/USD",
+     "trades": 0,
+     "win": 0.0,
+     "net": 0.0,
+     "dd": 0.0,
+     "pf": 0.0,
+     "hold": "0m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "S24",
+     "name": "SOL 1h BB(20,2.1) Mean Reversion",
+     "type": "mean_reversion",
+     "pair": "SOL/USD",
+     "trades": 0,
+     "win": 0.0,
+     "net": 0.0,
+     "dd": 0.0,
+     "pf": 0.0,
+     "hold": "0m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "S25",
+     "name": "SOL 1h RSI(14) 28/72 Reversion [W2 50% size]",
+     "type": "mean_reversion",
+     "pair": "SOL/USD",
+     "trades": 0,
+     "win": 0.0,
+     "net": 0.0,
+     "dd": 0.0,
+     "pf": 0.0,
+     "hold": "0m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "S26",
+     "name": "SOL 1h Z-Score(24) +/-2.0 Fade",
+     "type": "mean_reversion",
+     "pair": "SOL/USD",
+     "trades": 0,
+     "win": 0.0,
+     "net": 0.0,
+     "dd": 0.0,
+     "pf": 0.0,
+     "hold": "0m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "S28",
+     "name": "BTC 1h Donchian(20/10) Turtle",
+     "type": "breakout",
+     "pair": "BTC/USD",
+     "trades": 0,
+     "win": 0.0,
+     "net": 0.0,
+     "dd": 0.0,
+     "pf": 0.0,
+     "hold": "0m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "S34",
+     "name": "SOL 4h Donchian(16/8) Swing",
+     "type": "breakout",
+     "pair": "SOL/USD",
+     "trades": 0,
+     "win": 0.0,
+     "net": 0.0,
+     "dd": 0.0,
+     "pf": 0.0,
+     "hold": "0m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "S36",
+     "name": "BTC Delta-Neutral Positive Carry",
+     "type": "funding_carry",
+     "pair": "BTC/USD",
+     "trades": 0,
+     "win": 0.0,
+     "net": 0.0,
+     "dd": 0.0,
+     "pf": 0.0,
+     "hold": "0m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "S37",
+     "name": "BTC Adaptive 2-Way Perp Carry",
+     "type": "funding_carry",
+     "pair": "BTC/USD",
+     "trades": 0,
+     "win": 0.0,
+     "net": 0.0,
+     "dd": 0.0,
+     "pf": 0.0,
+     "hold": "0m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "S38",
+     "name": "BTC Funding-Extreme Contrarian Perp",
+     "type": "funding_carry",
+     "pair": "BTC/USD",
+     "trades": 0,
+     "win": 0.0,
+     "net": 0.0,
+     "dd": 0.0,
+     "pf": 0.0,
+     "hold": "0m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "S39",
+     "name": "SOL Delta-Neutral Positive Carry",
+     "type": "funding_carry",
+     "pair": "SOL/USD",
+     "trades": 0,
+     "win": 0.0,
+     "net": 0.0,
+     "dd": 0.0,
+     "pf": 0.0,
+     "hold": "0m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "S40",
+     "name": "SOL High-Yield Funding Spike Carry",
+     "type": "funding_carry",
+     "pair": "SOL/USD",
+     "trades": 0,
+     "win": 0.0,
+     "net": 0.0,
+     "dd": 0.0,
+     "pf": 0.0,
+     "hold": "0m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "S41",
+     "name": "SOL Adaptive 2-Way Perp Carry",
+     "type": "funding_carry",
+     "pair": "SOL/USD",
+     "trades": 0,
+     "win": 0.0,
+     "net": 0.0,
+     "dd": 0.0,
+     "pf": 0.0,
+     "hold": "0m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "S42",
+     "name": "SOL Funding-Extreme Contrarian Perp",
+     "type": "funding_carry",
+     "pair": "SOL/USD",
+     "trades": 0,
+     "win": 0.0,
+     "net": 0.0,
+     "dd": 0.0,
+     "pf": 0.0,
+     "hold": "0m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "S43",
+     "name": "BTC 4h Futures Donchian(20/10) Swing [W2]",
+     "type": "breakout",
+     "pair": "BTC/USD",
+     "trades": 0,
+     "win": 0.0,
+     "net": 0.0,
+     "dd": 0.0,
+     "pf": 0.0,
+     "hold": "0m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "S47",
+     "name": "SOL 4h Futures Donchian(20/10) Swing [W2]",
+     "type": "breakout",
+     "pair": "SOL/USD",
+     "trades": 0,
+     "win": 0.0,
+     "net": 0.0,
+     "dd": 0.0,
+     "pf": 0.0,
+     "hold": "0m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "S48",
+     "name": "SOL 1h Futures Limit-Maker BB(20,2.2) Reversion [W2]",
+     "type": "mean_reversion",
+     "pair": "SOL/USD",
+     "trades": 0,
+     "win": 0.0,
+     "net": 0.0,
+     "dd": 0.0,
+     "pf": 0.0,
+     "hold": "0m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "M17",
+     "name": "ADA 1h Futures Limit-Maker BB(20,2.2) Reversion [W3 majors, S44-style]",
+     "type": "mean_reversion",
+     "pair": "ADA/USD",
+     "trades": 8,
+     "win": 62.5,
+     "net": -1.13,
+     "dd": 1.99,
+     "pf": 0.97,
+     "hold": "5h 28m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "S31",
+     "name": "BTC 15m 16-Bar Vol-Confirmed BO",
+     "type": "breakout",
+     "pair": "BTC/USD",
+     "trades": 24,
+     "win": 50.0,
+     "net": -5.16,
+     "dd": 5.13,
+     "pf": 0.95,
+     "hold": "2h 50m",
+     "status": "WATCH",
+     "open": false
+    },
+    {
+     "id": "S33",
+     "name": "SOL 1h ATR(14) 1.6x Vol Breakout",
+     "type": "breakout",
+     "pair": "SOL/USD",
+     "trades": 3,
+     "win": 33.33,
+     "net": -7.84,
+     "dd": 5.75,
+     "pf": 0.86,
+     "hold": "9h 4m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "M11",
+     "name": "SUI 1h Futures Limit-Maker BB(20,2.2) Reversion [W3 majors, S44-style]",
+     "type": "mean_reversion",
+     "pair": "SUI/USD",
+     "trades": 6,
+     "win": 50.0,
+     "net": -11.56,
+     "dd": 3.64,
+     "pf": 0.84,
+     "hold": "5h 24m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": true
+    },
+    {
+     "id": "S23",
+     "name": "BTC 4h Futures Trend-Pullback Swing [W2]",
+     "type": "momentum",
+     "pair": "BTC/USD",
+     "trades": 1,
+     "win": 0.0,
+     "net": -13.37,
+     "dd": 3.5,
+     "pf": 0.0,
+     "hold": "2d 3h",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "M08",
+     "name": "AVAX 1h Futures Limit-Maker BB(20,2.2) Reversion [W3 majors, S44-style]",
+     "type": "mean_reversion",
+     "pair": "AVAX/USD",
+     "trades": 8,
+     "win": 50.0,
+     "net": -16.11,
+     "dd": 3.72,
+     "pf": 0.78,
+     "hold": "8h 23m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": true
+    },
+    {
+     "id": "S44",
+     "name": "BTC 1h Futures Limit-Maker BB(20,2.2) Reversion [W2]",
+     "type": "mean_reversion",
+     "pair": "BTC/USD",
+     "trades": 8,
+     "win": 50.0,
+     "net": -16.55,
+     "dd": 2.86,
+     "pf": 0.63,
+     "hold": "9h 21m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": true
+    },
+    {
+     "id": "S29",
+     "name": "BTC 1h ATR(14) 1.5x Vol Breakout",
+     "type": "breakout",
+     "pair": "BTC/USD",
+     "trades": 1,
+     "win": 0.0,
+     "net": -20.29,
+     "dd": 2.34,
+     "pf": 0.0,
+     "hold": "4h 54m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "S14",
+     "name": "SOL 1h MACD(12/26/9) Trend Rider",
+     "type": "momentum",
+     "pair": "SOL/USD",
+     "trades": 4,
+     "win": 50.0,
+     "net": -23.3,
+     "dd": 4.59,
+     "pf": 0.04,
+     "hold": "5h 7m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": true
+    },
+    {
+     "id": "M21",
+     "name": "HBAR 1h ATR(14) 1.6x Vol Breakout [W3 majors, S33-style]",
+     "type": "breakout",
+     "pair": "HBAR/USD",
+     "trades": 3,
+     "win": 33.33,
+     "net": -27.13,
+     "dd": 3.06,
+     "pf": 0.03,
+     "hold": "9h 49m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "S30",
+     "name": "BTC 4h Donchian(16/8) Swing",
+     "type": "breakout",
+     "pair": "BTC/USD",
+     "trades": 1,
+     "win": 0.0,
+     "net": -27.32,
+     "dd": 3.05,
+     "pf": 0.0,
+     "hold": "10h 13m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "M09",
+     "name": "AVAX 1h ATR(14) 1.6x Vol Breakout [W3 majors, S33-style]",
+     "type": "breakout",
+     "pair": "AVAX/USD",
+     "trades": 4,
+     "win": 25.0,
+     "net": -28.49,
+     "dd": 3.11,
+     "pf": 0.07,
+     "hold": "8h 0m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "S50",
+     "name": "SOL 4h Futures SuperTrend(10,3.0) Swing [W2]",
+     "type": "momentum",
+     "pair": "SOL/USD",
+     "trades": 2,
+     "win": 0.0,
+     "net": -31.87,
+     "dd": 3.85,
+     "pf": 0.0,
+     "hold": "8h 24m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": true
+    },
+    {
+     "id": "S35",
+     "name": "SOL 15m 16-Bar Vol-Confirmed BO",
+     "type": "breakout",
+     "pair": "SOL/USD",
+     "trades": 20,
+     "win": 45.0,
+     "net": -32.72,
+     "dd": 6.4,
+     "pf": 0.71,
+     "hold": "3h 28m",
+     "status": "REJECT",
+     "open": false
+    },
+    {
+     "id": "S16",
+     "name": "SOL 4h ROC(10)+SMA(25) Swing",
+     "type": "momentum",
+     "pair": "SOL/USD",
+     "trades": 2,
+     "win": 50.0,
+     "net": -32.73,
+     "dd": 4.49,
+     "pf": 0.07,
+     "hold": "11h 4m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "M07",
+     "name": "AVAX 4h Futures SuperTrend(10,3.0) Swing [W3 majors, S50-style]",
+     "type": "momentum",
+     "pair": "AVAX/USD",
+     "trades": 2,
+     "win": 0.0,
+     "net": -33.28,
+     "dd": 4.95,
+     "pf": 0.0,
+     "hold": "2d 7h",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "S11",
+     "name": "BTC 1h Dual-EMA(20/50)+ADX(14)",
+     "type": "momentum",
+     "pair": "BTC/USD",
+     "trades": 5,
+     "win": 20.0,
+     "net": -33.32,
+     "dd": 5.19,
+     "pf": 0.57,
+     "hold": "19h 34m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "M18",
+     "name": "ADA 1h ATR(14) 1.6x Vol Breakout [W3 majors, S33-style]",
+     "type": "breakout",
+     "pair": "ADA/USD",
+     "trades": 3,
+     "win": 0.0,
+     "net": -38.01,
+     "dd": 3.8,
+     "pf": 0.0,
+     "hold": "6h 56m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "M01",
+     "name": "ETH 4h Futures SuperTrend(10,3.0) Swing [W3 majors, S50-style]",
+     "type": "momentum",
+     "pair": "ETH/USD",
+     "trades": 1,
+     "win": 0.0,
+     "net": -39.66,
+     "dd": 4.09,
+     "pf": 0.0,
+     "hold": "16h 34m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": true
+    },
+    {
+     "id": "M04",
+     "name": "LINK 4h Futures SuperTrend(10,3.0) Swing [W3 majors, S50-style]",
+     "type": "momentum",
+     "pair": "LINK/USD",
+     "trades": 1,
+     "win": 0.0,
+     "net": -40.38,
+     "dd": 4.1,
+     "pf": 0.0,
+     "hold": "1d 5h",
+     "status": "INSUFFICIENT_TRADES",
+     "open": true
+    },
+    {
+     "id": "M15",
+     "name": "XRP 1h ATR(14) 1.6x Vol Breakout [W3 majors, S33-style]",
+     "type": "breakout",
+     "pair": "XRP/USD",
+     "trades": 5,
+     "win": 20.0,
+     "net": -42.98,
+     "dd": 4.3,
+     "pf": 0.13,
+     "hold": "7h 31m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "M13",
+     "name": "XRP 4h Futures SuperTrend(10,3.0) Swing [W3 majors, S50-style]",
+     "type": "momentum",
+     "pair": "XRP/USD",
+     "trades": 2,
+     "win": 0.0,
+     "net": -51.4,
+     "dd": 5.24,
+     "pf": 0.0,
+     "hold": "22h 53m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": true
+    },
+    {
+     "id": "M19",
+     "name": "HBAR 4h Futures SuperTrend(10,3.0) Swing [W3 majors, S50-style]",
+     "type": "momentum",
+     "pair": "HBAR/USD",
+     "trades": 2,
+     "win": 0.0,
+     "net": -61.19,
+     "dd": 7.34,
+     "pf": 0.0,
+     "hold": "19h 8m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": true
+    },
+    {
+     "id": "S32",
+     "name": "SOL 1h Donchian(20/10) Turtle",
+     "type": "breakout",
+     "pair": "SOL/USD",
+     "trades": 9,
+     "win": 33.33,
+     "net": -63.48,
+     "dd": 7.9,
+     "pf": 0.47,
+     "hold": "8h 0m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "S15",
+     "name": "SOL 1h Dual-EMA(20/50)+ADX(14)",
+     "type": "momentum",
+     "pair": "SOL/USD",
+     "trades": 5,
+     "win": 20.0,
+     "net": -64.42,
+     "dd": 8.15,
+     "pf": 0.26,
+     "hold": "1d 3h",
+     "status": "INSUFFICIENT_TRADES",
+     "open": true
+    },
+    {
+     "id": "M10",
+     "name": "SUI 4h Futures SuperTrend(10,3.0) Swing [W3 majors, S50-style]",
+     "type": "momentum",
+     "pair": "SUI/USD",
+     "trades": 4,
+     "win": 0.0,
+     "net": -86.5,
+     "dd": 8.74,
+     "pf": 0.0,
+     "hold": "17h 23m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "M16",
+     "name": "ADA 4h Futures SuperTrend(10,3.0) Swing [W3 majors, S50-style]",
+     "type": "momentum",
+     "pair": "ADA/USD",
+     "trades": 4,
+     "win": 0.0,
+     "net": -87.19,
+     "dd": 8.95,
+     "pf": 0.0,
+     "hold": "20h 57m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": true
+    },
+    {
+     "id": "S13",
+     "name": "BTC 15m SuperTrend(10,2.5)",
+     "type": "momentum",
+     "pair": "BTC/USD",
+     "trades": 13,
+     "win": 15.38,
+     "net": -95.31,
+     "dd": 11.1,
+     "pf": 0.24,
+     "hold": "5h 5m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": false
+    },
+    {
+     "id": "S17",
+     "name": "SOL 15m SuperTrend(10,2.8)",
+     "type": "momentum",
+     "pair": "SOL/USD",
+     "trades": 16,
+     "win": 12.5,
+     "net": -99.37,
+     "dd": 14.65,
+     "pf": 0.28,
+     "hold": "5h 5m",
+     "status": "INSUFFICIENT_TRADES",
+     "open": true
+    }
+   ]
+  },
+  "leverage": {
+   "rerun": "10:35 PM PT",
+   "rerun_day": "Dec 26",
+   "range_label": "Dec 20\u2013Dec 27, 2026",
+   "range_start": "Dec 20, 2026 10:30 AM PT",
+   "range_end": "Dec 27, 2026 10:15 PM PT",
+   "capital": 25000,
+   "allocation": {
+    "BTC": 9375.0,
+    "SOL": 9375.0,
+    "ETH": 2083.33,
+    "ADA": 2083.33,
+    "AVAX": 2083.33
+   },
+   "rules": "Aggressive futures: 1.4% take profit, 0.9% stop, 3h max hold, 1.5h stall exit, 15m breakout or ETH rally",
+   "basis": "aggressive_25k",
+   "tiers": [
+    {
+     "tier": "1x",
+     "start": 25000.0,
+     "net": -175.61,
+     "end": 24824.39,
+     "dd": 3.1,
+     "dd_usd": 793.59,
+     "trades": 105,
+     "liquidations": 0,
+     "fees": 981.11
+    },
+    {
+     "tier": "2x",
+     "start": 25000.0,
+     "net": -378.43,
+     "end": 24621.57,
+     "dd": 6.15,
+     "dd_usd": 1609.14,
+     "trades": 105,
+     "liquidations": 0,
+     "fees": 1958.26
+    },
+    {
+     "tier": "3x",
+     "start": 25000.0,
+     "net": -607.22,
+     "end": 24392.78,
+     "dd": 9.14,
+     "dd_usd": 2444.76,
+     "trades": 105,
+     "liquidations": 0,
+     "fees": 2930.03
+    },
+    {
+     "tier": "5x",
+     "start": 25000.0,
+     "net": -1137.53,
+     "end": 23862.47,
+     "dd": 14.96,
+     "dd_usd": 4168.53,
+     "trades": 105,
+     "liquidations": 0,
+     "fees": 4852.05
+    }
+   ],
+   "sleeves": []
+  },
+  "radar": [
+   {
+    "tag": "AVAX",
+    "title": "14 open paper positions \u00b7 long AVAX held by Trend & Momentum Pod",
+    "cat": "Open Position",
+    "by": "Trend & Momentum Pod",
+    "rows": [
+     [
+      "Position",
+      "Long 241.08 AVAX at $5.61"
+     ],
+     [
+      "Current price",
+      "$5.61"
+     ],
+     [
+      "Profit so far",
+      "-$3.63"
+     ],
+     [
+      "Take profit",
+      "$5.69"
+     ],
+     [
+      "Stop loss",
+      "$5.56"
+     ],
+     [
+      "Also open",
+      "Mean Reversion Pod long ADA at $0.123439"
+     ],
+     [
+      "Also open",
+      "UTC Drop Window Scout long POPCAT at $0.0223045"
+     ],
+     [
+      "Also open",
+      "Solana Ecosystem Scanner long WIF at $0.110062"
+     ]
+    ]
+   },
+   {
+    "tag": "RISK",
+    "title": "Risk check: all clear",
+    "cat": "Desk Status",
+    "by": "Risk & Liquidation Manager",
+    "rows": [
+     [
+      "Status",
+      "OK"
+     ],
+     [
+      "Peak drawdown",
+      "1.73%"
+     ]
+    ]
+   },
+   {
+    "tag": "BTC",
+    "title": "BTC: no setup, quality 5.0, -1.70% in 24 hours",
+    "cat": "Risk Flag",
+    "by": "Market Intel & Signals",
+    "at": "10:27 PM PT",
+    "rows": [
+     [
+      "Price",
+      "$48,391"
+     ],
+     [
+      "Setup",
+      "no setup"
+     ],
+     [
+      "Quality",
+      "5.0"
+     ],
+     [
+      "Bias / regime",
+      "bearish / trending_down"
+     ],
+     [
+      "24h change",
+      "-1.70%"
+     ]
+    ]
+   },
+   {
+    "tag": "SOL",
+    "title": "SOL: no setup, quality 5.0, -1.39% in 24 hours",
+    "cat": "Risk Flag",
+    "by": "Market Intel & Signals",
+    "at": "10:27 PM PT",
+    "rows": [
+     [
+      "Price",
+      "$59.09"
+     ],
+     [
+      "Setup",
+      "no setup"
+     ],
+     [
+      "Quality",
+      "5.0"
+     ],
+     [
+      "Bias / regime",
+      "bearish / trending_down"
+     ],
+     [
+      "24h change",
+      "-1.39%"
+     ]
+    ]
+   },
+   {
+    "tag": "ETH",
+    "title": "ETH: no setup, quality 5.0, -1.35% in 24 hours",
+    "cat": "Risk Flag",
+    "by": "Market Intel & Signals",
+    "at": "10:27 PM PT",
+    "rows": [
+     [
+      "Price",
+      "$1,555.13"
+     ],
+     [
+      "Setup",
+      "no setup"
+     ],
+     [
+      "Quality",
+      "5.0"
+     ],
+     [
+      "Bias / regime",
+      "bearish / trending_down"
+     ],
+     [
+      "24h change",
+      "-1.35%"
+     ]
+    ]
+   },
+   {
+    "tag": "LINK",
+    "title": "LINK: no setup, quality 5.0, -2.50% in 24 hours",
+    "cat": "Risk Flag",
+    "by": "Market Intel & Signals",
+    "at": "10:27 PM PT",
+    "rows": [
+     [
+      "Price",
+      "$7.59"
+     ],
+     [
+      "Setup",
+      "no setup"
+     ],
+     [
+      "Quality",
+      "5.0"
+     ],
+     [
+      "Bias / regime",
+      "bearish / trending_down"
+     ],
+     [
+      "24h change",
+      "-2.50%"
+     ]
+    ]
+   },
+   {
+    "tag": "AVAX",
+    "title": "AVAX: no setup, quality 5.0, -1.96% in 24 hours",
+    "cat": "Risk Flag",
+    "by": "Market Intel & Signals",
+    "at": "10:27 PM PT",
+    "rows": [
+     [
+      "Price",
+      "$5.62"
+     ],
+     [
+      "Setup",
+      "no setup"
+     ],
+     [
+      "Quality",
+      "5.0"
+     ],
+     [
+      "Bias / regime",
+      "bearish / trending_down"
+     ],
+     [
+      "24h change",
+      "-1.96%"
+     ]
+    ]
+   },
+   {
+    "tag": "SUI",
+    "title": "SUI: no setup, quality 5.0, -2.01% in 24 hours",
+    "cat": "Risk Flag",
+    "by": "Market Intel & Signals",
+    "at": "10:27 PM PT",
+    "rows": [
+     [
+      "Price",
+      "$0.5567"
+     ],
+     [
+      "Setup",
+      "no setup"
+     ],
+     [
+      "Quality",
+      "5.0"
+     ],
+     [
+      "Bias / regime",
+      "bearish / trending_down"
+     ],
+     [
+      "24h change",
+      "-2.01%"
+     ]
+    ]
+   },
+   {
+    "tag": "XRP",
+    "title": "XRP: no setup, quality 5.0, -2.61% in 24 hours",
+    "cat": "Risk Flag",
+    "by": "Market Intel & Signals",
+    "at": "10:27 PM PT",
+    "rows": [
+     [
+      "Price",
+      "$0.77975"
+     ],
+     [
+      "Setup",
+      "no setup"
+     ],
+     [
+      "Quality",
+      "5.0"
+     ],
+     [
+      "Bias / regime",
+      "bearish / trending_down"
+     ],
+     [
+      "24h change",
+      "-2.61%"
+     ]
+    ]
+   },
+   {
+    "tag": "ADA",
+    "title": "ADA: no setup, quality 5.0, -2.09% in 24 hours",
+    "cat": "Risk Flag",
+    "by": "Market Intel & Signals",
+    "at": "10:27 PM PT",
+    "rows": [
+     [
+      "Price",
+      "$0.123768"
+     ],
+     [
+      "Setup",
+      "no setup"
+     ],
+     [
+      "Quality",
+      "5.0"
+     ],
+     [
+      "Bias / regime",
+      "bearish / trending_down"
+     ],
+     [
+      "24h change",
+      "-2.09%"
+     ]
+    ]
+   }
+  ],
+  "journal_summary": {
+   "generated_at_pt": "2026-12-27 10:35:16 PM PT",
+   "paper_only": true,
+   "closed_trades": 532,
+   "partial_closes": 120,
+   "journal_rows": 652,
+   "wins": 219,
+   "losses": 433,
+   "net_pnl_closed_usd": -1383.92,
+   "open_count": 11,
+   "missing_stop_count": 0,
+   "stops_moved_further_away": 0,
+   "kill_controls": {
+    "halted": false
+   },
+   "open_positions": [
+    {
+     "pair": "AVAX-USD",
+     "side": "LONG",
+     "stop_price": 5.5623262238,
+     "stop_pct": 0.9
+    },
+    {
+     "pair": "ADA-USD",
+     "side": "LONG",
+     "stop_price": 0.12262491097800002,
+     "stop_pct": 0.9
+    },
+    {
+     "pair": "POPCAT-USD",
+     "side": "LONG",
+     "stop_price": 0.0216353262,
+     "stop_pct": 3.0
+    },
+    {
+     "pair": "WIF-USD",
+     "side": "LONG",
+     "stop_price": 0.10676014776,
+     "stop_pct": 3.0
+    },
+    {
+     "pair": "BTC-USD",
+     "side": "LONG",
+     "stop_price": 46961.0763372,
+     "stop_pct": 3.0
+    },
+    {
+     "pair": "SUI-USD",
+     "side": "LONG",
+     "stop_price": 0.539427864,
+     "stop_pct": 3.0
+    },
+    {
+     "pair": "SOL-USD",
+     "side": "LONG",
+     "stop_price": 57.357869279999996,
+     "stop_pct": 3.0
+    },
+    {
+     "pair": "BTC-USD",
+     "side": "LONG",
+     "stop_price": 47928.083234265,
+     "stop_pct": 0.9
+    },
+    {
+     "pair": "LINK-USD",
+     "side": "LONG",
+     "stop_price": 7.502995280500001,
+     "stop_pct": 0.9
+    },
+    {
+     "pair": "SOL-USD",
+     "side": "LONG",
+     "stop_price": 58.55706224200001,
+     "stop_pct": 0.9
+    },
+    {
+     "pair": "SUI-USD",
+     "side": "LONG",
+     "stop_price": 0.550979534535,
+     "stop_pct": 0.9
+    }
+   ]
+  },
+  "futures_desk": {
+   "positions": [
+    {
+     "pair": "ETH/USD",
+     "side": "LONG",
+     "qty": 1.981,
+     "entry": 1555.1,
+     "mark": 1553.53543499334,
+     "pnl": -3.09940327819346,
+     "size_usd": 3080.6531,
+     "stop": 1541.1041,
+     "tp": 1576.8714,
+     "trade_id": "T021"
+    }
+   ]
+  },
+  "market_intel_desk": {
+   "positions": [
+    {
+     "pair": "ADA/USD",
+     "side": "LONG",
+     "qty": 13452.8774652441,
+     "entry": 0.12372,
+     "mark": 0.123768,
+     "pnl": -0.0135,
+     "size_usd": 1664.39,
+     "stop": 0.1200084,
+     "tp": 0.1311432,
+     "trade_id": "MI-0035"
+    }
+   ]
+  }
+ }
+}

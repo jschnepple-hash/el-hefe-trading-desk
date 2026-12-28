@@ -194,10 +194,38 @@
     });
     return out;
   }
+  // Corrupted snapshot: an open position with entry 0 whose P&L equals the whole position value.
+  function bspCorruptSnapshot(d) {
+    var bad = false;
+    function check(p) {
+      if (!p || typeof p !== "object") return;
+      var e = p.entry != null ? p.entry : p.entry_price;
+      if (e == null || Number(e) > 0) return;
+      var pnl = Number(p.pnl != null ? p.pnl : (p.unreal != null ? p.unreal : p.unrealized_pnl));
+      var q = Number(p.qty != null ? p.qty : p.size), m = Number(p.mark != null ? p.mark : p.mark_price);
+      if (isFinite(pnl) && q > 0 && m > 0 && Math.abs(Math.abs(pnl) - q * m) <= 0.02 * q * m) bad = true;
+    }
+    (d && d.bots || []).forEach(function (b) { (b.positions || []).forEach(check); (b.open_positions || []).forEach(check); });
+    var bp = (d && d.bullpen) || {};
+    ["spot_desk", "futures_desk", "market_intel_desk", "market_intel"].forEach(function (k) {
+      var x = bp[k]; if (x && typeof x === "object") (x.positions || x.open_positions || x.active_trades || []).forEach(check);
+    });
+    return bad;
+  }
+  // Recorded unrealized P&L on this desk has stayed within a few hundred dollars; a jump past $2,500
+  // came from the corrupted entry-0 snapshots (LINK +$6,331).
+  function bspCorruptValue(v) { v = Number(v); return isFinite(v) && Math.abs(v) >= 2500; }
+  try {
+    var bspHc = JSON.parse(localStorage.getItem("lb-paper-upnl-hist-extra-alldesks") || "[]");
+    if (Array.isArray(bspHc)) {
+      var bspKeep = bspHc.filter(function (p) { return !(p && bspCorruptValue(p[1])); });
+      if (bspKeep.length !== bspHc.length) localStorage.setItem("lb-paper-upnl-hist-extra-alldesks", JSON.stringify(bspKeep));
+    }
+  } catch (e) {}
   function deskPosKey(ps) {
     var pair = String(ps.pair || ps.symbol || "").toUpperCase().replace(/-/g, "/");
     var entry = Number(ps.entry != null ? ps.entry : ps.entry_price);
-    return pair + "|" + (isFinite(entry) ? entry.toFixed(4) : "");
+    return pair + "|" + (isFinite(entry) ? String(Math.round(entry * 1e8) / 1e8) : "");
   }
   function posNotional(ps) {
     var n = Number(ps.size_usd || ps.notional_usd || ps.notional || 0);
@@ -257,6 +285,8 @@
   async function paperLoadRevisions() {
     try {
       var cached = JSON.parse(localStorage.getItem("lb-paper-upnl-hist-extra-alldesks") || "[]");
+      // Drop corrupted history (false large profit from a snapshot with entry 0) so it is never drawn.
+      cached = cached.filter(function (p) { return !bspCorruptValue(p[1]); });
       cached.forEach(function (p) { paperAdd(p[0], p[1]); });
     } catch (e) {}
     var all = paperSorted();
@@ -283,7 +313,7 @@
           var rr = await timedFetch("https://gist.githubusercontent.com/jschnepple-hash/" + GIST_ID + "/raw/" + v + "/live-desk-state.json", 10000);
           if (!rr.ok) return;
           var d = await rr.json();
-          if (d.updated_at_iso) {
+          if (d.updated_at_iso && !bspCorruptSnapshot(d)) {
             var ov = unrealizedPnl(d, null);
             if (ov.positions > 0) paperAdd(new Date(d.updated_at_iso).getTime() / 1000, Math.round(ov.total * 100) / 100);
           }
@@ -309,17 +339,19 @@
     }));
     var ovl = unrealizedPnl(d, opState.px);
     if (!(ovl.positions > 0) && !(d.bots && d.bots.length)) throw new Error("no open positions detail");
+    if (bspCorruptSnapshot(d) && paper.desk && !bspCorruptSnapshot(paper.desk)) return;
     paper.desk = d;
     var eq = Math.round(ovl.total * 100) / 100;
     paper.count = ovl.count;
     var t = d.updated_at_iso ? Math.floor(new Date(d.updated_at_iso).getTime() / 1000) : Math.floor(Date.now() / 1000);
     if (!isFinite(t)) t = Math.floor(Date.now() / 1000);
-    paperAdd(t, eq);
+    if (!bspCorruptSnapshot(d) && !bspCorruptValue(eq)) paperAdd(t, eq);
     paper.liveT = t;
     paper.liveV = Number(eq);
     paper.feedPt = d.updated_at_pt || "";
   }
   function paperBuildSeries() {
+    Object.keys(paper.pts).forEach(function (k) { if (bspCorruptValue(paper.pts[k])) delete paper.pts[k]; });
     var all = paperSorted();
     if (all.length < 2) return;
     paper.startT = all[0].t;
@@ -377,6 +409,9 @@
     rtBusy = true;
     try {
       var d = paper.desk;
+      if (bspCorruptSnapshot(d)) return;
+      var snapKey = String(d.updated_at_iso || "");
+      if (paper.tickSnap !== snapKey) { paper.tickSnap = snapKey; paper.ticks = []; }
       var syms = {};
       deskPositions(d).forEach(function (ps) {
         var sy = String(ps.pair || ps.symbol || "").split(/[\/-]/)[0].toUpperCase();
@@ -416,6 +451,7 @@
       if (!(ov.positions > 0) && !(d.bots && d.bots.length)) return;
       var now = Math.floor(Date.now() / 1000);
       var v2 = Math.round(ov.total * 100) / 100;
+      if (bspCorruptValue(v2)) return;
       paper.ticks.push({ t: now, v: v2, live: true });
       if (paper.ticks.length > 1800) paper.ticks = paper.ticks.slice(-1800);
       paper.rtV = v2;
@@ -638,7 +674,7 @@
     var svg = ui.liveSvg;
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     var now = Math.floor(Date.now() / 1000);
-    var ticks = paper.ticks.filter(function (t) { return t.t >= now - 180; });
+    var ticks = paper.ticks.filter(function (t) { return t.t >= now - 180 && !bspCorruptValue(t.v); });
     if (!ticks.length && paper.rtV != null) ticks = [{ t: now, v: paper.rtV }];
     var W = ui.live.clientWidth ? ui.live.clientWidth - 16 : 300, H = 64;
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);

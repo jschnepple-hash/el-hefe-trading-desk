@@ -19899,7 +19899,9 @@ function bspAllDeskOpenCount() {
   const key = ps => {
     const pair = String(ps.pair || ps.symbol || ps.product_id || ps.contract || "").toUpperCase().replace(/-/g, "/");
     const entry = Number(ps.entry != null ? ps.entry : ps.entry_price);
-    return pair + "|" + (isFinite(entry) ? entry.toFixed(4) : "");
+    // Full entry precision: rounding to 4 decimals merged different positions (26-bot ADA 0.123738558 and
+    // Market Intel ADA 0.12372), so this count came out lower than the Unrealized P&L open count.
+    return pair + "|" + (isFinite(entry) ? String(Math.round(entry * 1e8) / 1e8) : "");
   };
   const seen = new Set(out.map(key));
   let count = out.length;
