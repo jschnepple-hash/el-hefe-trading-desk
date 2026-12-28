@@ -1,9 +1,10 @@
 /* BSP-18: one shared, newest desk snapshot for every dashboard reader.
-   GitHub caches api.github.com (about 60s) and the unpinned raw gist (about 5 min) separately, and the
-   unauthenticated API allows 60 requests/hour. So: ask the gist commits list (newest first) for the latest
-   revision id, then read that revision's raw file, which never changes and is never stale. Every gist read
-   on the page is answered with the newest snapshot seen so far, so all tiles agree. Older snapshots can
-   never replace a newer one, including in localStorage. Paper only. */
+   The unauthenticated api.github.com limit is 60 requests/hour, so this script never calls it.
+   Primary source: the read-only live tunnel (same one the hedge fund page polls), which serves the
+   desk feed with no-store and no rate limit. Backups: the raw gist file and the site copy.
+   Every desk-feed read on the page is answered from the newest snapshot seen so far, so all tiles
+   agree and no tile makes a duplicate request. Older snapshots never replace a newer one,
+   including in localStorage. Paper only. */
 (function () {
   if (window.__deskFeedSync) return;
   window.__deskFeedSync = true;
@@ -12,7 +13,7 @@
   var RAWHOST = 'https://gist.githubusercontent.com/jschnepple-hash/' + ID + '/raw/';
   var SITE = './assets/live-desk-state.json';
   var LS = 'el_hefe_last_desk_feed_v1';
-  var FRESH_MS = 20000;
+  var FRESH_MS = 10000;
   var native = window.fetch;
   var store = { set: window.Storage ? Storage.prototype.setItem : null };
   if (!native) return;
@@ -95,29 +96,44 @@
   }
   function text(url) { return get(url).then(function (r) { if (!r.ok) { var e = new Error('http ' + r.status); e.status = r.status; throw e; } return r.text(); }); }
 
-  function fromCommits() {
-    if (Date.now() < commitsBlockedUntil) return Promise.resolve();
-    return get(API + '/commits?per_page=1&bsp=' + Date.now() + Math.random().toString(36).slice(2)).then(function (r) {
-      if (r.status === 403 || r.status === 429) { commitsBlockedUntil = Date.now() + 10 * 60000; throw new Error('rate'); }
-      if (!r.ok) throw new Error('commits ' + r.status);
-      return r.json();
-    }).then(function (arr) {
-      var v = arr && arr[0] && arr[0].version;
-      if (!v) return;
-      return text(RAWHOST + v + '/live-desk-state.json').then(consider);
+  // Live source: the same read-only Cloudflare tunnel the hedge fund page polls every 2 seconds.
+  // It serves the desk feed file directly (no-store), so it is never cached and has no GitHub limit.
+  // The tunnel address changes when it restarts, so the address list is: last good address,
+  // the published address file on this site, and the address built into the page.
+  var LIVE_KEY = 'el_hefe_desk_live_url_v1';
+  var LIVE_BUILT_IN = ['https://anthropology-cheapest-elections-outline.trycloudflare.com'];
+  var liveUrls = [];
+  function addLive(u) {
+    u = String(u || '').replace(/\/+$/, '');
+    if (/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(u) && liveUrls.indexOf(u) === -1) liveUrls.push(u);
+  }
+  try { addLive(localStorage.getItem(LIVE_KEY)); } catch (e) {}
+  LIVE_BUILT_IN.forEach(addLive);
+  var liveOk = false, liveFails = 0, addrAt = 0;
+  function loadAddresses() {
+    if (Date.now() - addrAt < 5 * 60000) return Promise.resolve();
+    addrAt = Date.now();
+    return text('./hedge-fund/live-feed.json?bsp=' + Date.now()).then(function (t) {
+      try { addLive(JSON.parse(t).url); } catch (e) {}
     }).catch(function () {});
   }
-  function fromApi() {
-    return get(API + '?bsp=' + Date.now()).then(function (r) {
-      if (!r.ok) return;
-      return r.json().then(function (g) {
-        var f = g && g.files && g.files['live-desk-state.json'];
-        if (!f) return;
-        if (f.content && !f.truncated) { consider(f.content); return; }
-        if (f.raw_url) return text(f.raw_url).then(consider);
-      });
-    }).catch(function () {});
+  function fromLive() {
+    var i = 0;
+    function next() {
+      if (i >= liveUrls.length) { liveOk = false; liveFails++; return Promise.resolve(false); }
+      var u = liveUrls[i++];
+      return text(u + '/desk?bsp=' + Date.now()).then(function (t) {
+        if (!consider(t)) throw new Error('bad desk feed');
+        liveOk = true; liveFails = 0;
+        if (liveUrls[0] !== u) { liveUrls.splice(liveUrls.indexOf(u), 1); liveUrls.unshift(u); }
+        try { store.set.call(localStorage, LIVE_KEY, u); } catch (e) {}
+        return true;
+      }).catch(next);
+    }
+    return loadAddresses().then(next);
   }
+  // Backups, none of which use the 60/hour api.github.com limit: the raw gist file (cached by GitHub
+  // for up to about 5 minutes) and the copy committed to this site.
   function fromRaw() { return text(RAWHOST + 'live-desk-state.json?bsp=' + Date.now()).then(consider).catch(function () {}); }
   function fromSite() { return text(SITE + '?bsp=' + Date.now()).then(consider).catch(function () {}); }
 
@@ -125,48 +141,46 @@
     if (inflight) return inflight;
     if (!force && best && Date.now() - lastRefresh < FRESH_MS) return Promise.resolve(best);
     lastRefresh = Date.now();
-    inflight = Promise.all([fromCommits(), fromApi(), fromRaw(), fromSite()]).then(function () {
+    inflight = fromLive().then(function (ok) {
+      // Only read the cached backups when the live feed is unavailable, or on the first load.
+      if (ok && best && !force) return;
+      return Promise.all([fromRaw(), fromSite()]);
+    }).then(function () {
       inflight = null; return best;
     }, function () { inflight = null; return best; });
     return inflight;
   }
   window.__deskFeedRefresh = refresh;
+  window.__deskFeedLive = function () { return { ok: liveOk, urls: liveUrls.slice() }; };
 
   function isApi(url) { return url.indexOf(API) === 0 && url.indexOf(API + '/') !== 0; }
   function isRawLatest(url) { return url.indexOf(RAWHOST + 'live-desk-state.json') === 0; }
   function isSite(url) { return /(^|\/)assets\/live-desk-state\.json(\?|$)/.test(url) && url.indexOf('gist') === -1; }
+
+  function answer(api) {
+    if (api) {
+      return new Response(JSON.stringify({ files: { 'live-desk-state.json': { filename: 'live-desk-state.json', content: bestText, truncated: false } } }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+    }
+    return new Response(bestText, { status: 200, headers: { 'Content-Type': 'application/json' } });
+  }
 
   window.fetch = function (input, init) {
     var url = typeof input === 'string' ? input : (input && input.url) || '';
     var api = isApi(url), raw = isRawLatest(url), site = isSite(url);
     if (!api && !raw && !site) return native.apply(this, arguments);
     var self = this, args = arguments;
-    // Record whatever the direct request returns, then answer with the newest snapshot known.
-    var direct = native.apply(self, args).then(function (r) {
-      if (r && r.ok) {
-        r.clone().text().then(function (t) {
-          if (api) {
-            try {
-              var g = JSON.parse(t), f = g.files && g.files['live-desk-state.json'];
-              if (f && f.content && !f.truncated) consider(f.content);
-            } catch (e) {}
-          } else consider(t);
-        }).catch(function () {});
-      }
-      return r;
-    }, function (e) { return { failed: e }; });
-    return Promise.all([direct, refresh(false)]).then(function (res) {
-      var r = res[0];
-      if (!best) {
-        if (r && r.failed) throw r.failed;
-        return r;
-      }
-      if (api) {
-        return new Response(JSON.stringify({ files: { 'live-desk-state.json': { filename: 'live-desk-state.json', content: bestText, truncated: false } } }), { status: 200, headers: { 'Content-Type': 'application/json' } });
-      }
-      return new Response(bestText, { status: 200, headers: { 'Content-Type': 'application/json' } });
+    // Answer every desk-feed read from the one shared snapshot, so no tile makes its own
+    // duplicate request. The page's gist API reads are never forwarded to api.github.com.
+    return refresh(false).then(function () {
+      if (best) return answer(api);
+      // Nothing known yet: fall back to the original request (raw/site), or the raw gist for API reads.
+      if (!api) return native.apply(self, args);
+      return text(RAWHOST + 'live-desk-state.json?bsp=' + Date.now()).then(function (t) {
+        consider(t);
+        return best ? answer(true) : new Response(t, { status: 200, headers: { 'Content-Type': 'application/json' } });
+      });
     });
   };
   refresh(true);
-  setInterval(function () { refresh(true); }, 30000);
+  setInterval(function () { refresh(true); }, 20000);
 })();
