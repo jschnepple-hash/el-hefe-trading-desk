@@ -1,51 +1,50 @@
 {
   "paper_only": true,
   "title": "Hedge Fund Department",
-  "updated_at": "2026-12-28T23:09:13-08:00",
+  "updated_at": "2026-12-28T23:13:39-08:00",
   "source": "Hyperliquid public read-only data via the hedge fund collector and public candles",
   "starting_capital": 25000.0,
-  "equity": 25509.88,
-  "cash": 24969.39,
+  "equity": 25525.78,
+  "cash": 24969.34,
   "realized": 0.0,
-  "unrealized": 540.49,
+  "unrealized": 556.44,
   "fees_paid": 22.5,
-  "funding_paid": 8.11,
+  "funding_paid": 8.16,
   "leverage": 2.0,
   "sizing": "whole balance \u00d7 2x leverage",
   "stop": "2% from entry, below for longs and above for shorts",
   "take_profit": "in pieces: one third at +3%, one third at +5%, remainder at +7%",
   "fee_assumption": "Paper fills charge an assumed 0.045% taker fee per side.",
   "watch_started": "2026-12-26T20:40:05-08:00",
-  "watch_minutes": 3027.5,
+  "watch_minutes": 3033.5,
   "watch_ready": true,
-  "collector_updated_at": "2026-12-28T23:05:10-08:00",
-  "collector_pulls": 2927,
+  "collector_updated_at": "2026-12-28T23:13:07-08:00",
+  "collector_pulls": 2933,
   "markets": [
     {
       "ok": true,
       "desk": "ORACLE",
       "market": "NVDA",
       "coin": "xyz:NVDA",
-      "mid": 142.6,
-      "mark": 142.58,
-      "funding": 1.64915e-05,
-      "open_interest_usd": 351402322.67,
-      "volume_1h_usd": 555284.24,
-      "volume_z": -0.783,
-      "volume_norm": 0.3042,
-      "buyer_share": 0.3628,
-      "buyer_coverage_pct": 95.01,
+      "mid": 142.645,
+      "mark": 142.64,
+      "funding": 1.76145e-05,
+      "open_interest_usd": 351574296.98,
+      "volume_1h_usd": 598491.65,
+      "volume_z": -0.7584,
+      "volume_norm": 0.3104,
+      "buyer_share": 0.3662,
+      "buyer_coverage_pct": 96.91,
       "buyer_complete": false,
-      "trend_long": 0.8407,
-      "sma20": 142.4565,
-      "sma60": 142.360167,
-      "score_long": 0.5026,
-      "score_short": 0.3669,
+      "trend_long": 0.8676,
+      "sma20": 142.471,
+      "sma60": 142.374333,
+      "score_long": 0.5147,
+      "score_short": 0.3589,
       "side": "long",
-      "score": 0.5026,
+      "score": 0.5147,
       "decision": "wait",
       "spark": [
-        142.22,
         142.46,
         142.5,
         142.67,
@@ -92,7 +91,8 @@
         142.53,
         142.47,
         142.47,
-        142.6
+        142.6,
+        142.69
       ],
       "notes": []
     },
@@ -101,26 +101,25 @@
       "desk": "ORACLE",
       "market": "TSLA",
       "coin": "xyz:TSLA",
-      "mid": 385.985,
-      "mark": 385.97,
-      "funding": 4.1725e-06,
-      "open_interest_usd": 52220095.22,
-      "volume_1h_usd": 55661.36,
-      "volume_z": -0.623,
-      "volume_norm": 0.3442,
-      "buyer_share": 0.3625,
-      "buyer_coverage_pct": 96.67,
-      "buyer_complete": false,
-      "trend_long": 0.8661,
-      "sma20": 386.199,
-      "sma60": 386.065667,
-      "score_long": 0.5243,
-      "score_short": 0.3719,
+      "mid": 385.965,
+      "mark": 386.05,
+      "funding": 6.25e-06,
+      "open_interest_usd": 52230760.6,
+      "volume_1h_usd": 51204.25,
+      "volume_z": -0.5289,
+      "volume_norm": 0.3678,
+      "buyer_share": 0.3468,
+      "buyer_coverage_pct": 100.0,
+      "buyer_complete": true,
+      "trend_long": 0.8248,
+      "sma20": 386.1925,
+      "sma60": 386.083833,
+      "score_long": 0.5131,
+      "score_short": 0.3988,
       "side": "long",
-      "score": 0.5243,
+      "score": 0.5131,
       "decision": "wait",
       "spark": [
-        385.67,
         385.66,
         385.94,
         386.19,
@@ -167,7 +166,8 @@
         386.01,
         386.0,
         386.03,
-        385.97
+        385.97,
+        386.1
       ],
       "notes": []
     },
@@ -176,26 +176,25 @@
       "desk": "ORACLE",
       "market": "AAPL",
       "coin": "xyz:AAPL",
-      "mid": 343.965,
-      "mark": 343.95,
+      "mid": 344.08,
+      "mark": 344.08,
       "funding": 6.25e-06,
-      "open_interest_usd": 62120884.48,
-      "volume_1h_usd": 120324.65,
-      "volume_z": -0.575,
-      "volume_norm": 0.3563,
-      "buyer_share": 0.6,
-      "buyer_coverage_pct": 96.67,
-      "buyer_complete": false,
-      "trend_long": 0.9451,
-      "sma20": 343.7225,
-      "sma60": 343.642333,
-      "score_long": 0.6338,
-      "score_short": 0.2704,
+      "open_interest_usd": 62155747.35,
+      "volume_1h_usd": 135392.72,
+      "volume_z": -0.568,
+      "volume_norm": 0.358,
+      "buyer_share": 0.5733,
+      "buyer_coverage_pct": 100.0,
+      "buyer_complete": true,
+      "trend_long": 0.9555,
+      "sma20": 343.744,
+      "sma60": 343.656667,
+      "score_long": 0.6289,
+      "score_short": 0.2764,
       "side": "long",
-      "score": 0.6338,
+      "score": 0.6289,
       "decision": "wait",
       "spark": [
-        343.56,
         343.56,
         343.75,
         343.76,
@@ -242,7 +241,8 @@
         343.76,
         343.91,
         343.91,
-        343.97
+        343.97,
+        344.05
       ],
       "notes": []
     },
@@ -251,26 +251,25 @@
       "desk": "ORACLE",
       "market": "MU",
       "coin": "xyz:MU",
-      "mid": 750.96,
-      "mark": 750.82,
+      "mid": 750.555,
+      "mark": 750.55,
       "funding": 6.25e-06,
-      "open_interest_usd": 78574574.38,
-      "volume_1h_usd": 544400.31,
-      "volume_z": -0.5103,
-      "volume_norm": 0.3724,
-      "buyer_share": 0.4865,
-      "buyer_coverage_pct": 96.67,
+      "open_interest_usd": 78493605.8,
+      "volume_1h_usd": 596145.7,
+      "volume_z": -0.4981,
+      "volume_norm": 0.3755,
+      "buyer_share": 0.4601,
+      "buyer_coverage_pct": 99.6,
       "buyer_complete": false,
-      "trend_long": 0.5051,
-      "sma20": 750.068,
-      "sma60": 750.06,
-      "score_long": 0.4547,
-      "score_short": 0.4603,
+      "trend_long": 0.4919,
+      "sma20": 750.117,
+      "sma60": 750.1285,
+      "score_long": 0.4425,
+      "score_short": 0.4745,
       "side": "short",
-      "score": 0.4603,
+      "score": 0.4745,
       "decision": "wait",
       "spark": [
-        749.55,
         751.36,
         751.21,
         752.62,
@@ -317,7 +316,8 @@
         749.91,
         750.01,
         749.78,
-        750.9
+        750.9,
+        751.08
       ],
       "notes": []
     },
@@ -326,26 +326,25 @@
       "desk": "ORACLE",
       "market": "SP500",
       "coin": "xyz:SP500",
-      "mid": 7420.25,
-      "mark": 7420.3,
-      "funding": -4.6052e-06,
-      "open_interest_usd": 573139757.27,
-      "volume_1h_usd": 8614772.49,
-      "volume_z": -0.4266,
-      "volume_norm": 0.3933,
-      "buyer_share": 0.4021,
-      "buyer_coverage_pct": 95.57,
+      "mid": 7419.95,
+      "mark": 7419.9,
+      "funding": -6.0169e-06,
+      "open_interest_usd": 573334174.18,
+      "volume_1h_usd": 8495477.62,
+      "volume_z": -0.4409,
+      "volume_norm": 0.3898,
+      "buyer_share": 0.3801,
+      "buyer_coverage_pct": 96.24,
       "buyer_complete": false,
-      "trend_long": 0.9615,
-      "sma20": 7418.23,
-      "sma60": 7415.688333,
-      "score_long": 0.5856,
-      "score_short": 0.3433,
+      "trend_long": 0.9639,
+      "sma20": 7418.49,
+      "sma60": 7415.938333,
+      "score_long": 0.5779,
+      "score_short": 0.3486,
       "side": "long",
-      "score": 0.5856,
+      "score": 0.5779,
       "decision": "wait",
       "spark": [
-        7412.6,
         7416.4,
         7417.4,
         7419.1,
@@ -392,19 +391,85 @@
         7419.9,
         7418.9,
         7417.9,
-        7420.3
+        7420.3,
+        7419.9
       ],
       "notes": []
     },
     {
-      "ok": false,
-      "error": "candles: The read operation timed out",
+      "ok": true,
       "desk": "MINER",
       "market": "GOLD",
       "coin": "xyz:GOLD",
+      "mid": 3621.25,
+      "mark": 3620.8,
+      "funding": 1.9933e-05,
+      "open_interest_usd": 252440590.09,
+      "volume_1h_usd": 357483.35,
+      "volume_z": -0.4542,
+      "volume_norm": 0.3865,
+      "buyer_share": 0.4804,
+      "buyer_coverage_pct": 100.0,
+      "buyer_complete": true,
+      "trend_long": 0.9689,
+      "sma20": 3616.495,
+      "sma60": 3612.091667,
+      "score_long": 0.6119,
+      "score_short": 0.3124,
+      "side": "long",
+      "score": 0.6119,
       "decision": "wait",
-      "mid": 3619.15,
-      "funding": 1.85501e-05
+      "spark": [
+        3610.9,
+        3610.3,
+        3611.0,
+        3607.7,
+        3605.0,
+        3606.9,
+        3613.2,
+        3613.1,
+        3615.9,
+        3612.4,
+        3613.7,
+        3618.0,
+        3615.8,
+        3614.0,
+        3613.3,
+        3612.2,
+        3612.1,
+        3609.9,
+        3611.0,
+        3607.0,
+        3607.9,
+        3608.0,
+        3608.4,
+        3608.6,
+        3607.9,
+        3606.4,
+        3606.1,
+        3607.2,
+        3610.0,
+        3610.4,
+        3607.4,
+        3615.0,
+        3611.9,
+        3618.0,
+        3616.3,
+        3616.3,
+        3617.9,
+        3620.2,
+        3617.3,
+        3615.7,
+        3619.0,
+        3619.4,
+        3620.7,
+        3619.2,
+        3618.5,
+        3617.0,
+        3619.0,
+        3620.7
+      ],
+      "notes": []
     }
   ],
   "removed_markets": [
@@ -417,11 +482,11 @@
       "market": "NVDA",
       "side": "long",
       "entry": 141.075,
-      "mid": 142.6,
+      "mid": 142.645,
       "stop": 138.25349999999997,
       "notional": 50000.0,
       "remaining_frac": 1.0,
-      "unrealized": 540.49,
+      "unrealized": 556.44,
       "opened_at": "2026-12-28T11:21:37-08:00",
       "leverage": 2.0
     }
@@ -430,26 +495,6 @@
   "wins": 0,
   "losses": 0,
   "equity_history": [
-    {
-      "t": "2026-12-28T09:00:57-08:00",
-      "equity": 25000.0,
-      "unrealized": 0.0
-    },
-    {
-      "t": "2026-12-28T09:02:03-08:00",
-      "equity": 25000.0,
-      "unrealized": 0.0
-    },
-    {
-      "t": "2026-12-28T09:03:10-08:00",
-      "equity": 25000.0,
-      "unrealized": 0.0
-    },
-    {
-      "t": "2026-12-28T09:04:16-08:00",
-      "equity": 25000.0,
-      "unrealized": 0.0
-    },
     {
       "t": "2026-12-28T09:05:23-08:00",
       "equity": 25000.0,
@@ -4029,6 +4074,26 @@
       "t": "2026-12-28T23:09:13-08:00",
       "equity": 25509.88,
       "unrealized": 540.49
+    },
+    {
+      "t": "2026-12-28T23:10:19-08:00",
+      "equity": 25543.54,
+      "unrealized": 574.16
+    },
+    {
+      "t": "2026-12-28T23:11:26-08:00",
+      "equity": 25547.07,
+      "unrealized": 577.71
+    },
+    {
+      "t": "2026-12-28T23:12:32-08:00",
+      "equity": 25536.43,
+      "unrealized": 567.07
+    },
+    {
+      "t": "2026-12-28T23:13:39-08:00",
+      "equity": 25525.78,
+      "unrealized": 556.44
     }
   ],
   "pipeline": [
@@ -4036,35 +4101,42 @@
       "market": "NVDA",
       "finder": "ORACLE",
       "stage": "wait",
-      "score": 0.5026,
+      "score": 0.5147,
       "side": "long"
     },
     {
       "market": "TSLA",
       "finder": "ORACLE",
       "stage": "wait",
-      "score": 0.5243,
+      "score": 0.5131,
       "side": "long"
     },
     {
       "market": "AAPL",
       "finder": "ORACLE",
       "stage": "wait",
-      "score": 0.6338,
+      "score": 0.6289,
       "side": "long"
     },
     {
       "market": "MU",
       "finder": "ORACLE",
       "stage": "wait",
-      "score": 0.4603,
+      "score": 0.4745,
       "side": "short"
     },
     {
       "market": "SP500",
       "finder": "ORACLE",
       "stage": "wait",
-      "score": 0.5856,
+      "score": 0.5779,
+      "side": "long"
+    },
+    {
+      "market": "GOLD",
+      "finder": "MINER",
+      "stage": "wait",
+      "score": 0.6119,
       "side": "long"
     },
     {
@@ -5040,256 +5112,256 @@
   ],
   "tape": [
     {
+      "coin": "xyz:GOLD",
+      "side": "sell",
+      "px": 3621.2,
+      "sz": 0.004,
+      "t": 1798528392975
+    },
+    {
+      "coin": "xyz:GOLD",
+      "side": "sell",
+      "px": 3621.2,
+      "sz": 0.0039,
+      "t": 1798528392975
+    },
+    {
+      "coin": "xyz:SP500",
+      "side": "sell",
+      "px": 7419.9,
+      "sz": 0.473,
+      "t": 1798528393112
+    },
+    {
+      "coin": "xyz:SP500",
+      "side": "sell",
+      "px": 7419.9,
+      "sz": 0.03,
+      "t": 1798528393112
+    },
+    {
+      "coin": "xyz:SP500",
+      "side": "sell",
+      "px": 7419.8,
+      "sz": 0.27,
+      "t": 1798528393112
+    },
+    {
+      "coin": "xyz:SP500",
+      "side": "sell",
+      "px": 7419.7,
+      "sz": 0.693,
+      "t": 1798528393112
+    },
+    {
+      "coin": "xyz:GOLD",
+      "side": "sell",
+      "px": 3620.6,
+      "sz": 0.5421,
+      "t": 1798528394269
+    },
+    {
+      "coin": "xyz:GOLD",
+      "side": "sell",
+      "px": 3620.6,
+      "sz": 0.1676,
+      "t": 1798528394446
+    },
+    {
+      "coin": "xyz:NVDA",
+      "side": "sell",
+      "px": 142.64,
+      "sz": 6.266,
+      "t": 1798528394939
+    },
+    {
+      "coin": "xyz:GOLD",
+      "side": "buy",
+      "px": 3620.7,
+      "sz": 0.0563,
+      "t": 1798528396101
+    },
+    {
+      "coin": "xyz:MU",
+      "side": "sell",
+      "px": 750.56,
+      "sz": 1.301,
+      "t": 1798528396974
+    },
+    {
+      "coin": "xyz:GOLD",
+      "side": "buy",
+      "px": 3620.7,
+      "sz": 0.0481,
+      "t": 1798528400020
+    },
+    {
+      "coin": "xyz:GOLD",
+      "side": "buy",
+      "px": 3620.7,
+      "sz": 0.0623,
+      "t": 1798528400020
+    },
+    {
+      "coin": "xyz:SP500",
+      "side": "sell",
+      "px": 7419.9,
+      "sz": 0.129,
+      "t": 1798528403063
+    },
+    {
+      "coin": "xyz:MU",
+      "side": "sell",
+      "px": 750.61,
+      "sz": 2.001,
+      "t": 1798528407995
+    },
+    {
+      "coin": "xyz:NVDA",
+      "side": "sell",
+      "px": 142.64,
+      "sz": 9.065,
+      "t": 1798528409452
+    },
+    {
+      "coin": "xyz:SP500",
+      "side": "sell",
+      "px": 7419.9,
+      "sz": 0.004,
+      "t": 1798528412014
+    },
+    {
+      "coin": "xyz:MU",
+      "side": "buy",
+      "px": 750.63,
+      "sz": 7.28,
+      "t": 1798528413696
+    },
+    {
+      "coin": "xyz:MU",
+      "side": "buy",
+      "px": 750.64,
+      "sz": 2.664,
+      "t": 1798528413696
+    },
+    {
+      "coin": "xyz:MU",
+      "side": "buy",
+      "px": 750.64,
+      "sz": 0.481,
+      "t": 1798528413696
+    },
+    {
+      "coin": "xyz:MU",
+      "side": "buy",
+      "px": 750.64,
+      "sz": 2.752,
+      "t": 1798528413696
+    },
+    {
+      "coin": "xyz:SP500",
+      "side": "sell",
+      "px": 7419.9,
+      "sz": 0.049,
+      "t": 1798528413964
+    },
+    {
+      "coin": "xyz:SP500",
+      "side": "sell",
+      "px": 7419.9,
+      "sz": 0.066,
+      "t": 1798528413964
+    },
+    {
+      "coin": "xyz:NVDA",
+      "side": "sell",
+      "px": 142.64,
+      "sz": 0.41,
+      "t": 1798528414033
+    },
+    {
+      "coin": "xyz:SP500",
+      "side": "sell",
+      "px": 7419.8,
+      "sz": 0.27,
+      "t": 1798528414698
+    },
+    {
+      "coin": "xyz:SP500",
+      "side": "sell",
+      "px": 7419.6,
+      "sz": 0.35,
+      "t": 1798528414698
+    },
+    {
+      "coin": "xyz:SP500",
+      "side": "sell",
+      "px": 7419.6,
+      "sz": 0.27,
+      "t": 1798528414698
+    },
+    {
+      "coin": "xyz:SP500",
+      "side": "sell",
+      "px": 7419.5,
+      "sz": 0.27,
+      "t": 1798528414698
+    },
+    {
+      "coin": "xyz:SP500",
+      "side": "sell",
+      "px": 7419.4,
+      "sz": 0.05,
+      "t": 1798528414698
+    },
+    {
+      "coin": "xyz:SP500",
+      "side": "sell",
+      "px": 7419.4,
+      "sz": 0.377,
+      "t": 1798528414698
+    },
+    {
       "coin": "xyz:NVDA",
       "side": "buy",
-      "px": 142.61,
+      "px": 142.64,
       "sz": 0.732,
-      "t": 1798528025042
+      "t": 1798528415011
+    },
+    {
+      "coin": "xyz:SP500",
+      "side": "sell",
+      "px": 7419.4,
+      "sz": 0.004,
+      "t": 1798528415214
     },
     {
       "coin": "xyz:AAPL",
-      "side": "buy",
-      "px": 344.05,
-      "sz": 2.312,
-      "t": 1798528027545
+      "side": "sell",
+      "px": 344.07,
+      "sz": 1.961,
+      "t": 1798528416628
     },
     {
-      "coin": "xyz:NVDA",
+      "coin": "xyz:AAPL",
       "side": "sell",
-      "px": 142.6,
-      "sz": 1.062,
-      "t": 1798528027880
-    },
-    {
-      "coin": "xyz:NVDA",
-      "side": "sell",
-      "px": 142.6,
-      "sz": 0.831,
-      "t": 1798528027880
+      "px": 344.07,
+      "sz": 2.165,
+      "t": 1798528416628
     },
     {
       "coin": "xyz:GOLD",
       "side": "buy",
-      "px": 3620.8,
-      "sz": 0.0031,
-      "t": 1798528028080
-    },
-    {
-      "coin": "xyz:GOLD",
-      "side": "buy",
-      "px": 3620.8,
-      "sz": 0.0033,
-      "t": 1798528028080
-    },
-    {
-      "coin": "xyz:GOLD",
-      "side": "buy",
-      "px": 3620.8,
-      "sz": 0.0028,
-      "t": 1798528028080
-    },
-    {
-      "coin": "xyz:GOLD",
-      "side": "buy",
-      "px": 3620.8,
-      "sz": 0.003,
-      "t": 1798528028080
-    },
-    {
-      "coin": "xyz:GOLD",
-      "side": "buy",
-      "px": 3620.8,
-      "sz": 0.0045,
-      "t": 1798528028080
-    },
-    {
-      "coin": "xyz:GOLD",
-      "side": "buy",
-      "px": 3620.8,
-      "sz": 0.0029,
-      "t": 1798528028080
-    },
-    {
-      "coin": "xyz:GOLD",
-      "side": "buy",
-      "px": 3620.8,
-      "sz": 0.0119,
-      "t": 1798528028080
-    },
-    {
-      "coin": "xyz:NVDA",
-      "side": "buy",
-      "px": 142.61,
-      "sz": 0.082,
-      "t": 1798528029008
-    },
-    {
-      "coin": "xyz:NVDA",
-      "side": "buy",
-      "px": 142.61,
-      "sz": 0.09,
-      "t": 1798528029008
-    },
-    {
-      "coin": "xyz:NVDA",
-      "side": "sell",
-      "px": 142.6,
-      "sz": 7.01,
-      "t": 1798528029560
-    },
-    {
-      "coin": "xyz:MU",
-      "side": "sell",
-      "px": 751.04,
-      "sz": 0.393,
-      "t": 1798528029829
-    },
-    {
-      "coin": "xyz:GOLD",
-      "side": "sell",
-      "px": 3620.7,
-      "sz": 0.003,
-      "t": 1798528032916
-    },
-    {
-      "coin": "xyz:SP500",
-      "side": "sell",
-      "px": 7421.0,
-      "sz": 0.006,
-      "t": 1798528035831
-    },
-    {
-      "coin": "xyz:SP500",
-      "side": "sell",
-      "px": 7421.0,
-      "sz": 0.034,
-      "t": 1798528035831
-    },
-    {
-      "coin": "xyz:MU",
-      "side": "sell",
-      "px": 750.95,
-      "sz": 0.276,
-      "t": 1798528036848
-    },
-    {
-      "coin": "xyz:NVDA",
-      "side": "sell",
-      "px": 142.6,
-      "sz": 0.12,
-      "t": 1798528037811
-    },
-    {
-      "coin": "xyz:NVDA",
-      "side": "sell",
-      "px": 142.59,
-      "sz": 1.127,
-      "t": 1798528037811
-    },
-    {
-      "coin": "xyz:SP500",
-      "side": "buy",
-      "px": 7421.1,
-      "sz": 0.03,
-      "t": 1798528039774
-    },
-    {
-      "coin": "xyz:SP500",
-      "side": "buy",
-      "px": 7421.1,
-      "sz": 0.041,
-      "t": 1798528039774
-    },
-    {
-      "coin": "xyz:NVDA",
-      "side": "buy",
-      "px": 142.6,
-      "sz": 0.098,
-      "t": 1798528042609
-    },
-    {
-      "coin": "xyz:SP500",
-      "side": "sell",
-      "px": 7421.0,
-      "sz": 0.219,
-      "t": 1798528042810
-    },
-    {
-      "coin": "xyz:GOLD",
-      "side": "buy",
-      "px": 3620.8,
-      "sz": 0.0029,
-      "t": 1798528044079
-    },
-    {
-      "coin": "xyz:GOLD",
-      "side": "buy",
-      "px": 3621.0,
-      "sz": 0.0001,
-      "t": 1798528044079
-    },
-    {
-      "coin": "xyz:NVDA",
-      "side": "sell",
-      "px": 142.59,
-      "sz": 0.92,
-      "t": 1798528049849
-    },
-    {
-      "coin": "xyz:MU",
-      "side": "sell",
-      "px": 750.86,
-      "sz": 0.191,
-      "t": 1798528052000
-    },
-    {
-      "coin": "xyz:TSLA",
-      "side": "buy",
-      "px": 386.12,
-      "sz": 0.231,
-      "t": 1798528054551
-    },
-    {
-      "coin": "xyz:NVDA",
-      "side": "buy",
-      "px": 142.6,
-      "sz": 0.732,
-      "t": 1798528056034
-    },
-    {
-      "coin": "xyz:GOLD",
-      "side": "buy",
-      "px": 3621.0,
+      "px": 3620.4,
       "sz": 0.0316,
-      "t": 1798528058061
+      "t": 1798528418044
     },
     {
-      "coin": "xyz:SP500",
-      "side": "sell",
-      "px": 7421.0,
-      "sz": 0.019,
-      "t": 1798528058380
-    },
-    {
-      "coin": "xyz:NVDA",
+      "coin": "xyz:GOLD",
       "side": "buy",
-      "px": 142.6,
-      "sz": 0.082,
-      "t": 1798528059068
-    },
-    {
-      "coin": "xyz:NVDA",
-      "side": "buy",
-      "px": 142.6,
-      "sz": 0.09,
-      "t": 1798528059068
-    },
-    {
-      "coin": "xyz:MU",
-      "side": "sell",
-      "px": 750.98,
-      "sz": 0.765,
-      "t": 1798528059470
+      "px": 3620.4,
+      "sz": 0.0177,
+      "t": 1798528418044
     }
   ],
   "workflow": "HUNTER / ORACLE / MINER \u2192 GUARD \u2192 JUDGE \u2192 BANKER \u2192 SNIPER \u2192 SCRIBE",
