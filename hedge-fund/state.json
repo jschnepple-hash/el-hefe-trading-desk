@@ -3,7 +3,7 @@
   "paper_only": true,
   "title": "Hedge Fund Department",
   "subtitle": "Original US Stock & ETF Portfolio \u00b7 1x Buy-Only \u00b7 Paper Only",
-  "updated_at": "2026-12-30T14:19:01-08:00",
+  "updated_at": "2026-12-30T14:21:03-08:00",
   "source": "Live public US stock & ETF quotes (Yahoo Finance); zero crypto, zero perps, zero leverage.",
   "market_open": false,
   "market_status": "US Market Closed (After Hours)",
@@ -87,6 +87,24 @@
       ],
       "max_hold_trading_days": 40,
       "special_exit": "Exit all remaining shares before the close on the trading day prior to Q4 earnings release (expected early March 2027).",
+      "scheduled_exits": [
+        {
+          "id": "anf-pre-earnings",
+          "date": null,
+          "fraction": 1.0,
+          "timing": "close",
+          "status": "awaiting announced date",
+          "reason": "special exit: exit before Q4 earnings release"
+        },
+        {
+          "id": "max-hold",
+          "date": "2027-02-26",
+          "fraction": 1.0,
+          "timing": "close",
+          "status": "scheduled",
+          "reason": "maximum holding period of 40 trading days reached"
+        }
+      ],
       "opened_at": "2026-12-30T12:54:00-08:00",
       "spark": [
         192.2,
@@ -184,6 +202,24 @@
       ],
       "max_hold_trading_days": 40,
       "special_exit": "Sell first piece before Jan 4, 2027 close to lock in pre-inclusion passive buying; hold remainder for healthcare growth thesis.",
+      "scheduled_exits": [
+        {
+          "id": "avah-first",
+          "date": "2027-01-04",
+          "fraction": 0.35,
+          "timing": "close",
+          "status": "scheduled",
+          "reason": "special exit: sell first piece before Jan 4, 2027 close"
+        },
+        {
+          "id": "max-hold",
+          "date": "2027-02-26",
+          "fraction": 1.0,
+          "timing": "close",
+          "status": "scheduled",
+          "reason": "maximum holding period of 40 trading days reached"
+        }
+      ],
       "opened_at": "2026-12-30T12:54:00-08:00",
       "spark": [
         13.345,
@@ -281,6 +317,40 @@
       ],
       "max_hold_trading_days": 60,
       "special_exit": "Sell half 2 trading days before Motion ex-distribution date and remainder 1 trading day before; if dates still unannounced by Jan 29, 2027 close, exit.",
+      "scheduled_exits": [
+        {
+          "id": "gpc-half",
+          "date": null,
+          "fraction": 0.5,
+          "timing": "open",
+          "status": "awaiting announced date",
+          "reason": "special exit: reduce to half before Motion ex-distribution"
+        },
+        {
+          "id": "gpc-rest",
+          "date": null,
+          "fraction": 1.0,
+          "timing": "open",
+          "status": "awaiting announced date",
+          "reason": "special exit: sell remainder before Motion ex-distribution"
+        },
+        {
+          "id": "gpc-fallback",
+          "date": "2027-01-29",
+          "fraction": 1.0,
+          "timing": "close",
+          "status": "scheduled",
+          "reason": "special exit: Motion ex-distribution date unannounced by Jan 29, 2027 close"
+        },
+        {
+          "id": "max-hold",
+          "date": "2027-03-29",
+          "fraction": 1.0,
+          "timing": "close",
+          "status": "scheduled",
+          "reason": "maximum holding period of 60 trading days reached"
+        }
+      ],
       "opened_at": "2026-12-30T12:54:00-08:00",
       "spark": [
         119.035,
@@ -378,6 +448,16 @@
       ],
       "max_hold_trading_days": 60,
       "special_exit": null,
+      "scheduled_exits": [
+        {
+          "id": "max-hold",
+          "date": "2027-03-29",
+          "fraction": 1.0,
+          "timing": "close",
+          "status": "scheduled",
+          "reason": "maximum holding period of 60 trading days reached"
+        }
+      ],
       "opened_at": "2026-12-30T12:54:00-08:00",
       "spark": [
         74.985,
@@ -475,6 +555,16 @@
       ],
       "max_hold_trading_days": 60,
       "special_exit": null,
+      "scheduled_exits": [
+        {
+          "id": "max-hold",
+          "date": "2027-03-29",
+          "fraction": 1.0,
+          "timing": "close",
+          "status": "scheduled",
+          "reason": "maximum holding period of 60 trading days reached"
+        }
+      ],
       "opened_at": "2026-12-30T12:54:00-08:00",
       "spark": [
         11.745,
@@ -572,6 +662,16 @@
       ],
       "max_hold_trading_days": 60,
       "special_exit": null,
+      "scheduled_exits": [
+        {
+          "id": "max-hold",
+          "date": "2027-03-29",
+          "fraction": 1.0,
+          "timing": "close",
+          "status": "scheduled",
+          "reason": "maximum holding period of 60 trading days reached"
+        }
+      ],
       "opened_at": "2026-12-30T12:55:00-08:00",
       "spark": [
         44.915,
@@ -670,6 +770,24 @@
       ],
       "max_hold_trading_days": 40,
       "special_exit": "Exit all remaining shares before the close on the trading day prior to Q4 earnings release (expected early March 2027).",
+      "scheduled_exits": [
+        {
+          "id": "anf-pre-earnings",
+          "date": null,
+          "fraction": 1.0,
+          "timing": "close",
+          "status": "awaiting announced date",
+          "reason": "special exit: exit before Q4 earnings release"
+        },
+        {
+          "id": "max-hold",
+          "date": "2027-02-26",
+          "fraction": 1.0,
+          "timing": "close",
+          "status": "scheduled",
+          "reason": "maximum holding period of 40 trading days reached"
+        }
+      ],
       "opened_at": "2026-12-30T12:54:00-08:00",
       "spark": [
         192.2,
@@ -767,6 +885,24 @@
       ],
       "max_hold_trading_days": 40,
       "special_exit": "Sell first piece before Jan 4, 2027 close to lock in pre-inclusion passive buying; hold remainder for healthcare growth thesis.",
+      "scheduled_exits": [
+        {
+          "id": "avah-first",
+          "date": "2027-01-04",
+          "fraction": 0.35,
+          "timing": "close",
+          "status": "scheduled",
+          "reason": "special exit: sell first piece before Jan 4, 2027 close"
+        },
+        {
+          "id": "max-hold",
+          "date": "2027-02-26",
+          "fraction": 1.0,
+          "timing": "close",
+          "status": "scheduled",
+          "reason": "maximum holding period of 40 trading days reached"
+        }
+      ],
       "opened_at": "2026-12-30T12:54:00-08:00",
       "spark": [
         13.345,
@@ -864,6 +1000,40 @@
       ],
       "max_hold_trading_days": 60,
       "special_exit": "Sell half 2 trading days before Motion ex-distribution date and remainder 1 trading day before; if dates still unannounced by Jan 29, 2027 close, exit.",
+      "scheduled_exits": [
+        {
+          "id": "gpc-half",
+          "date": null,
+          "fraction": 0.5,
+          "timing": "open",
+          "status": "awaiting announced date",
+          "reason": "special exit: reduce to half before Motion ex-distribution"
+        },
+        {
+          "id": "gpc-rest",
+          "date": null,
+          "fraction": 1.0,
+          "timing": "open",
+          "status": "awaiting announced date",
+          "reason": "special exit: sell remainder before Motion ex-distribution"
+        },
+        {
+          "id": "gpc-fallback",
+          "date": "2027-01-29",
+          "fraction": 1.0,
+          "timing": "close",
+          "status": "scheduled",
+          "reason": "special exit: Motion ex-distribution date unannounced by Jan 29, 2027 close"
+        },
+        {
+          "id": "max-hold",
+          "date": "2027-03-29",
+          "fraction": 1.0,
+          "timing": "close",
+          "status": "scheduled",
+          "reason": "maximum holding period of 60 trading days reached"
+        }
+      ],
       "opened_at": "2026-12-30T12:54:00-08:00",
       "spark": [
         119.035,
@@ -961,6 +1131,16 @@
       ],
       "max_hold_trading_days": 60,
       "special_exit": null,
+      "scheduled_exits": [
+        {
+          "id": "max-hold",
+          "date": "2027-03-29",
+          "fraction": 1.0,
+          "timing": "close",
+          "status": "scheduled",
+          "reason": "maximum holding period of 60 trading days reached"
+        }
+      ],
       "opened_at": "2026-12-30T12:54:00-08:00",
       "spark": [
         74.985,
@@ -1058,6 +1238,16 @@
       ],
       "max_hold_trading_days": 60,
       "special_exit": null,
+      "scheduled_exits": [
+        {
+          "id": "max-hold",
+          "date": "2027-03-29",
+          "fraction": 1.0,
+          "timing": "close",
+          "status": "scheduled",
+          "reason": "maximum holding period of 60 trading days reached"
+        }
+      ],
       "opened_at": "2026-12-30T12:54:00-08:00",
       "spark": [
         11.745,
@@ -1155,6 +1345,16 @@
       ],
       "max_hold_trading_days": 60,
       "special_exit": null,
+      "scheduled_exits": [
+        {
+          "id": "max-hold",
+          "date": "2027-03-29",
+          "fraction": 1.0,
+          "timing": "close",
+          "status": "scheduled",
+          "reason": "maximum holding period of 60 trading days reached"
+        }
+      ],
       "opened_at": "2026-12-30T12:55:00-08:00",
       "spark": [
         44.915,
@@ -1219,7 +1419,7 @@
       "style": "Post-earnings drift on pullback",
       "mid": 184.36,
       "change_pct": -2.69,
-      "watch_minutes": 145.6,
+      "watch_minutes": 147.6,
       "watch_ready": true,
       "held": true,
       "spark": [
@@ -1274,7 +1474,7 @@
       "style": "Event-driven index inclusion",
       "mid": 13.39,
       "change_pct": -0.89,
-      "watch_minutes": 145.6,
+      "watch_minutes": 147.6,
       "watch_ready": true,
       "held": true,
       "spark": [
@@ -1329,7 +1529,7 @@
       "style": "Watched stock",
       "mid": 85.99,
       "change_pct": -1.6,
-      "watch_minutes": 145.6,
+      "watch_minutes": 147.6,
       "watch_ready": true,
       "held": false,
       "spark": [
@@ -1384,7 +1584,7 @@
       "style": "Event-driven spin-off",
       "mid": 118.06,
       "change_pct": -0.14,
-      "watch_minutes": 145.6,
+      "watch_minutes": 147.6,
       "watch_ready": true,
       "held": true,
       "spark": [
@@ -1439,7 +1639,7 @@
       "style": "Thematic sector rotation ETF",
       "mid": 74.83,
       "change_pct": -0.28,
-      "watch_minutes": 145.6,
+      "watch_minutes": 147.6,
       "watch_ready": true,
       "held": true,
       "spark": [
@@ -1494,7 +1694,7 @@
       "style": "Watched stock",
       "mid": 37.3,
       "change_pct": 1.64,
-      "watch_minutes": 145.6,
+      "watch_minutes": 147.6,
       "watch_ready": true,
       "held": false,
       "spark": [
@@ -1549,7 +1749,7 @@
       "style": "Watched stock",
       "mid": 317.86,
       "change_pct": -0.08,
-      "watch_minutes": 136.9,
+      "watch_minutes": 139.0,
       "watch_ready": true,
       "held": false,
       "spark": [
@@ -1604,7 +1804,7 @@
       "style": "Watched stock",
       "mid": 128.14,
       "change_pct": -2.88,
-      "watch_minutes": 145.6,
+      "watch_minutes": 147.6,
       "watch_ready": true,
       "held": false,
       "spark": [
@@ -1659,7 +1859,7 @@
       "style": "Watched stock",
       "mid": 1120.1,
       "change_pct": -1.03,
-      "watch_minutes": 136.9,
+      "watch_minutes": 139.0,
       "watch_ready": true,
       "held": false,
       "spark": [
@@ -1714,7 +1914,7 @@
       "style": "Business catalyst / longer hold",
       "mid": 11.53,
       "change_pct": -1.37,
-      "watch_minutes": 145.6,
+      "watch_minutes": 147.6,
       "watch_ready": true,
       "held": true,
       "spark": [
@@ -1769,7 +1969,7 @@
       "style": "Business catalyst / contract win",
       "mid": 142.48,
       "change_pct": -2.95,
-      "watch_minutes": 38.8,
+      "watch_minutes": 40.8,
       "watch_ready": false,
       "held": false,
       "spark": [
@@ -1824,7 +2024,7 @@
       "style": "Watched stock",
       "mid": 366.77,
       "change_pct": -0.7,
-      "watch_minutes": 145.6,
+      "watch_minutes": 147.6,
       "watch_ready": true,
       "held": false,
       "spark": [
@@ -1879,7 +2079,7 @@
       "style": "Watched stock",
       "mid": 167.89,
       "change_pct": -0.73,
-      "watch_minutes": 145.6,
+      "watch_minutes": 147.6,
       "watch_ready": true,
       "held": false,
       "spark": [
@@ -1934,7 +2134,7 @@
       "style": "Sector rotation ETF",
       "mid": 44.29,
       "change_pct": -1.29,
-      "watch_minutes": 144.9,
+      "watch_minutes": 146.9,
       "watch_ready": true,
       "held": true,
       "spark": [
@@ -1989,7 +2189,7 @@
       "style": "Watched stock",
       "mid": 43.0,
       "change_pct": -1.35,
-      "watch_minutes": 145.6,
+      "watch_minutes": 147.6,
       "watch_ready": true,
       "held": false,
       "spark": [
@@ -2044,7 +2244,7 @@
       "style": "Watched stock",
       "mid": 180.7,
       "change_pct": -0.56,
-      "watch_minutes": 145.6,
+      "watch_minutes": 147.6,
       "watch_ready": true,
       "held": false,
       "spark": [
@@ -2099,7 +2299,7 @@
       "style": "Watched stock",
       "mid": 117.68,
       "change_pct": -0.62,
-      "watch_minutes": 62.3,
+      "watch_minutes": 64.3,
       "watch_ready": true,
       "held": false,
       "spark": [
@@ -2156,7 +2356,7 @@
       "style": "Post-earnings drift on pullback",
       "mid": 184.36,
       "change_pct": -2.69,
-      "watch_minutes": 145.6,
+      "watch_minutes": 147.6,
       "watch_ready": true,
       "held": true,
       "spark": [
@@ -2211,7 +2411,7 @@
       "style": "Event-driven index inclusion",
       "mid": 13.39,
       "change_pct": -0.89,
-      "watch_minutes": 145.6,
+      "watch_minutes": 147.6,
       "watch_ready": true,
       "held": true,
       "spark": [
@@ -2266,7 +2466,7 @@
       "style": "Watched stock",
       "mid": 85.99,
       "change_pct": -1.6,
-      "watch_minutes": 145.6,
+      "watch_minutes": 147.6,
       "watch_ready": true,
       "held": false,
       "spark": [
@@ -2321,7 +2521,7 @@
       "style": "Event-driven spin-off",
       "mid": 118.06,
       "change_pct": -0.14,
-      "watch_minutes": 145.6,
+      "watch_minutes": 147.6,
       "watch_ready": true,
       "held": true,
       "spark": [
@@ -2376,7 +2576,7 @@
       "style": "Thematic sector rotation ETF",
       "mid": 74.83,
       "change_pct": -0.28,
-      "watch_minutes": 145.6,
+      "watch_minutes": 147.6,
       "watch_ready": true,
       "held": true,
       "spark": [
@@ -2431,7 +2631,7 @@
       "style": "Watched stock",
       "mid": 37.3,
       "change_pct": 1.64,
-      "watch_minutes": 145.6,
+      "watch_minutes": 147.6,
       "watch_ready": true,
       "held": false,
       "spark": [
@@ -2486,7 +2686,7 @@
       "style": "Watched stock",
       "mid": 317.86,
       "change_pct": -0.08,
-      "watch_minutes": 136.9,
+      "watch_minutes": 139.0,
       "watch_ready": true,
       "held": false,
       "spark": [
@@ -2541,7 +2741,7 @@
       "style": "Watched stock",
       "mid": 128.14,
       "change_pct": -2.88,
-      "watch_minutes": 145.6,
+      "watch_minutes": 147.6,
       "watch_ready": true,
       "held": false,
       "spark": [
@@ -2596,7 +2796,7 @@
       "style": "Watched stock",
       "mid": 1120.1,
       "change_pct": -1.03,
-      "watch_minutes": 136.9,
+      "watch_minutes": 139.0,
       "watch_ready": true,
       "held": false,
       "spark": [
@@ -2651,7 +2851,7 @@
       "style": "Business catalyst / longer hold",
       "mid": 11.53,
       "change_pct": -1.37,
-      "watch_minutes": 145.6,
+      "watch_minutes": 147.6,
       "watch_ready": true,
       "held": true,
       "spark": [
@@ -2706,7 +2906,7 @@
       "style": "Business catalyst / contract win",
       "mid": 142.48,
       "change_pct": -2.95,
-      "watch_minutes": 38.8,
+      "watch_minutes": 40.8,
       "watch_ready": false,
       "held": false,
       "spark": [
@@ -2761,7 +2961,7 @@
       "style": "Watched stock",
       "mid": 366.77,
       "change_pct": -0.7,
-      "watch_minutes": 145.6,
+      "watch_minutes": 147.6,
       "watch_ready": true,
       "held": false,
       "spark": [
@@ -2816,7 +3016,7 @@
       "style": "Watched stock",
       "mid": 167.89,
       "change_pct": -0.73,
-      "watch_minutes": 145.6,
+      "watch_minutes": 147.6,
       "watch_ready": true,
       "held": false,
       "spark": [
@@ -2871,7 +3071,7 @@
       "style": "Sector rotation ETF",
       "mid": 44.29,
       "change_pct": -1.29,
-      "watch_minutes": 144.9,
+      "watch_minutes": 146.9,
       "watch_ready": true,
       "held": true,
       "spark": [
@@ -2926,7 +3126,7 @@
       "style": "Watched stock",
       "mid": 43.0,
       "change_pct": -1.35,
-      "watch_minutes": 145.6,
+      "watch_minutes": 147.6,
       "watch_ready": true,
       "held": false,
       "spark": [
@@ -2981,7 +3181,7 @@
       "style": "Watched stock",
       "mid": 180.7,
       "change_pct": -0.56,
-      "watch_minutes": 145.6,
+      "watch_minutes": 147.6,
       "watch_ready": true,
       "held": false,
       "spark": [
@@ -3036,7 +3236,7 @@
       "style": "Watched stock",
       "mid": 117.68,
       "change_pct": -0.62,
-      "watch_minutes": 62.3,
+      "watch_minutes": 64.3,
       "watch_ready": true,
       "held": false,
       "spark": [
@@ -3362,21 +3562,6 @@
   "wins": 0,
   "losses": 2,
   "equity_history": [
-    {
-      "t": "2026-12-30T00:22:27-08:00",
-      "equity": 24643.7,
-      "unrealized": -308.35
-    },
-    {
-      "t": "2026-12-30T00:23:34-08:00",
-      "equity": 24625.96,
-      "unrealized": -326.07
-    },
-    {
-      "t": "2026-12-30T00:24:41-08:00",
-      "equity": 24625.95,
-      "unrealized": -326.07
-    },
     {
       "t": "2026-12-30T00:25:47-08:00",
       "equity": 24638.34,
@@ -7094,6 +7279,24 @@
     },
     {
       "t": "2026-12-30T14:19:01-08:00",
+      "equity": 23399.13,
+      "unrealized": -14.84,
+      "profits_kept": 0.0
+    },
+    {
+      "t": "2026-12-30T14:20:02-08:00",
+      "equity": 23399.13,
+      "unrealized": -14.84,
+      "profits_kept": 0.0
+    },
+    {
+      "t": "2026-12-30T14:21:02-08:00",
+      "equity": 23399.13,
+      "unrealized": -14.84,
+      "profits_kept": 0.0
+    },
+    {
+      "t": "2026-12-30T14:21:03-08:00",
       "equity": 23399.13,
       "unrealized": -14.84,
       "profits_kept": 0.0
