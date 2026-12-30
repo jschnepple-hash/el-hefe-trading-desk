@@ -37,6 +37,8 @@
     "#lb-graph .lb-delta .lb-tf{color:#7dff8f;margin-left:6px;font-weight:700;}",
     "#lb-graph .lb-delta .lb-when{color:#9dffbf;margin-left:8px;font-weight:500;font-size:12px;}",
     "#lb-graph .lb-up{color:#00ff66;} #lb-graph .lb-down{color:#ff3b5c;}",
+    "#lb-graph .lb-kept{margin-top:8px;font-size:14px;font-weight:700;color:#9dffbf;font-variant-numeric:tabular-nums;}",
+    "#lb-graph .lb-kept b{color:#eafff1;font-size:18px;margin-left:6px;}",
     "#lb-graph .lb-sub{margin-top:4px;font-size:11px;color:#6fbf86;letter-spacing:.2px;}",
     "#lb-graph .lb-chart{position:relative;margin-top:10px;height:230px;touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none;}",
     "#lb-graph svg{display:block;width:100%;height:100%;overflow:visible;}",
@@ -341,6 +343,7 @@
     if (!(ovl.positions > 0) && !(d.bots && d.bots.length)) throw new Error("no open positions detail");
     if (bspCorruptSnapshot(d) && paper.desk && !bspCorruptSnapshot(paper.desk)) return;
     paper.desk = d;
+    renderKept();
     var eq = Math.round(ovl.total * 100) / 100;
     paper.count = ovl.count;
     var t = d.updated_at_iso ? Math.floor(new Date(d.updated_at_iso).getTime() / 1000) : Math.floor(Date.now() / 1000);
@@ -484,6 +487,7 @@
     root.appendChild(row);
     ui.delta = el("div", "lb-delta");
     root.appendChild(ui.delta);
+    ui.kept = el("div", "lb-kept"); ui.kept.id = "lb-profits-kept"; root.appendChild(ui.kept);
     ui.sub = el("div", "lb-sub");
     root.appendChild(ui.sub);
     ui.chart = el("div", "lb-chart");
@@ -758,6 +762,16 @@
     c.addEventListener("touchend", function () { if (lp) { clearTimeout(lp); lp = null; } endScrub(); }, { passive: true });
   }
 
+
+  function renderKept() {
+    if (!ui.kept) return;
+    var d = paper.desk, k = d && d.profits_kept;
+    if (!k || typeof k.total_usd !== "number") { ui.kept.textContent = ""; return; }
+    ui.kept.innerHTML = "";
+    ui.kept.appendChild(document.createTextNode("Profits Kept"));
+    var b = el("b", "", fmtUsd(k.total_usd));
+    ui.kept.appendChild(b);
+  }
 
   // ---- TOTAL VALUE OF OPEN POSITIONS card: bottom-right of Pie Charts & Summary Charts (#12), next to the listings pie ----
   var opRow = null, opUi = {}, opState = { desk: null, px: {}, at: null, err: null };
