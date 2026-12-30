@@ -3,7 +3,7 @@
   "paper_only": true,
   "title": "Hedge Fund Department",
   "subtitle": "Original US Stock & ETF Portfolio \u00b7 1x Buy-Only \u00b7 Paper Only",
-  "updated_at": "2026-12-30T14:29:06-08:00",
+  "updated_at": "2026-12-30T14:34:09-08:00",
   "source": "Live public US stock & ETF quotes (Yahoo Finance); zero crypto, zero perps, zero leverage.",
   "market_open": false,
   "market_status": "US Market Closed (After Hours)",
@@ -90,11 +90,19 @@
       "scheduled_exits": [
         {
           "id": "anf-pre-earnings",
-          "date": null,
+          "date": "2027-03-02",
           "fraction": 1.0,
           "timing": "close",
-          "status": "awaiting announced date",
-          "reason": "special exit: exit before Q4 earnings release"
+          "status": "scheduled",
+          "reason": "special exit: exit before ANF earnings release",
+          "kind": "earnings",
+          "event_date": "2027-03-03",
+          "date_status": "estimated",
+          "sources": [
+            "https://www.nextearningsdate.com/anf.html",
+            "https://www.coinglass.com/stocks/ANF/calendar"
+          ],
+          "note": "Projected calendar date checked Dec 30, 2026; update event_date and date_status if the company announces a different date."
         },
         {
           "id": "max-hold",
@@ -105,6 +113,7 @@
           "reason": "maximum holding period of 40 trading days reached"
         }
       ],
+      "max_hold_exit_date": "2027-02-26",
       "opened_at": "2026-12-30T12:54:00-08:00",
       "spark": [
         192.2,
@@ -149,13 +158,17 @@
         184.36
       ],
       "pipeline_proof": {
-        "finder": "ORACLE",
+        "provenance": "setup",
+        "bootstrap": true,
+        "written_by": "setup worker for the Dec 30, 2026 stock-portfolio switch",
+        "finder": "SETUP",
         "originated_by": "GUARD",
-        "math_reviewer": "ORACLE",
+        "math_reviewer": "SETUP",
         "math_E": 0.029569,
-        "judge_why": "PASS \u2014 strong fundamental momentum on a pullback with strict pre-earnings exit rule.",
-        "banker_at": "2026-12-30T12:01:23-08:00",
-        "sniper_at": "2026-12-30T12:01:23-08:00"
+        "setup_review_why": "strong fundamental momentum on a pullback with strict pre-earnings exit rule.",
+        "judge_why": "No JUDGE verdict; initial setup check only.",
+        "setup_at": "2026-12-30T12:01:23-08:00",
+        "note": "Existing paper position retained; provenance corrected without closing or changing it."
       }
     },
     {
@@ -209,7 +222,28 @@
           "fraction": 0.35,
           "timing": "close",
           "status": "scheduled",
-          "reason": "special exit: sell first piece before Jan 4, 2027 close"
+          "reason": "special exit: sell first piece before Jan 4, 2027 close",
+          "kind": "index_inclusion",
+          "date_status": "confirmed",
+          "sources": [
+            "https://press.spglobal.com/2026-12-28-C-O-R-R-E-C-T-I-O-N-S-P-Dow-Jones-Indices"
+          ]
+        },
+        {
+          "id": "avah-pre-earnings",
+          "date": "2027-03-10",
+          "fraction": 1.0,
+          "timing": "close",
+          "status": "scheduled",
+          "reason": "special exit: exit before AVAH earnings release",
+          "kind": "earnings",
+          "event_date": "2027-03-11",
+          "date_status": "estimated",
+          "sources": [
+            "https://www.coinglass.com/stocks/AVAH/calendar",
+            "https://www.nextearningsdate.com/avah.html"
+          ],
+          "note": "Projected calendar date checked Dec 30, 2026; update event_date and date_status if the company announces a different date. Calendars differ (Mar 11 and Mar 18, 2027); the earlier date is used."
         },
         {
           "id": "max-hold",
@@ -220,6 +254,7 @@
           "reason": "maximum holding period of 40 trading days reached"
         }
       ],
+      "max_hold_exit_date": "2027-02-26",
       "opened_at": "2026-12-30T12:54:00-08:00",
       "spark": [
         13.345,
@@ -264,13 +299,17 @@
         13.39
       ],
       "pipeline_proof": {
-        "finder": "ORACLE",
+        "provenance": "setup",
+        "bootstrap": true,
+        "written_by": "setup worker for the Dec 30, 2026 stock-portfolio switch",
+        "finder": "SETUP",
         "originated_by": "GUARD",
-        "math_reviewer": "ORACLE",
+        "math_reviewer": "SETUP",
         "math_E": 0.02463,
-        "judge_why": "PASS \u2014 confirmed Jan 5 index inclusion backed by raised guidance; early partial take-profit mitigates post-add fade.",
-        "banker_at": "2026-12-30T12:01:23-08:00",
-        "sniper_at": "2026-12-30T12:01:23-08:00"
+        "setup_review_why": "confirmed Jan 5 index inclusion backed by raised guidance; early partial take-profit mitigates post-add fade.",
+        "judge_why": "No JUDGE verdict; initial setup check only.",
+        "setup_at": "2026-12-30T12:01:23-08:00",
+        "note": "Existing paper position retained; provenance corrected without closing or changing it."
       }
     },
     {
@@ -340,7 +379,25 @@
           "fraction": 1.0,
           "timing": "close",
           "status": "scheduled",
-          "reason": "special exit: Motion ex-distribution date unannounced by Jan 29, 2027 close"
+          "reason": "special exit: Motion ex-distribution date unannounced by Jan 29, 2027 close",
+          "kind": "spinoff_fallback",
+          "date_status": "planned"
+        },
+        {
+          "id": "gpc-pre-earnings",
+          "date": "2027-02-12",
+          "fraction": 1.0,
+          "timing": "close",
+          "status": "scheduled",
+          "reason": "special exit: exit before GPC earnings release",
+          "kind": "earnings",
+          "event_date": "2027-02-16",
+          "date_status": "estimated",
+          "sources": [
+            "https://www.nextearningsdate.com/gpc.html",
+            "https://www.coinglass.com/stocks/GPC/calendar"
+          ],
+          "note": "Projected calendar date checked Dec 30, 2026; update event_date and date_status if the company announces a different date."
         },
         {
           "id": "max-hold",
@@ -351,6 +408,7 @@
           "reason": "maximum holding period of 60 trading days reached"
         }
       ],
+      "max_hold_exit_date": "2027-03-29",
       "opened_at": "2026-12-30T12:54:00-08:00",
       "spark": [
         119.035,
@@ -395,13 +453,17 @@
         118.06
       ],
       "pipeline_proof": {
-        "finder": "ORACLE",
+        "provenance": "setup",
+        "bootstrap": true,
+        "written_by": "setup worker for the Dec 30, 2026 stock-portfolio switch",
+        "finder": "SETUP",
         "originated_by": "GUARD",
-        "math_reviewer": "ORACLE",
+        "math_reviewer": "SETUP",
         "math_E": 0.022862,
-        "judge_why": "PASS \u2014 clear dated spin-off catalyst with pre-ex-date exit rule and defined 6.8% downside.",
-        "banker_at": "2026-12-30T12:01:23-08:00",
-        "sniper_at": "2026-12-30T12:01:23-08:00"
+        "setup_review_why": "clear dated spin-off catalyst with pre-ex-date exit rule and defined 6.8% downside.",
+        "judge_why": "No JUDGE verdict; initial setup check only.",
+        "setup_at": "2026-12-30T12:01:23-08:00",
+        "note": "Existing paper position retained; provenance corrected without closing or changing it."
       }
     },
     {
@@ -458,6 +520,7 @@
           "reason": "maximum holding period of 60 trading days reached"
         }
       ],
+      "max_hold_exit_date": "2027-03-29",
       "opened_at": "2026-12-30T12:54:00-08:00",
       "spark": [
         74.985,
@@ -502,13 +565,17 @@
         74.83
       ],
       "pipeline_proof": {
-        "finder": "ORACLE",
-        "originated_by": "ORACLE",
-        "math_reviewer": "GUARD",
+        "provenance": "setup",
+        "bootstrap": true,
+        "written_by": "setup worker for the Dec 30, 2026 stock-portfolio switch",
+        "finder": "SETUP",
+        "originated_by": "SETUP",
+        "math_reviewer": "SETUP",
         "math_E": 0.025863,
-        "judge_why": "PASS \u2014 high-quality industrial/defense diversification with strong 63d trend and tight 6% stop.",
-        "banker_at": "2026-12-30T12:01:23-08:00",
-        "sniper_at": "2026-12-30T12:01:23-08:00"
+        "setup_review_why": "high-quality industrial/defense diversification with strong 63d trend and tight 6% stop.",
+        "judge_why": "No JUDGE verdict; initial setup check only.",
+        "setup_at": "2026-12-30T12:01:23-08:00",
+        "note": "Existing paper position retained; provenance corrected without closing or changing it."
       }
     },
     {
@@ -557,6 +624,22 @@
       "special_exit": null,
       "scheduled_exits": [
         {
+          "id": "vg-pre-earnings",
+          "date": "2027-02-26",
+          "fraction": 1.0,
+          "timing": "close",
+          "status": "scheduled",
+          "reason": "special exit: exit before VG earnings release",
+          "kind": "earnings",
+          "event_date": "2027-03-01",
+          "date_status": "estimated",
+          "sources": [
+            "https://www.nextearningsdate.com/vg.html",
+            "https://www.coinglass.com/stocks/VG/calendar"
+          ],
+          "note": "Projected calendar date checked Dec 30, 2026; update event_date and date_status if the company announces a different date."
+        },
+        {
           "id": "max-hold",
           "date": "2027-03-29",
           "fraction": 1.0,
@@ -565,6 +648,7 @@
           "reason": "maximum holding period of 60 trading days reached"
         }
       ],
+      "max_hold_exit_date": "2027-03-29",
       "opened_at": "2026-12-30T12:54:00-08:00",
       "spark": [
         11.745,
@@ -609,13 +693,17 @@
         11.53
       ],
       "pipeline_proof": {
-        "finder": "ORACLE",
+        "provenance": "setup",
+        "bootstrap": true,
+        "written_by": "setup worker for the Dec 30, 2026 stock-portfolio switch",
+        "finder": "SETUP",
         "originated_by": "GUARD",
-        "math_reviewer": "ORACLE",
+        "math_reviewer": "SETUP",
         "math_E": 0.02572,
-        "judge_why": "PASS \u2014 asymmetric risk/reward with hard $10.20 stop and real contracted backlog.",
-        "banker_at": "2026-12-30T12:01:23-08:00",
-        "sniper_at": "2026-12-30T12:01:23-08:00"
+        "setup_review_why": "asymmetric risk/reward with hard $10.20 stop and real contracted backlog.",
+        "judge_why": "No JUDGE verdict; initial setup check only.",
+        "setup_at": "2026-12-30T12:01:23-08:00",
+        "note": "Existing paper position retained; provenance corrected without closing or changing it."
       }
     },
     {
@@ -672,6 +760,7 @@
           "reason": "maximum holding period of 60 trading days reached"
         }
       ],
+      "max_hold_exit_date": "2027-03-29",
       "opened_at": "2026-12-30T12:55:00-08:00",
       "spark": [
         44.915,
@@ -716,13 +805,17 @@
         44.29
       ],
       "pipeline_proof": {
-        "finder": "ORACLE",
-        "originated_by": "ORACLE",
-        "math_reviewer": "GUARD",
+        "provenance": "setup",
+        "bootstrap": true,
+        "written_by": "setup worker for the Dec 30, 2026 stock-portfolio switch",
+        "finder": "SETUP",
+        "originated_by": "SETUP",
+        "math_reviewer": "SETUP",
         "math_E": 0.024282,
-        "judge_why": "PASS \u2014 clean sector-rotation ETF that diversifies portfolio away from cyclical single stocks.",
-        "banker_at": "2026-12-30T12:01:23-08:00",
-        "sniper_at": "2026-12-30T12:01:23-08:00"
+        "setup_review_why": "clean sector-rotation ETF that diversifies portfolio away from cyclical single stocks.",
+        "judge_why": "No JUDGE verdict; initial setup check only.",
+        "setup_at": "2026-12-30T12:01:23-08:00",
+        "note": "Existing paper position retained; provenance corrected without closing or changing it."
       }
     }
   ],
@@ -773,11 +866,19 @@
       "scheduled_exits": [
         {
           "id": "anf-pre-earnings",
-          "date": null,
+          "date": "2027-03-02",
           "fraction": 1.0,
           "timing": "close",
-          "status": "awaiting announced date",
-          "reason": "special exit: exit before Q4 earnings release"
+          "status": "scheduled",
+          "reason": "special exit: exit before ANF earnings release",
+          "kind": "earnings",
+          "event_date": "2027-03-03",
+          "date_status": "estimated",
+          "sources": [
+            "https://www.nextearningsdate.com/anf.html",
+            "https://www.coinglass.com/stocks/ANF/calendar"
+          ],
+          "note": "Projected calendar date checked Dec 30, 2026; update event_date and date_status if the company announces a different date."
         },
         {
           "id": "max-hold",
@@ -788,6 +889,7 @@
           "reason": "maximum holding period of 40 trading days reached"
         }
       ],
+      "max_hold_exit_date": "2027-02-26",
       "opened_at": "2026-12-30T12:54:00-08:00",
       "spark": [
         192.2,
@@ -832,13 +934,17 @@
         184.36
       ],
       "pipeline_proof": {
-        "finder": "ORACLE",
+        "provenance": "setup",
+        "bootstrap": true,
+        "written_by": "setup worker for the Dec 30, 2026 stock-portfolio switch",
+        "finder": "SETUP",
         "originated_by": "GUARD",
-        "math_reviewer": "ORACLE",
+        "math_reviewer": "SETUP",
         "math_E": 0.029569,
-        "judge_why": "PASS \u2014 strong fundamental momentum on a pullback with strict pre-earnings exit rule.",
-        "banker_at": "2026-12-30T12:01:23-08:00",
-        "sniper_at": "2026-12-30T12:01:23-08:00"
+        "setup_review_why": "strong fundamental momentum on a pullback with strict pre-earnings exit rule.",
+        "judge_why": "No JUDGE verdict; initial setup check only.",
+        "setup_at": "2026-12-30T12:01:23-08:00",
+        "note": "Existing paper position retained; provenance corrected without closing or changing it."
       }
     },
     {
@@ -892,7 +998,28 @@
           "fraction": 0.35,
           "timing": "close",
           "status": "scheduled",
-          "reason": "special exit: sell first piece before Jan 4, 2027 close"
+          "reason": "special exit: sell first piece before Jan 4, 2027 close",
+          "kind": "index_inclusion",
+          "date_status": "confirmed",
+          "sources": [
+            "https://press.spglobal.com/2026-12-28-C-O-R-R-E-C-T-I-O-N-S-P-Dow-Jones-Indices"
+          ]
+        },
+        {
+          "id": "avah-pre-earnings",
+          "date": "2027-03-10",
+          "fraction": 1.0,
+          "timing": "close",
+          "status": "scheduled",
+          "reason": "special exit: exit before AVAH earnings release",
+          "kind": "earnings",
+          "event_date": "2027-03-11",
+          "date_status": "estimated",
+          "sources": [
+            "https://www.coinglass.com/stocks/AVAH/calendar",
+            "https://www.nextearningsdate.com/avah.html"
+          ],
+          "note": "Projected calendar date checked Dec 30, 2026; update event_date and date_status if the company announces a different date. Calendars differ (Mar 11 and Mar 18, 2027); the earlier date is used."
         },
         {
           "id": "max-hold",
@@ -903,6 +1030,7 @@
           "reason": "maximum holding period of 40 trading days reached"
         }
       ],
+      "max_hold_exit_date": "2027-02-26",
       "opened_at": "2026-12-30T12:54:00-08:00",
       "spark": [
         13.345,
@@ -947,13 +1075,17 @@
         13.39
       ],
       "pipeline_proof": {
-        "finder": "ORACLE",
+        "provenance": "setup",
+        "bootstrap": true,
+        "written_by": "setup worker for the Dec 30, 2026 stock-portfolio switch",
+        "finder": "SETUP",
         "originated_by": "GUARD",
-        "math_reviewer": "ORACLE",
+        "math_reviewer": "SETUP",
         "math_E": 0.02463,
-        "judge_why": "PASS \u2014 confirmed Jan 5 index inclusion backed by raised guidance; early partial take-profit mitigates post-add fade.",
-        "banker_at": "2026-12-30T12:01:23-08:00",
-        "sniper_at": "2026-12-30T12:01:23-08:00"
+        "setup_review_why": "confirmed Jan 5 index inclusion backed by raised guidance; early partial take-profit mitigates post-add fade.",
+        "judge_why": "No JUDGE verdict; initial setup check only.",
+        "setup_at": "2026-12-30T12:01:23-08:00",
+        "note": "Existing paper position retained; provenance corrected without closing or changing it."
       }
     },
     {
@@ -1023,7 +1155,25 @@
           "fraction": 1.0,
           "timing": "close",
           "status": "scheduled",
-          "reason": "special exit: Motion ex-distribution date unannounced by Jan 29, 2027 close"
+          "reason": "special exit: Motion ex-distribution date unannounced by Jan 29, 2027 close",
+          "kind": "spinoff_fallback",
+          "date_status": "planned"
+        },
+        {
+          "id": "gpc-pre-earnings",
+          "date": "2027-02-12",
+          "fraction": 1.0,
+          "timing": "close",
+          "status": "scheduled",
+          "reason": "special exit: exit before GPC earnings release",
+          "kind": "earnings",
+          "event_date": "2027-02-16",
+          "date_status": "estimated",
+          "sources": [
+            "https://www.nextearningsdate.com/gpc.html",
+            "https://www.coinglass.com/stocks/GPC/calendar"
+          ],
+          "note": "Projected calendar date checked Dec 30, 2026; update event_date and date_status if the company announces a different date."
         },
         {
           "id": "max-hold",
@@ -1034,6 +1184,7 @@
           "reason": "maximum holding period of 60 trading days reached"
         }
       ],
+      "max_hold_exit_date": "2027-03-29",
       "opened_at": "2026-12-30T12:54:00-08:00",
       "spark": [
         119.035,
@@ -1078,13 +1229,17 @@
         118.06
       ],
       "pipeline_proof": {
-        "finder": "ORACLE",
+        "provenance": "setup",
+        "bootstrap": true,
+        "written_by": "setup worker for the Dec 30, 2026 stock-portfolio switch",
+        "finder": "SETUP",
         "originated_by": "GUARD",
-        "math_reviewer": "ORACLE",
+        "math_reviewer": "SETUP",
         "math_E": 0.022862,
-        "judge_why": "PASS \u2014 clear dated spin-off catalyst with pre-ex-date exit rule and defined 6.8% downside.",
-        "banker_at": "2026-12-30T12:01:23-08:00",
-        "sniper_at": "2026-12-30T12:01:23-08:00"
+        "setup_review_why": "clear dated spin-off catalyst with pre-ex-date exit rule and defined 6.8% downside.",
+        "judge_why": "No JUDGE verdict; initial setup check only.",
+        "setup_at": "2026-12-30T12:01:23-08:00",
+        "note": "Existing paper position retained; provenance corrected without closing or changing it."
       }
     },
     {
@@ -1141,6 +1296,7 @@
           "reason": "maximum holding period of 60 trading days reached"
         }
       ],
+      "max_hold_exit_date": "2027-03-29",
       "opened_at": "2026-12-30T12:54:00-08:00",
       "spark": [
         74.985,
@@ -1185,13 +1341,17 @@
         74.83
       ],
       "pipeline_proof": {
-        "finder": "ORACLE",
-        "originated_by": "ORACLE",
-        "math_reviewer": "GUARD",
+        "provenance": "setup",
+        "bootstrap": true,
+        "written_by": "setup worker for the Dec 30, 2026 stock-portfolio switch",
+        "finder": "SETUP",
+        "originated_by": "SETUP",
+        "math_reviewer": "SETUP",
         "math_E": 0.025863,
-        "judge_why": "PASS \u2014 high-quality industrial/defense diversification with strong 63d trend and tight 6% stop.",
-        "banker_at": "2026-12-30T12:01:23-08:00",
-        "sniper_at": "2026-12-30T12:01:23-08:00"
+        "setup_review_why": "high-quality industrial/defense diversification with strong 63d trend and tight 6% stop.",
+        "judge_why": "No JUDGE verdict; initial setup check only.",
+        "setup_at": "2026-12-30T12:01:23-08:00",
+        "note": "Existing paper position retained; provenance corrected without closing or changing it."
       }
     },
     {
@@ -1240,6 +1400,22 @@
       "special_exit": null,
       "scheduled_exits": [
         {
+          "id": "vg-pre-earnings",
+          "date": "2027-02-26",
+          "fraction": 1.0,
+          "timing": "close",
+          "status": "scheduled",
+          "reason": "special exit: exit before VG earnings release",
+          "kind": "earnings",
+          "event_date": "2027-03-01",
+          "date_status": "estimated",
+          "sources": [
+            "https://www.nextearningsdate.com/vg.html",
+            "https://www.coinglass.com/stocks/VG/calendar"
+          ],
+          "note": "Projected calendar date checked Dec 30, 2026; update event_date and date_status if the company announces a different date."
+        },
+        {
           "id": "max-hold",
           "date": "2027-03-29",
           "fraction": 1.0,
@@ -1248,6 +1424,7 @@
           "reason": "maximum holding period of 60 trading days reached"
         }
       ],
+      "max_hold_exit_date": "2027-03-29",
       "opened_at": "2026-12-30T12:54:00-08:00",
       "spark": [
         11.745,
@@ -1292,13 +1469,17 @@
         11.53
       ],
       "pipeline_proof": {
-        "finder": "ORACLE",
+        "provenance": "setup",
+        "bootstrap": true,
+        "written_by": "setup worker for the Dec 30, 2026 stock-portfolio switch",
+        "finder": "SETUP",
         "originated_by": "GUARD",
-        "math_reviewer": "ORACLE",
+        "math_reviewer": "SETUP",
         "math_E": 0.02572,
-        "judge_why": "PASS \u2014 asymmetric risk/reward with hard $10.20 stop and real contracted backlog.",
-        "banker_at": "2026-12-30T12:01:23-08:00",
-        "sniper_at": "2026-12-30T12:01:23-08:00"
+        "setup_review_why": "asymmetric risk/reward with hard $10.20 stop and real contracted backlog.",
+        "judge_why": "No JUDGE verdict; initial setup check only.",
+        "setup_at": "2026-12-30T12:01:23-08:00",
+        "note": "Existing paper position retained; provenance corrected without closing or changing it."
       }
     },
     {
@@ -1355,6 +1536,7 @@
           "reason": "maximum holding period of 60 trading days reached"
         }
       ],
+      "max_hold_exit_date": "2027-03-29",
       "opened_at": "2026-12-30T12:55:00-08:00",
       "spark": [
         44.915,
@@ -1399,13 +1581,17 @@
         44.29
       ],
       "pipeline_proof": {
-        "finder": "ORACLE",
-        "originated_by": "ORACLE",
-        "math_reviewer": "GUARD",
+        "provenance": "setup",
+        "bootstrap": true,
+        "written_by": "setup worker for the Dec 30, 2026 stock-portfolio switch",
+        "finder": "SETUP",
+        "originated_by": "SETUP",
+        "math_reviewer": "SETUP",
         "math_E": 0.024282,
-        "judge_why": "PASS \u2014 clean sector-rotation ETF that diversifies portfolio away from cyclical single stocks.",
-        "banker_at": "2026-12-30T12:01:23-08:00",
-        "sniper_at": "2026-12-30T12:01:23-08:00"
+        "setup_review_why": "clean sector-rotation ETF that diversifies portfolio away from cyclical single stocks.",
+        "judge_why": "No JUDGE verdict; initial setup check only.",
+        "setup_at": "2026-12-30T12:01:23-08:00",
+        "note": "Existing paper position retained; provenance corrected without closing or changing it."
       }
     }
   ],
@@ -1419,7 +1605,7 @@
       "style": "Post-earnings drift on pullback",
       "mid": 184.36,
       "change_pct": -2.69,
-      "watch_minutes": 155.7,
+      "watch_minutes": 160.7,
       "watch_ready": true,
       "held": true,
       "spark": [
@@ -1474,7 +1660,7 @@
       "style": "Event-driven index inclusion",
       "mid": 13.39,
       "change_pct": -0.89,
-      "watch_minutes": 155.7,
+      "watch_minutes": 160.7,
       "watch_ready": true,
       "held": true,
       "spark": [
@@ -1529,7 +1715,7 @@
       "style": "Watched stock",
       "mid": 85.99,
       "change_pct": -1.6,
-      "watch_minutes": 155.7,
+      "watch_minutes": 160.7,
       "watch_ready": true,
       "held": false,
       "spark": [
@@ -1584,7 +1770,7 @@
       "style": "Event-driven spin-off",
       "mid": 118.06,
       "change_pct": -0.14,
-      "watch_minutes": 155.7,
+      "watch_minutes": 160.7,
       "watch_ready": true,
       "held": true,
       "spark": [
@@ -1639,7 +1825,7 @@
       "style": "Thematic sector rotation ETF",
       "mid": 74.83,
       "change_pct": -0.28,
-      "watch_minutes": 155.7,
+      "watch_minutes": 160.7,
       "watch_ready": true,
       "held": true,
       "spark": [
@@ -1694,7 +1880,7 @@
       "style": "Watched stock",
       "mid": 37.3,
       "change_pct": 1.64,
-      "watch_minutes": 155.7,
+      "watch_minutes": 160.7,
       "watch_ready": true,
       "held": false,
       "spark": [
@@ -1749,7 +1935,7 @@
       "style": "Watched stock",
       "mid": 317.86,
       "change_pct": -0.08,
-      "watch_minutes": 147.0,
+      "watch_minutes": 152.1,
       "watch_ready": true,
       "held": false,
       "spark": [
@@ -1804,7 +1990,7 @@
       "style": "Watched stock",
       "mid": 128.14,
       "change_pct": -2.88,
-      "watch_minutes": 155.7,
+      "watch_minutes": 160.7,
       "watch_ready": true,
       "held": false,
       "spark": [
@@ -1859,7 +2045,7 @@
       "style": "Watched stock",
       "mid": 1120.1,
       "change_pct": -1.03,
-      "watch_minutes": 147.0,
+      "watch_minutes": 152.1,
       "watch_ready": true,
       "held": false,
       "spark": [
@@ -1914,7 +2100,7 @@
       "style": "Business catalyst / longer hold",
       "mid": 11.53,
       "change_pct": -1.37,
-      "watch_minutes": 155.7,
+      "watch_minutes": 160.7,
       "watch_ready": true,
       "held": true,
       "spark": [
@@ -1969,7 +2155,7 @@
       "style": "Business catalyst / contract win",
       "mid": 142.48,
       "change_pct": -2.95,
-      "watch_minutes": 48.8,
+      "watch_minutes": 53.9,
       "watch_ready": false,
       "held": false,
       "spark": [
@@ -2024,7 +2210,7 @@
       "style": "Watched stock",
       "mid": 366.77,
       "change_pct": -0.7,
-      "watch_minutes": 155.7,
+      "watch_minutes": 160.7,
       "watch_ready": true,
       "held": false,
       "spark": [
@@ -2079,7 +2265,7 @@
       "style": "Watched stock",
       "mid": 167.89,
       "change_pct": -0.73,
-      "watch_minutes": 155.7,
+      "watch_minutes": 160.7,
       "watch_ready": true,
       "held": false,
       "spark": [
@@ -2134,7 +2320,7 @@
       "style": "Sector rotation ETF",
       "mid": 44.29,
       "change_pct": -1.29,
-      "watch_minutes": 155.0,
+      "watch_minutes": 160.0,
       "watch_ready": true,
       "held": true,
       "spark": [
@@ -2189,7 +2375,7 @@
       "style": "Watched stock",
       "mid": 43.0,
       "change_pct": -1.35,
-      "watch_minutes": 155.7,
+      "watch_minutes": 160.7,
       "watch_ready": true,
       "held": false,
       "spark": [
@@ -2244,7 +2430,7 @@
       "style": "Watched stock",
       "mid": 180.7,
       "change_pct": -0.56,
-      "watch_minutes": 155.7,
+      "watch_minutes": 160.7,
       "watch_ready": true,
       "held": false,
       "spark": [
@@ -2299,7 +2485,7 @@
       "style": "Watched stock",
       "mid": 117.68,
       "change_pct": -0.62,
-      "watch_minutes": 72.4,
+      "watch_minutes": 77.4,
       "watch_ready": true,
       "held": false,
       "spark": [
@@ -2356,7 +2542,7 @@
       "style": "Post-earnings drift on pullback",
       "mid": 184.36,
       "change_pct": -2.69,
-      "watch_minutes": 155.7,
+      "watch_minutes": 160.7,
       "watch_ready": true,
       "held": true,
       "spark": [
@@ -2411,7 +2597,7 @@
       "style": "Event-driven index inclusion",
       "mid": 13.39,
       "change_pct": -0.89,
-      "watch_minutes": 155.7,
+      "watch_minutes": 160.7,
       "watch_ready": true,
       "held": true,
       "spark": [
@@ -2466,7 +2652,7 @@
       "style": "Watched stock",
       "mid": 85.99,
       "change_pct": -1.6,
-      "watch_minutes": 155.7,
+      "watch_minutes": 160.7,
       "watch_ready": true,
       "held": false,
       "spark": [
@@ -2521,7 +2707,7 @@
       "style": "Event-driven spin-off",
       "mid": 118.06,
       "change_pct": -0.14,
-      "watch_minutes": 155.7,
+      "watch_minutes": 160.7,
       "watch_ready": true,
       "held": true,
       "spark": [
@@ -2576,7 +2762,7 @@
       "style": "Thematic sector rotation ETF",
       "mid": 74.83,
       "change_pct": -0.28,
-      "watch_minutes": 155.7,
+      "watch_minutes": 160.7,
       "watch_ready": true,
       "held": true,
       "spark": [
@@ -2631,7 +2817,7 @@
       "style": "Watched stock",
       "mid": 37.3,
       "change_pct": 1.64,
-      "watch_minutes": 155.7,
+      "watch_minutes": 160.7,
       "watch_ready": true,
       "held": false,
       "spark": [
@@ -2686,7 +2872,7 @@
       "style": "Watched stock",
       "mid": 317.86,
       "change_pct": -0.08,
-      "watch_minutes": 147.0,
+      "watch_minutes": 152.1,
       "watch_ready": true,
       "held": false,
       "spark": [
@@ -2741,7 +2927,7 @@
       "style": "Watched stock",
       "mid": 128.14,
       "change_pct": -2.88,
-      "watch_minutes": 155.7,
+      "watch_minutes": 160.7,
       "watch_ready": true,
       "held": false,
       "spark": [
@@ -2796,7 +2982,7 @@
       "style": "Watched stock",
       "mid": 1120.1,
       "change_pct": -1.03,
-      "watch_minutes": 147.0,
+      "watch_minutes": 152.1,
       "watch_ready": true,
       "held": false,
       "spark": [
@@ -2851,7 +3037,7 @@
       "style": "Business catalyst / longer hold",
       "mid": 11.53,
       "change_pct": -1.37,
-      "watch_minutes": 155.7,
+      "watch_minutes": 160.7,
       "watch_ready": true,
       "held": true,
       "spark": [
@@ -2906,7 +3092,7 @@
       "style": "Business catalyst / contract win",
       "mid": 142.48,
       "change_pct": -2.95,
-      "watch_minutes": 48.8,
+      "watch_minutes": 53.9,
       "watch_ready": false,
       "held": false,
       "spark": [
@@ -2961,7 +3147,7 @@
       "style": "Watched stock",
       "mid": 366.77,
       "change_pct": -0.7,
-      "watch_minutes": 155.7,
+      "watch_minutes": 160.7,
       "watch_ready": true,
       "held": false,
       "spark": [
@@ -3016,7 +3202,7 @@
       "style": "Watched stock",
       "mid": 167.89,
       "change_pct": -0.73,
-      "watch_minutes": 155.7,
+      "watch_minutes": 160.7,
       "watch_ready": true,
       "held": false,
       "spark": [
@@ -3071,7 +3257,7 @@
       "style": "Sector rotation ETF",
       "mid": 44.29,
       "change_pct": -1.29,
-      "watch_minutes": 155.0,
+      "watch_minutes": 160.0,
       "watch_ready": true,
       "held": true,
       "spark": [
@@ -3126,7 +3312,7 @@
       "style": "Watched stock",
       "mid": 43.0,
       "change_pct": -1.35,
-      "watch_minutes": 155.7,
+      "watch_minutes": 160.7,
       "watch_ready": true,
       "held": false,
       "spark": [
@@ -3181,7 +3367,7 @@
       "style": "Watched stock",
       "mid": 180.7,
       "change_pct": -0.56,
-      "watch_minutes": 155.7,
+      "watch_minutes": 160.7,
       "watch_ready": true,
       "held": false,
       "spark": [
@@ -3236,7 +3422,7 @@
       "style": "Watched stock",
       "mid": 117.68,
       "change_pct": -0.62,
-      "watch_minutes": 72.4,
+      "watch_minutes": 77.4,
       "watch_ready": true,
       "held": false,
       "spark": [
@@ -3562,36 +3748,6 @@
   "wins": 0,
   "losses": 2,
   "equity_history": [
-    {
-      "t": "2026-12-30T00:34:43-08:00",
-      "equity": 24647.1,
-      "unrealized": -304.8
-    },
-    {
-      "t": "2026-12-30T00:37:09-08:00",
-      "equity": 24632.9,
-      "unrealized": -318.98
-    },
-    {
-      "t": "2026-12-30T00:39:00-08:00",
-      "equity": 24654.14,
-      "unrealized": -297.71
-    },
-    {
-      "t": "2026-12-30T00:40:08-08:00",
-      "equity": 24654.13,
-      "unrealized": -297.71
-    },
-    {
-      "t": "2026-12-30T00:41:14-08:00",
-      "equity": 24664.75,
-      "unrealized": -287.08
-    },
-    {
-      "t": "2026-12-30T00:42:21-08:00",
-      "equity": 24682.46,
-      "unrealized": -269.36
-    },
     {
       "t": "2026-12-30T00:43:27-08:00",
       "equity": 24753.33,
@@ -7308,6 +7464,42 @@
       "equity": 23399.13,
       "unrealized": -14.84,
       "profits_kept": 0.0
+    },
+    {
+      "t": "2026-12-30T14:30:06-08:00",
+      "equity": 23399.13,
+      "unrealized": -14.84,
+      "profits_kept": 0.0
+    },
+    {
+      "t": "2026-12-30T14:31:07-08:00",
+      "equity": 23399.13,
+      "unrealized": -14.84,
+      "profits_kept": 0.0
+    },
+    {
+      "t": "2026-12-30T14:32:07-08:00",
+      "equity": 23399.13,
+      "unrealized": -14.84,
+      "profits_kept": 0.0
+    },
+    {
+      "t": "2026-12-30T14:33:07-08:00",
+      "equity": 23399.13,
+      "unrealized": -14.84,
+      "profits_kept": 0.0
+    },
+    {
+      "t": "2026-12-30T14:34:08-08:00",
+      "equity": 23399.13,
+      "unrealized": -14.84,
+      "profits_kept": 0.0
+    },
+    {
+      "t": "2026-12-30T14:34:09-08:00",
+      "equity": 23399.13,
+      "unrealized": -14.84,
+      "profits_kept": 0.0
     }
   ],
   "pipeline": [],
@@ -7318,19 +7510,6 @@
     "why": "No stock thesis pending"
   },
   "journal": [
-    {
-      "event_id": "guardkill-710",
-      "idea_id": "ORACLE-AAPL-ep33-2026-12-30T074058-0800",
-      "type": "kill",
-      "time": "2026-12-30T07:43:11-08:00",
-      "recorded_at": "2026-12-30T07:43:11-08:00",
-      "agent": "GUARD",
-      "market": "AAPL",
-      "reason": "E<=0 on resolved 5m trades (same treatment as AAPL ep18/29/30). The only positive 5m result is a fully open simulated trade with no take-profit hit, so it was excluded. 5m 17.4d: n=2 (1 resolved), p=0.5, win=0.018583, loss=0.002738, E=+0.7922% (resolved-only -0.2738%, open remainder stopped -1.1838%). 15m 50.0d: n=4 (3 resolved), p=0.5, win=0.029188, loss=0.020617, E=+0.4286% (resolved-only +0.2413%, open remainder stopped -0.3365%). The 15m check is positive, but 5m is primary. Open TSLA long also holds the full 2x balance. Method: 2% stop, +3%/+5%/+7% TP in thirds, stop-first, 0.09% round-trip fee, actual funding, historical buyer share unavailable so 0.5 proxy.",
-      "result": "killed",
-      "source": "hedge-fund-paper-engine",
-      "paper_only": true
-    },
     {
       "event_id": "calc-711",
       "idea_id": "engine-TSLA-202612300815",
@@ -8024,7 +8203,7 @@
       "type": "idea",
       "time": "2026-12-30T12:02:05-08:00",
       "recorded_at": "2026-12-30T12:02:05-08:00",
-      "agent": "ORACLE",
+      "agent": "SETUP",
       "market": "GPC",
       "reason": "Stock thesis queued: Event-driven spin-off \u2014 Motion spin-off distribution targeted for early February 2027.",
       "result": "received for review",
@@ -8032,7 +8211,9 @@
       "paper_only": true,
       "side": "long",
       "leverage": 1,
-      "originated_by": "GUARD"
+      "originated_by": "GUARD",
+      "bootstrap": true,
+      "provenance_corrected_at": "2026-12-30T14:34:08-08:00"
     },
     {
       "event_id": "intake-755",
@@ -8040,7 +8221,7 @@
       "type": "idea",
       "time": "2026-12-30T12:02:05-08:00",
       "recorded_at": "2026-12-30T12:02:05-08:00",
-      "agent": "ORACLE",
+      "agent": "SETUP",
       "market": "AVAH",
       "reason": "Stock thesis queued: Event-driven index inclusion \u2014 Joins the S&P SmallCap 600 before the open on January 5, 2027.",
       "result": "received for review",
@@ -8048,7 +8229,9 @@
       "paper_only": true,
       "side": "long",
       "leverage": 1,
-      "originated_by": "GUARD"
+      "originated_by": "GUARD",
+      "bootstrap": true,
+      "provenance_corrected_at": "2026-12-30T14:34:08-08:00"
     },
     {
       "event_id": "intake-756",
@@ -8056,7 +8239,7 @@
       "type": "idea",
       "time": "2026-12-30T12:02:05-08:00",
       "recorded_at": "2026-12-30T12:02:05-08:00",
-      "agent": "ORACLE",
+      "agent": "SETUP",
       "market": "VG",
       "reason": "Stock thesis queued: Business catalyst / longer hold \u2014 CP2 construction milestones toward pulled-forward July 2027 first LNG.",
       "result": "received for review",
@@ -8064,7 +8247,9 @@
       "paper_only": true,
       "side": "long",
       "leverage": 1,
-      "originated_by": "GUARD"
+      "originated_by": "GUARD",
+      "bootstrap": true,
+      "provenance_corrected_at": "2026-12-30T14:34:08-08:00"
     },
     {
       "event_id": "intake-757",
@@ -8072,7 +8257,7 @@
       "type": "idea",
       "time": "2026-12-30T12:02:05-08:00",
       "recorded_at": "2026-12-30T12:02:05-08:00",
-      "agent": "ORACLE",
+      "agent": "SETUP",
       "market": "ANF",
       "reason": "Stock thesis queued: Post-earnings drift on pullback \u2014 Q4 holiday sales execution (~7% guided growth) ahead of early March 2027 earnings.",
       "result": "received for review",
@@ -8080,7 +8265,9 @@
       "paper_only": true,
       "side": "long",
       "leverage": 1,
-      "originated_by": "GUARD"
+      "originated_by": "GUARD",
+      "bootstrap": true,
+      "provenance_corrected_at": "2026-12-30T14:34:08-08:00"
     },
     {
       "event_id": "intake-758",
@@ -8088,7 +8275,7 @@
       "type": "idea",
       "time": "2026-12-30T12:02:05-08:00",
       "recorded_at": "2026-12-30T12:02:05-08:00",
-      "agent": "ORACLE",
+      "agent": "SETUP",
       "market": "ITA",
       "reason": "Stock thesis queued: Thematic sector rotation ETF \u2014 2027 defense budget execution and commercial aerospace delivery ramp.",
       "result": "received for review",
@@ -8096,7 +8283,9 @@
       "paper_only": true,
       "side": "long",
       "leverage": 1,
-      "originated_by": "ORACLE"
+      "originated_by": "SETUP",
+      "bootstrap": true,
+      "provenance_corrected_at": "2026-12-30T14:34:08-08:00"
     },
     {
       "event_id": "intake-759",
@@ -8104,7 +8293,7 @@
       "type": "idea",
       "time": "2026-12-30T12:02:05-08:00",
       "recorded_at": "2026-12-30T12:02:05-08:00",
-      "agent": "ORACLE",
+      "agent": "SETUP",
       "market": "XLRE",
       "reason": "Stock thesis queued: Sector rotation ETF \u2014 Ongoing institutional rotation into rate-sensitive real estate and data-center/healthcare REITs.",
       "result": "received for review",
@@ -8112,7 +8301,9 @@
       "paper_only": true,
       "side": "long",
       "leverage": 1,
-      "originated_by": "ORACLE"
+      "originated_by": "SETUP",
+      "bootstrap": true,
+      "provenance_corrected_at": "2026-12-30T14:34:08-08:00"
     },
     {
       "event_id": "trade-760",
@@ -8120,7 +8311,7 @@
       "type": "trade",
       "time": "2026-12-30T12:54:00-08:00",
       "recorded_at": "2026-12-30T12:54:00-08:00",
-      "agent": "SNIPER",
+      "agent": "SETUP",
       "market": "GPC",
       "reason": "1x paper buy 29 sh GPC @ $117.93 (stop $109.50, targets [125.93, 132.09, 138.25]) \u2014 Event-driven spin-off",
       "result": "paper open",
@@ -8131,7 +8322,10 @@
       "entry": 117.93,
       "original_stop": 109.5,
       "notional": 3419.97,
-      "fees": 3.42
+      "fees": 3.42,
+      "execution": "local paper engine executing setup records",
+      "bootstrap": true,
+      "provenance_corrected_at": "2026-12-30T14:34:08-08:00"
     },
     {
       "event_id": "trade-761",
@@ -8139,7 +8333,7 @@
       "type": "trade",
       "time": "2026-12-30T12:54:00-08:00",
       "recorded_at": "2026-12-30T12:54:00-08:00",
-      "agent": "SNIPER",
+      "agent": "SETUP",
       "market": "AVAH",
       "reason": "1x paper buy 248 sh AVAH @ $13.47 (stop $12.15, targets [14.5, 15.38, 16.26]) \u2014 Event-driven index inclusion",
       "result": "paper open",
@@ -8150,7 +8344,10 @@
       "entry": 13.47,
       "original_stop": 12.15,
       "notional": 3340.56,
-      "fees": 3.3406
+      "fees": 3.3406,
+      "execution": "local paper engine executing setup records",
+      "bootstrap": true,
+      "provenance_corrected_at": "2026-12-30T14:34:08-08:00"
     },
     {
       "event_id": "trade-762",
@@ -8158,7 +8355,7 @@
       "type": "trade",
       "time": "2026-12-30T12:54:00-08:00",
       "recorded_at": "2026-12-30T12:54:00-08:00",
-      "agent": "SNIPER",
+      "agent": "SETUP",
       "market": "VG",
       "reason": "1x paper buy 228 sh VG @ $11.55 (stop $10.20, targets [12.77, 13.73, 14.7]) \u2014 Business catalyst / longer hold",
       "result": "paper open",
@@ -8169,7 +8366,10 @@
       "entry": 11.55,
       "original_stop": 10.2,
       "notional": 2633.4,
-      "fees": 2.6334
+      "fees": 2.6334,
+      "execution": "local paper engine executing setup records",
+      "bootstrap": true,
+      "provenance_corrected_at": "2026-12-30T14:34:08-08:00"
     },
     {
       "event_id": "trade-763",
@@ -8177,7 +8377,7 @@
       "type": "trade",
       "time": "2026-12-30T12:54:00-08:00",
       "recorded_at": "2026-12-30T12:54:00-08:00",
-      "agent": "SNIPER",
+      "agent": "SETUP",
       "market": "ANF",
       "reason": "1x paper buy 17 sh ANF @ $183.91 (stop $168.00, targets [200.67, 212.92, 225.17]) \u2014 Post-earnings drift on pullback",
       "result": "paper open",
@@ -8188,7 +8388,10 @@
       "entry": 183.91,
       "original_stop": 168.0,
       "notional": 3126.47,
-      "fees": 3.1265
+      "fees": 3.1265,
+      "execution": "local paper engine executing setup records",
+      "bootstrap": true,
+      "provenance_corrected_at": "2026-12-30T14:34:08-08:00"
     },
     {
       "event_id": "trade-764",
@@ -8196,7 +8399,7 @@
       "type": "trade",
       "time": "2026-12-30T12:54:00-08:00",
       "recorded_at": "2026-12-30T12:54:00-08:00",
-      "agent": "SNIPER",
+      "agent": "SETUP",
       "market": "ITA",
       "reason": "1x paper buy 46 sh ITA @ $74.77 (stop $70.01, targets [78.94, 82.29, 85.64]) \u2014 Thematic sector rotation ETF",
       "result": "paper open",
@@ -8207,7 +8410,10 @@
       "entry": 74.77,
       "original_stop": 70.01,
       "notional": 3439.42,
-      "fees": 3.4394
+      "fees": 3.4394,
+      "execution": "local paper engine executing setup records",
+      "bootstrap": true,
+      "provenance_corrected_at": "2026-12-30T14:34:08-08:00"
     },
     {
       "event_id": "trade-765",
@@ -8215,7 +8421,7 @@
       "type": "trade",
       "time": "2026-12-30T12:55:00-08:00",
       "recorded_at": "2026-12-30T12:55:00-08:00",
-      "agent": "SNIPER",
+      "agent": "SETUP",
       "market": "XLRE",
       "reason": "1x paper buy 77 sh XLRE @ $44.35 (stop $41.71, targets [47.04, 49.04, 51.04]) \u2014 Sector rotation ETF",
       "result": "paper open",
@@ -8226,7 +8432,10 @@
       "entry": 44.35,
       "original_stop": 41.71,
       "notional": 3414.95,
-      "fees": 3.415
+      "fees": 3.415,
+      "execution": "local paper engine executing setup records",
+      "bootstrap": true,
+      "provenance_corrected_at": "2026-12-30T14:34:08-08:00"
     },
     {
       "event_id": "intake-766",
@@ -8256,6 +8465,20 @@
       "result": "killed at JUDGE",
       "source": "hedge-fund-stock-engine",
       "paper_only": true
+    },
+    {
+      "event_id": "correction-setup-provenance-20261230",
+      "idea_id": "setup-20261230",
+      "type": "correction",
+      "time": "2026-12-30T14:34:08-08:00",
+      "recorded_at": "2026-12-30T14:34:08-08:00",
+      "agent": "SETUP",
+      "market": "",
+      "paper_only": true,
+      "source": "hedge-fund-stock-engine",
+      "reason": "Corrected provenance: 24 initial gate records for GPC, AVAH, VG, ANF, ITA and XLRE were written during setup, not by the bots. Added dated exit schedules.",
+      "result": "existing positions and stops unchanged; future trades require records from the actual bots",
+      "bootstrap": true
     }
   ],
   "workflow": "ORACLE \u2192 GUARD \u2192 JUDGE \u2192 BANKER \u2192 SNIPER \u2192 SCRIBE",
