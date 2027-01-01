@@ -200,8 +200,11 @@
       var v = cardEl.querySelector('.v');
       var total = v ? num(v.textContent) : null;
       var spot = s.spot, fut = s.fut;
-      if (total == null || !Number.isFinite(total)) total = spot + fut;
-      fut = total - spot;
+      // Futures-only (2026-12-31): split from the feed's own desk equities so it adds up to combined paper equity.
+      var eqf = feed && feed.equity;
+      if (eqf && eqf.combined_paper_equity != null && Number.isFinite(Number(eqf.combined_paper_equity))) total = Number(eqf.combined_paper_equity);
+      else if (total == null || !Number.isFinite(total)) total = spot + fut;
+      if (Math.abs(total - (spot + fut)) > 0.05 && (spot + fut) > 0) { fut = total - spot; }
       spot = Math.round(spot * 100) / 100;
       fut = Math.round((total - spot) * 100) / 100;
       var el = cardEl.querySelector('.bsp-eq-native');
