@@ -219,8 +219,11 @@
       cardEl.style.overflow = 'visible';
       var pctS = total ? (spot / total * 100).toFixed(1) : '0.0';
       var pctF = total ? (fut / total * 100).toFixed(1) : '0.0';
-      var html = '<div style="color:#7fdcff"><b>Spot side ' + money(spot) + '</b> · ' + pctS + '%</div>' +
-        '<div style="color:#c9b6ff"><b>Futures side ' + money(fut) + '</b> · ' + pctF + '%</div>';
+      var fo = !!(feed && feed.futures_only);
+      var spotLbl = fo ? 'Spot side (futures only · locked profit kept here) ' : 'Spot side ';
+      var futLbl = fo ? 'Futures side (futures only) ' : 'Futures side ';
+      var html = '<div style="color:#7fdcff"><b>' + spotLbl + money(spot) + '</b> · ' + pctS + '%</div>' +
+        '<div style="color:#c9b6ff"><b>' + futLbl + money(fut) + '</b> · ' + pctF + '%</div>';
       if (el.innerHTML !== html) el.innerHTML = html;
       el.setAttribute('data-spot', spot.toFixed(2));
       el.setAttribute('data-fut', fut.toFixed(2));
