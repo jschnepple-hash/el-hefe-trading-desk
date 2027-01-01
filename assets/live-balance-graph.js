@@ -1310,6 +1310,8 @@
       var e = nodes[i];
       if (e.children.length) continue;
       if (e.closest && (e.closest("#lb-graph") || e.closest("#lb-b5-openval") || e.closest('.td-stats.top [data-kpi="btc"]') || e.closest('[data-kpi="equity"]'))) continue;
+      // Futures-only capital move (2026-12-31) put the Futures desk balance in the $11,xxx range; never rewrite account balances.
+      if (e.closest && (e.closest('svg[aria-label="Account balance allocation bars"]') || e.closest('.hv-acct-legend') || e.closest('.hv-acct-donut'))) continue;
       var t = e.textContent || "";
       if (/total value of open positions/i.test(t)) e.textContent = t.replace(/total value of open positions/ig, "Unrealized P&L");
       else if (/\$11,\d{3}(?:\.\d+)?/.test(t)) e.textContent = t.replace(/\$11,\d{3}(?:\.\d+)?/g, signedUsd(n, 2));
